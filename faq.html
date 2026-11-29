@@ -806,7 +806,7 @@
             Yes, Murshid is designed to comply with the highest digital security standards in the healthcare sector:
             <ul>
               <li><strong>App Sandbox Isolation &amp; AES-256-GCM Backups/Sync:</strong> Local records stay isolated inside your device's OS App Sandbox &amp; device-lock disk encryption, while backups (<code>.msb</code>), companion sync, and web intake forms use AES-256-GCM &amp; X25519 encryption</li>
-              <li><strong>SSL Pinning:</strong> Prevents Man-in-the-Middle (MITM) attacks on connections</li>
+              <li><strong>Enforced HTTPS/TLS &amp; App Attestation:</strong> Blocks unencrypted HTTP connections, restricts Android certificate trust to official system CAs (rejecting user-installed proxy interception on non-rooted devices) with strict ATS on upcoming iOS builds, and verifies app integrity via Firebase App Check</li>
               <li><strong>Screenshot Prevention:</strong> On sensitive screens like patient files</li>
               <li><strong>Root & Jailbreak Detection:</strong> Alerts the user if the device is in an insecure state</li>
               <li><strong>Auto Logout:</strong> After a customizable period of inactivity</li>
