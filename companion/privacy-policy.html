@@ -137,7 +137,7 @@
       <div class="m-label">Murshid Companion &bull; Legal</div>
       <h1 class="m-title">Privacy Policy for Subscribers &amp; Patients</h1>
       <p class="m-subtitle" style="margin:0;">How your personal health, nutrition, and daily progress data is shielded with military-grade end-to-end encryption.</p>
-      <span class="legal-last-updated">Effective Date: November 29, 2026</span>
+      <span class="legal-last-updated">Effective Date: November 30, 2026</span>
     </div>
   </div>
 </section>
@@ -190,13 +190,14 @@
         <p>We believe that health information is among the most sensitive personal data that exists. Therefore, Murshid Companion is built upon the foundational principle of <strong>Zero-Knowledge Security</strong>:</p>
         <div class="legal-highlight" style="border-left: 4px solid #0d9488; background: rgba(13, 148, 136, 0.05);">
           <p style="color: #0d9488; font-weight:700; margin-bottom: 6px;">🛡️ Pairwise Cryptographic Isolation Standard:</p>
-          <p>For every clinic or specialist you link with, Murshid Companion automatically generates a dedicated <strong>32-byte Curve25519 (X25519)</strong> cryptographic keypair stored securely inside your device's hardware-backed security enclave (Apple Keychain on iOS / Android Keystore on Android). All clinical meal plans, water intake, adherence scores, and follow-up form answers transmitted between your phone and your specialist are sealed using <strong>AES-256-GCM authenticated encryption</strong>.</p>
+          <p>For every clinic or specialist you link with, Murshid Companion automatically generates a dedicated <strong>32-byte Curve25519 (X25519)</strong> cryptographic keypair stored securely inside your device's hardware-backed security keystore (Android Keystore on Android / Apple Keychain on upcoming iOS builds). Using <strong>ECDH X25519</strong> and per-channel <strong>HKDF-SHA256</strong> key derivation, all clinical meal plans, water intake, adherence scores, and follow-up form answers transmitted between your phone and your specialist are sealed with <strong>AES-256-GCM authenticated encryption</strong> and bound via Additional Authenticated Data (<code>AAD</code>) to the specific link ID and peer public keys.</p>
         </div>
         <p><strong>What this means for you:</strong></p>
         <ul>
-          <li><strong>No Server Decryption:</strong> Neither FES HealthTech, our cloud hosting providers, nor any unauthorized third parties have access to your private cryptographic keys. We cannot read, decipher, analyze, or monetize your diet plans, medical notes, or logged weights.</li>
+          <li><strong>No Server Decryption:</strong> Neither FES HealthTech, our cloud hosting providers, nor any unauthorized third parties have access to your private cryptographic keys for any real clinic link. We cannot read, decipher, analyze, or monetize your diet plans, medical notes, or logged weights.</li>
           <li><strong>Pairwise Isolation:</strong> If you connect with multiple clinics, each connection operates under completely separate, mathematically independent cryptographic keys. Link A cannot decipher data intended for Link B.</li>
-          <li><strong>Metadata Minimization:</strong> Cloud coordination documents carry only opaque ciphertext blobs and non-sensitive timestamps.</li>
+          <li><strong>Metadata Minimization:</strong> Cloud coordination documents carry opaque ciphertext blobs plus only the minimal unencrypted routing metadata (channel status, clinic display identifier, public keys, CRM link number, and timestamps) required to deliver envelopes accurately.</li>
+          <li><strong>Interactive Demo / Showcase Clinic Distinction:</strong> Any optional built-in demo/showcase preview clinic displays simulated sample schedules generated solely for interactive demonstration and does not represent real patient care records.</li>
         </ul>
       </div>
 
@@ -226,14 +227,15 @@
           <li><strong>Appointments:</strong> Upcoming clinic appointment dates, times, reminders, and status.</li>
         </ul>
 
-        <h3>C) Transit Telemetry &amp; Link State (Ephemeral Cloud Transit)</h3>
-        <p>When communicating with your clinic, our cloud servers temporarily hold:</p>
+        <h3>C) Transit Telemetry, Routing Metadata &amp; Link State</h3>
+        <p>When communicating with your clinic, our cloud servers temporarily hold encrypted envelopes alongside minimal unencrypted routing metadata needed for channel delivery and security governance:</p>
         <ul>
-          <li><strong>Encrypted Payload Envelopes:</strong> High-entropy ciphertext containing your progress telemetry or completed forms, readable solely by your specialist.</li>
-          <li><strong>Public Keys:</strong> 32-byte public keys required to derive ECDH shared secrets between you and your healthcare provider.</li>
-          <li><strong>Link Channel State:</strong> An active, suspended, or unlinked status indicator.</li>
+          <li><strong>Encrypted Payload Envelopes:</strong> High-entropy ciphertext containing your diet plans, progress telemetry, appointments, or completed forms, readable solely by the linked endpoints.</li>
+          <li><strong>Public Keys &amp; Protocol Version:</strong> 32-byte X25519 public keys and E2EE protocol version indicators required for ECDH key pinning and anti-downgrade verification.</li>
+          <li><strong>Link Channel State &amp; Routing Metadata:</strong> Unencrypted operational routing attributes (active, suspended, or revoked status, timestamps, public clinic identifier/display name, and clinic-local patient link number) kept strictly to route encrypted payloads accurately and enforce security/compliance controls.</li>
           <li><strong>Anonymous Push Delivery Token (FCM):</strong> A Firebase Cloud Messaging device token and preferred language code used solely to deliver <strong>Zero-Knowledge opaque event codes</strong> (such as "new plan ready" or "appointment updated") with zero personal names or medical content; this token is purged immediately upon sign-out or account deletion.</li>
         </ul>
+        <p><em>Account Deletion Scope:</em> Deleting your account immediately purges your subscriber profile, push tokens, PIN verification vault, and connected clinic references and strips all encrypted envelopes from cloud link records, while retaining only strictly minimized anti-fraud/compliance link-lifecycle audit metadata (with anonymized IP logs) containing zero clinical contents.</p>
 
         <h3>D) Technical Diagnostics, Integrity, Approximate Region &amp; Device Permissions</h3>
         <p>To keep the app stable, secure, and regionally compatible without compromising medical privacy, we handle strictly non-clinical technical indicators:</p>
@@ -340,6 +342,14 @@
           <p style="color: #7c3aed; font-weight:700; margin-bottom: 6px;">🏥 Notice Regarding Clinical Records Maintained by Your Specialist:</p>
           <p>Deleting your Murshid Companion account immediately terminates your subscriber account, unlinks all clinics, and purges your data from the companion platform. However, it <strong>does not automatically delete historical medical or clinical records already archived by your treating specialist or clinic</strong>. Clinics operate as independent data controllers for their patient health records. If you wish to request the modification or deletion of your medical file stored at the healthcare center, <strong>please contact your healthcare specialist or clinic administration directly</strong>.</p>
           <p style="margin-top:6px; font-size:0.88rem; color:var(--m-text-muted);"><em>Note: For new subscribers who have not linked to any clinic, account deletion is immediate, complete, and unconditioned, leaving zero clinical footprint.</em></p>
+        </div>
+        <div class="legal-highlight" style="margin-top: 14px;">
+          <p style="font-weight:700; margin-bottom: 6px;">⚖️ Legal Role Allocation (GDPR, UK GDPR &amp; Saudi PDPL):</p>
+          <ul style="margin: 6px 0 0 20px; font-size: 0.95rem;">
+            <li><strong>Your Local Device &amp; Personal Google Drive Backups:</strong> Your local adherence logs and encrypted <code>.mcb</code> backups on your personal Drive remain solely under your custody and control using your private 6-digit backup PIN.</li>
+            <li><strong>Treating Clinic / Specialist (Independent Clinical Controller):</strong> Your linked clinic acts as an independent Data Controller for clinical records, diet protocols, and patient files created or stored inside the clinic's practice system.</li>
+            <li><strong>FES HealthTech (Account Controller &amp; Scoped Technical Conduit):</strong> FES HealthTech acts as Data Controller for subscriber authentication credentials, platform security/attestation telemetry, approximate country GeoIP, and clinic-link routing metadata, and acts strictly as a <strong>scoped technical conduit / instruction-bound processor</strong> when relaying End-to-End Encrypted synchronization envelopes (<code>X25519 / HKDF-SHA256 / AES-256-GCM</code>) between you and your clinic—holding zero decryption keys and unable to inspect clinical payloads (with <strong>Google LLC</strong> acting as cloud infrastructure, push, and identity sub-processor under Google's DPA, SCCs, and UK IDTA).</li>
+          </ul>
         </div>
       </div>
 
