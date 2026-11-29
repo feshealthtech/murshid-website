@@ -247,7 +247,7 @@
         </ul>
 
         <h3>E) Cryptographic Vault Verification Metadata (Zero-Knowledge PIN Protection)</h3>
-        <p>To safeguard your encrypted <code>.mcb</code> backups without ever storing decryption keys on our servers, our cloud security vault (<code>patients/{uid}/secure/vault</code> and its epochs) stores <strong>strictly non-decryptable verification metadata</strong>: a one-way salted/peppered <strong>scrypt</strong> verifier hash of your 6-digit backup security PIN, a split-trust session release parameter, and anti-brute-force cooldown counters. FES HealthTech NEVER stores your 6-digit PIN or backup decryption keys, and servers cannot decrypt any <code>.mcb</code> backup archive without your PIN.</p>
+        <p>To safeguard your encrypted <code>.mcb</code> backups without ever storing decryption keys on our servers, our cloud security verification vault stores <strong>strictly non-decryptable verification metadata</strong>: a one-way salted/peppered <strong>scrypt</strong> verifier hash of your 6-digit backup security PIN, a split-trust session release parameter, and anti-brute-force cooldown counters. FES HealthTech NEVER stores your 6-digit PIN or backup decryption keys, and servers cannot decrypt any <code>.mcb</code> backup archive without your PIN.</p>
       </div>
 
       <div class="m-divider"></div>

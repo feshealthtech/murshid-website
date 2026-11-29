@@ -277,7 +277,7 @@
 
     <h2>2. هندسة الأوفلاين أولاً (Offline-First): السرعة المطلقة والسيادة التامة</h2>
     <p>
-      انطلاقاً من هذا التحدي، اختار فريق مرشد مساراً هندسياً متقدماً يعتمد على <strong>معمارية الأوفلاين أولاً (Offline-First Architecture)</strong> المعتمدة على محرك NoSQL المدمج فائق السرعة (Isar Core المطور بـ Rust و C++).
+      انطلاقاً من هذا التحدي، اختار فريق مرشد مساراً هندسياً متقدماً يعتمد على <strong>معمارية الأوفلاين أولاً (Offline-First Architecture)</strong> المعتمدة على محرك قواعد بيانات محلي مدمج فائق السرعة على جهازك.
     </p>
     <p>
       تتميز هذه المعمارية بخصائص أمنية وسريرية فريدة:
@@ -288,7 +288,7 @@
       <li><strong>استجابة بالمللي ثانية:</strong> تتم عمليات قراءة البيانات والبحث الحسابي في ذاكرة الجهاز مباشرة دون انتظار إرسال واستقبال حزم الإنترنت عبر القارات.</li>
     </ul>
 
-    <h2>3. التشفير الطرفي لاستمارات الويب (TweetNaCl Asymmetric Encryption)</h2>
+    <h2>3. التشفير الطرفي لاستمارات الويب (Curve25519 Asymmetric Encryption)</h2>
     <p>
       ولكن ماذا عن البيانات التي يرسلها المراجع من منزله قبل الاستشارة؟
     </p>
@@ -298,7 +298,7 @@
     <div class="step-box">
       <span class="step-badge">بروتوكول التشفير الآمن</span>
       <p>
-        عندما يملأ المراجع استبيان الدخول الإلكتروني في متصفحه، يقوم المتصفح بتشفير النص محلياً باستخدام مكتبة التشفير العسكرية <strong>TweetNaCl</strong> ومفتاح الأخصائي العام (Public Key). تُرفع البيانات إلى السحابة كـ "شفرة غير مفهومة" (Ciphertext)؛ ولا تستطيع خوادمنا قراءتها إطلاقاً. المفتاح الوحيد القادر على فك الشفرة (Private Key) موجود محلياً داخل جهاز الأخصائي فقط، حيث يتم فك التشفير عند استيراد الملف للعيادة.
+        عندما يملأ المراجع استبيان الدخول الإلكتروني في متصفحه، يقوم المتصفح بتشفير النص محلياً باستخدام التشفير غير المتماثل بمعيار <strong>Curve25519</strong> ومفتاح الأخصائي العام (Public Key). تُرفع البيانات إلى السحابة كـ "شفرة غير مفهومة" (Ciphertext)؛ ولا تستطيع خوادمنا قراءتها إطلاقاً. المفتاح الوحيد القادر على فك الشفرة (Private Key) موجود محلياً داخل جهاز الأخصائي فقط، حيث يتم فك التشفير عند استيراد الملف للعيادة.
       </p>
     </div>
 
@@ -323,7 +323,7 @@
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px;">
         <a href="../features/offline-first-privacy.html" style="background:#fff; padding:16px; border-radius:12px; border:1px solid var(--m-border); text-decoration:none; color:inherit; display:block;">
           <strong style="color:var(--m-primary); font-size:0.92rem; display:block; margin-bottom:4px;">🔒 ركن الخصوصية والأوفلاين</strong>
-          <span style="font-size:0.83rem; color:var(--m-text-muted);">المعمارية التقنية لقاعدة Isar المحلية وعزل البيانات أوفلاين. ←</span>
+          <span style="font-size:0.83rem; color:var(--m-text-muted);">المعمارية التقنية لقاعدة البيانات المحلية وعزل البيانات أوفلاين. ←</span>
         </a>
         <a href="../comparisons/murshid-vs-cloud-software.html" style="background:#fff; padding:16px; border-radius:12px; border:1px solid var(--m-border); text-decoration:none; color:inherit; display:block;">
           <strong style="color:#6366f1; font-size:0.92rem; display:block; margin-bottom:4px;">☁️ مرشد مقابل البرمجيات السحابية</strong>

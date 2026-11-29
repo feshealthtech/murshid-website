@@ -419,7 +419,7 @@
       <div class="pillar-card murshid-side">
         <span class="card-entity-tag tag-murshid">Murshid Platform</span>
         <h3 class="pillar-h3">100% Offline-First Operational Readiness</h3>
-        <p class="pillar-p">Murshid runs locally via the ultra-fast Isar NoSQL database. Your clinic never stops if internet fails, during power fluctuations, in remote home visits, or while traveling on flights.</p>
+        <p class="pillar-p">Murshid runs locally via an ultra-fast embedded on-device database. Your clinic never stops if internet fails, during power fluctuations, in remote home visits, or while traveling on flights.</p>
         <ul class="pillar-points">
           <li><span class="point-dot-good">✓</span> Sub-millisecond response with zero cloud loading spinners.</li>
           <li><span class="point-dot-good">✓</span> Full search across 13K foods, 10K medications, and 70 protocols offline.</li>
@@ -448,7 +448,7 @@
         <ul class="pillar-points">
           <li><span class="point-dot-good">✓</span> Absolute ownership of your data with zero vendor lock-in.</li>
           <li><span class="point-dot-good">✓</span> Immunity against centralized cloud database leaks and attacks.</li>
-          <li><span class="point-dot-good">✓</span> Web intake forms secured with TweetNaCl client-side encryption.</li>
+          <li><span class="point-dot-good">✓</span> Web intake forms secured with Curve25519 client-side encryption.</li>
         </ul>
       </div>
 
@@ -550,7 +550,7 @@
           </tr>
           <tr>
             <td><strong>File Access & Query Latency</strong></td>
-            <td class="col-murshid">Instant sub-millisecond local speed (Isar NoSQL)</td>
+            <td class="col-murshid">Instant sub-millisecond local speed (Embedded Local DB)</td>
             <td class="col-cloud">Variable latency dependent on internet bandwidth</td>
           </tr>
           <tr>
@@ -616,8 +616,8 @@
       </div>
 
       <div class="faq-card reveal">
-        <h3><span>⚡</span> Why is the local Isar database faster than cloud platforms?</h3>
-        <p>The Isar NoSQL database is engineered in Rust and C++ specifically for mobile and desktop performance. It accesses data directly from local device memory in sub-milliseconds without waiting for trans-continental HTTP server round-trips.</p>
+        <h3><span>⚡</span> Why is the local embedded database faster than cloud platforms?</h3>
+        <p>Murshid's embedded local database engine is engineered specifically for native mobile and desktop performance. It accesses data directly from local device storage and memory in sub-milliseconds without waiting for trans-continental HTTP server round-trips.</p>
       </div>
 
       <div class="faq-card reveal">

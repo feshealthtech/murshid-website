@@ -560,7 +560,7 @@
       <div class="del-card del-card-green">
         <span class="del-card-title">✅ Immediately Purged on Cloud</span>
         <ul>
-          <li>Public bio website (<code>specialist_sites</code>), reserved clinic URL slug (<code>slug_registry</code>), and uploaded public site media in Firebase Storage</li>
+          <li>Public bio website listing, reserved clinic URL slug, and uploaded public site media in cloud storage</li>
           <li>All Murshid Companion patient links are revoked with encrypted channels stripped, and all pending link codes are invalidated</li>
           <li>Wallet Gold &amp; Blue point balances are zeroed and non-store platform grants are revoked with an audit entry</li>
           <li>All active login sessions are revoked immediately and local device Google Drive authorization state is cleared (FES HealthTech servers store zero Google Drive OAuth refresh tokens)</li>
@@ -572,7 +572,7 @@
       <div class="del-card del-card-amber">
         <span class="del-card-title">📱 Local Device Wipe &amp; Encrypted Archive</span>
         <ul>
-          <li>All local clinic Isar database records, patient files, images, and local cryptographic keys are wiped from your device upon confirmation</li>
+          <li>All local clinic database records, patient files, images, and local cryptographic keys are wiped from your device upon confirmation</li>
           <li><strong>Mandatory 10-Year Archive (<code>.msb</code>):</strong> Before deletion, the app requires exporting your encrypted backup and preserving it alongside your 6-digit security PIN in compliance with healthcare retention laws</li>
           <li>Your encrypted Google Drive backups reside in your personal Google account (with recent backups stored in the hidden <code>appDataFolder</code>) and can be deleted inside the app prior to closure or via Google Account permissions at any time; FES HealthTech servers have zero access to your Drive files</li>
         </ul>
@@ -583,7 +583,7 @@
       <div class="del-card del-card-blue">
         <span class="del-card-title">🛡️ Retained Strictly for Compliance &amp; Archive Recovery</span>
         <ul>
-          <li><strong>Vault PIN Verification Metadata &amp; Public Key Registry (<code>secure/vault</code> &amp; <code>public_key_registry</code>):</strong> Servers NEVER hold your backup decryption keys or 6-digit PIN; only non-decryptable split-trust PIN verification metadata and your public Ed25519 verification key are preserved so you can unwrap your 10-year <code>.msb</code> archive using your PIN alone and preserve signature verification integrity if you return later</li>
+          <li><strong>Vault PIN Verification Metadata &amp; Public Verification Key:</strong> Servers NEVER hold your backup decryption keys or 6-digit PIN; only non-decryptable split-trust PIN verification metadata and your public Ed25519 verification key are preserved so you can unwrap your 10-year <code>.msb</code> archive using your PIN alone and preserve signature verification integrity if you return later</li>
           <li><strong>Phone Number Quarantine (90 days):</strong> Verified clinic phone numbers enter a 90-day anti-abuse cooldown</li>
           <li><strong>Financial &amp; Legal Audit Logs:</strong> Billing and closure audit trails are retained strictly as required by tax and accounting regulations</li>
           <li><strong>Dual-Persona Isolation:</strong> If the same email also uses Murshid Companion as a patient, that subscriber profile remains untouched</li>

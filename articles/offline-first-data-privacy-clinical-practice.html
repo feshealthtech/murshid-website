@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Offline-First Architecture & Patient Privacy in Clinical Nutrition — Murshid App</title>
   <meta name="description" content="A technical and regulatory analysis of why offline-first App Sandbox isolation, AES-256-GCM encrypted backups/sync, and Zero Cloud Data Exposure protect clinical nutrition practices under HIPAA and GDPR." />
-  <meta name="keywords" content="offline-first healthcare architecture, clinical data sovereignty, HIPAA offline nutrition, GDPR patient privacy, Zero Cloud Data Exposure, Isar NoSQL, murshid app" />
+  <meta name="keywords" content="offline-first healthcare architecture, clinical data sovereignty, HIPAA offline nutrition, GDPR patient privacy, Zero Cloud Data Exposure, local embedded database, murshid app" />
   <meta name="robots" content="index, follow" />
   <link rel="icon" href="../assets/logo-sq.webp" type="image/webp" />
 
@@ -277,7 +277,7 @@
 
     <h2>2. Engineering Offline-First: True Data Sovereignty</h2>
     <p>
-      Murshid addresses these vulnerabilities by adopting an <strong>Offline-First architecture</strong> powered by the embedded, high-performance NoSQL Isar database engine (compiled in Rust and C++).
+      Murshid addresses these vulnerabilities by adopting an <strong>Offline-First architecture</strong> powered by a high-performance embedded on-device local database engine.
     </p>
     <p>
       This architecture provides vital security and operational guarantees:
@@ -290,12 +290,12 @@
 
     <h2>3. Client-Side Asymmetric Encryption for Web Forms</h2>
     <p>
-      To enable patients to submit intake history from home without compromising cloud privacy, Murshid utilizes high-grade asymmetric cryptography (TweetNaCl):
+      To enable patients to submit intake history from home without compromising cloud privacy, Murshid utilizes high-grade asymmetric cryptography (Curve25519 / X25519):
     </p>
     <div class="step-box">
       <span class="step-badge">Cryptographic Workflow</span>
       <p>
-        When a patient fills out a pre-consultation web intake form, their browser encrypts the payload locally using the clinician's public key via TweetNaCl. The cloud relay stores only encrypted ciphertext that company servers cannot read. Decryption occurs exclusively on the clinician's local hardware using their private key upon importing the file into Murshid.
+        When a patient fills out a pre-consultation web intake form, their browser encrypts the payload locally using the clinician's public key via Curve25519 asymmetric encryption. The cloud relay stores only encrypted ciphertext that company servers cannot read. Decryption occurs exclusively on the clinician's local hardware using their private key upon importing the file into Murshid.
       </p>
     </div>
 
@@ -317,7 +317,7 @@
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px;">
         <a href="../features/offline-first-privacy.html" style="background:#fff; padding:16px; border-radius:12px; border:1px solid var(--m-border); text-decoration:none; color:inherit; display:block;">
           <strong style="color:var(--m-primary); font-size:0.92rem; display:block; margin-bottom:4px;">🔒 Offline-First & Privacy Architecture</strong>
-          <span style="font-size:0.83rem; color:var(--m-text-muted);">Isar embedded local database engine and AES-256-GCM encrypted backups. →</span>
+          <span style="font-size:0.83rem; color:var(--m-text-muted);">Embedded on-device local database engine and AES-256-GCM encrypted backups. →</span>
         </a>
         <a href="../comparisons/murshid-vs-cloud-software.html" style="background:#fff; padding:16px; border-radius:12px; border:1px solid var(--m-border); text-decoration:none; color:inherit; display:block;">
           <strong style="color:#6366f1; font-size:0.92rem; display:block; margin-bottom:4px;">☁️ Murshid vs. Cloud EHRs</strong>
