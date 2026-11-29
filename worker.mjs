@@ -159,10 +159,81 @@ async function fetchStaticHtmlAsset(env, origin, canonicalAssetPath, request) {
   return response;
 }
 
+const GEO_ALLOWED_ORIGINS = new Set([
+  'https://murshid.feshealthtech.com',
+  'https://form.murshid.feshealthtech.com',
+  'https://feshealthtech.com',
+]);
+
+const VALID_CONTINENTS = new Set(['AF', 'AN', 'AS', 'EU', 'NA', 'OC', 'SA']);
+
+function sanitizeGeoText(raw, maxLen = 80) {
+  if (typeof raw !== 'string') return null;
+  const cleaned = raw.trim().replace(/[\u0000-\u001F\u007F<>]/g, '').slice(0, maxLen);
+  return cleaned.length > 0 ? cleaned : null;
+}
+
+function buildEdgeGeoResponse(request) {
+  const cf = (request && typeof request.cf === 'object' && request.cf) ? request.cf : {};
+  const rawCountry = String(
+    cf.country || request.headers.get('cf-ipcountry') || ''
+  )
+    .trim()
+    .toUpperCase();
+  const isTorOrProxy = rawCountry === 'T1';
+  const isValidCountry =
+    /^[A-Z]{2}$/.test(rawCountry) && rawCountry !== 'XX' && rawCountry !== 'T1';
+  const countryCode = isValidCountry ? rawCountry : null;
+
+  const rawContinent = String(cf.continent || '').trim().toUpperCase();
+  const continentCode = VALID_CONTINENTS.has(rawContinent) ? rawContinent : null;
+
+  const payload = {
+    ok: countryCode !== null,
+    countryCode,
+    city: isValidCountry ? sanitizeGeoText(cf.city, 80) : null,
+    region: isValidCountry ? sanitizeGeoText(cf.region, 80) : null,
+    regionCode: isValidCountry ? sanitizeGeoText(cf.regionCode, 20) : null,
+    continentCode,
+    timezone: sanitizeGeoText(cf.timezone, 64),
+    isTorOrProxy,
+    source: 'cloudflare_edge',
+  };
+
+  const headers = {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-cache, no-store, must-revalidate',
+    Pragma: 'no-cache',
+    Expires: '0',
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'DENY',
+    'Referrer-Policy': 'no-referrer',
+    'X-Robots-Tag': 'noindex, nofollow',
+    'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'",
+    Vary: 'Origin',
+  };
+
+  const origin = request.headers.get('origin');
+  if (origin && GEO_ALLOWED_ORIGINS.has(origin)) {
+    headers['Access-Control-Allow-Origin'] = origin;
+  }
+
+  return new Response(request.method === 'HEAD' ? null : JSON.stringify(payload), {
+    status: 200,
+    headers,
+  });
+}
+
 export async function handleWorkerRequest(request, env, fetchImpl = fetch) {
   const url = new URL(request.url);
   const pathname = url.pathname;
   const isReadMethod = request.method === 'GET' || request.method === 'HEAD';
+
+  // 0. Sovereign Edge GeoIP Endpoint (/api/geo) — Zero external APIs, Zero raw IP exposure
+  if (pathname === '/api/geo' || pathname === '/api/geo/') {
+    if (!isReadMethod) return methodNotAllowedResponse();
+    return buildEdgeGeoResponse(request);
+  }
 
   // 1. Companion App Link fallback (/companion/link*, /ar/companion/link*)
   const isCompanionLinkRoute =
