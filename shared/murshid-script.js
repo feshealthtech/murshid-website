@@ -696,20 +696,55 @@ function showReferralBanner(refCode) {
   `;
   document.head.appendChild(style);
 
+  const cleanRef = /^[A-Za-z0-9_-]{3,20}$/.test(String(refCode || '').trim())
+    ? String(refCode).trim().toUpperCase()
+    : '';
+  if (!cleanRef) return;
+
   const banner = document.createElement('div');
   banner.id = 'm-referral-banner';
   banner.className = 'm-ref-banner';
 
-  const textHtml = isRtl
-    ? `<span>🎉 مرحباً بك! تمت دعوتك برمز الإسناد الحصري:</span> <span class="m-ref-code-badge">${refCode}</span> <button class="m-ref-copy-btn" id="mRefCopyBtn">📋 نسخ الكود</button> <a href="#download" class="m-ref-dl-btn">📥 تحميل التطبيق</a>`
-    : `<span>🎉 Welcome! Special invite code applied:</span> <span class="m-ref-code-badge">${refCode}</span> <button class="m-ref-copy-btn" id="mRefCopyBtn">📋 Copy Code</button> <a href="#download" class="m-ref-dl-btn">📥 Download App</a>`;
+  const content = document.createElement('div');
+  content.className = 'm-ref-banner-content';
 
-  banner.innerHTML = `
-    <div class="m-ref-banner-content">
-      ${textHtml}
-      <button class="m-ref-close-btn" id="mRefCloseBtn" aria-label="Close">&times;</button>
-    </div>
-  `;
+  const introSpan = document.createElement('span');
+  introSpan.textContent = isRtl
+    ? '🎉 مرحباً بك! تمت دعوتك برمز الإسناد الحصري:'
+    : '🎉 Welcome! Special invite code applied:';
+
+  const codeSpan = document.createElement('span');
+  codeSpan.className = 'm-ref-code-badge';
+  codeSpan.textContent = cleanRef;
+
+  const copyBtnEl = document.createElement('button');
+  copyBtnEl.className = 'm-ref-copy-btn';
+  copyBtnEl.id = 'mRefCopyBtn';
+  copyBtnEl.type = 'button';
+  copyBtnEl.textContent = isRtl ? '📋 نسخ الكود' : '📋 Copy Code';
+
+  const dlLink = document.createElement('a');
+  dlLink.href = '#download';
+  dlLink.className = 'm-ref-dl-btn';
+  dlLink.textContent = isRtl ? '📥 تحميل التطبيق' : '📥 Download App';
+
+  const closeBtnEl = document.createElement('button');
+  closeBtnEl.className = 'm-ref-close-btn';
+  closeBtnEl.id = 'mRefCloseBtn';
+  closeBtnEl.type = 'button';
+  closeBtnEl.setAttribute('aria-label', 'Close');
+  closeBtnEl.textContent = '×';
+
+  content.appendChild(introSpan);
+  content.appendChild(document.createTextNode(' '));
+  content.appendChild(codeSpan);
+  content.appendChild(document.createTextNode(' '));
+  content.appendChild(copyBtnEl);
+  content.appendChild(document.createTextNode(' '));
+  content.appendChild(dlLink);
+  content.appendChild(document.createTextNode(' '));
+  content.appendChild(closeBtnEl);
+  banner.appendChild(content);
 
   document.body.prepend(banner);
 
@@ -718,19 +753,16 @@ function showReferralBanner(refCode) {
     nav.style.marginTop = '46px';
   }
 
-  const copyBtn = document.getElementById('mRefCopyBtn');
-  if (copyBtn) {
-    copyBtn.addEventListener('click', () => {
-      navigator.clipboard.writeText(refCode).then(() => {
-        copyBtn.textContent = isRtl ? '✅ تم النسخ!' : '✅ Copied!';
-        setTimeout(() => {
-          copyBtn.textContent = isRtl ? '📋 نسخ الكود' : '📋 Copy Code';
-        }, 2000);
-      });
+  copyBtnEl.addEventListener('click', () => {
+    navigator.clipboard.writeText(cleanRef).then(() => {
+      copyBtnEl.textContent = isRtl ? '✅ تم النسخ!' : '✅ Copied!';
+      setTimeout(() => {
+        copyBtnEl.textContent = isRtl ? '📋 نسخ الكود' : '📋 Copy Code';
+      }, 2000);
     });
-  }
+  });
 
-  document.getElementById('mRefCloseBtn').addEventListener('click', () => {
+  closeBtnEl.addEventListener('click', () => {
     banner.style.display = 'none';
     if (nav) nav.style.marginTop = '0';
   });
