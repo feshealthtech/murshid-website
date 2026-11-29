@@ -17,9 +17,9 @@ try {
         isTokenAutoRefreshEnabled: true
     });
 
-    window.getAppCheckToken = async function () {
+    window.getAppCheckToken = async function (forceRefresh = false) {
         try {
-            const tokenResult = await getToken(appCheck, false);
+            const tokenResult = await getToken(appCheck, Boolean(forceRefresh));
             return tokenResult ? tokenResult.token : '';
         } catch (e) {
             console.warn("AppCheck token fetch warning:", e);

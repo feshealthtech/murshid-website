@@ -55,9 +55,9 @@
                 isTokenAutoRefreshEnabled: true
             });
 
-            window.getAppCheckToken = async function() {
+            window.getAppCheckToken = async function(forceRefresh = false) {
                 try {
-                    const tokenResult = await getToken(appCheck, false);
+                    const tokenResult = await getToken(appCheck, Boolean(forceRefresh));
                     return tokenResult ? tokenResult.token : '';
                 } catch (e) {
                     console.warn("AppCheck token fetch warning:", e);
@@ -2544,11 +2544,11 @@
                         headers: headers
                     });
 
-                    // If App Check was still warming up and returned 401, retry once
+                    // If App Check was still warming up or cached token expired (401), force-refresh and retry once
                     if (response.status === 401 && typeof window.getAppCheckToken === 'function') {
                         try {
                             await new Promise(function(r) { setTimeout(r, 600); });
-                            const retryToken = await window.getAppCheckToken();
+                            const retryToken = await window.getAppCheckToken(true);
                             if (retryToken) {
                                 headers['X-Firebase-AppCheck'] = retryToken;
                                 response = await fetch(`https://us-central1-ai-apps-central.cloudfunctions.net/getSpecialistSite?slug=${encodeURIComponent(slug)}`, {
@@ -3424,7 +3424,7 @@
                 if (response.status === 401 && typeof window.getAppCheckToken === 'function') {
                     try {
                         await new Promise(function(r) { setTimeout(r, 800); });
-                        const retryToken = await window.getAppCheckToken();
+                        const retryToken = await window.getAppCheckToken(true);
                         if (retryToken && retryToken !== appCheckToken) {
                             headers['X-Firebase-AppCheck'] = retryToken;
                             response = await fetch('https://us-central1-ai-apps-central.cloudfunctions.net/reportSpecialistSite', {

@@ -600,11 +600,25 @@
                     requestBody.claimedPhone = claimedPhone;
                 }
 
-                const resp = await fetch(LOOKUP_PUBLIC_KEY_ENDPOINT, {
+                let resp = await fetch(LOOKUP_PUBLIC_KEY_ENDPOINT, {
                     method: 'POST',
                     headers: headers,
                     body: JSON.stringify(requestBody)
                 });
+
+                if (resp.status === 401 && typeof window.getAppCheckToken === 'function') {
+                    try {
+                        const retryToken = await window.getAppCheckToken(true);
+                        if (retryToken && retryToken !== appCheckToken) {
+                            headers['X-Firebase-AppCheck'] = retryToken;
+                            resp = await fetch(LOOKUP_PUBLIC_KEY_ENDPOINT, {
+                                method: 'POST',
+                                headers: headers,
+                                body: JSON.stringify(requestBody)
+                            });
+                        }
+                    } catch (_) {}
+                }
 
                 if (resp.status === 401) {
                     renderErrorState('UNAUTHORIZED');
@@ -1170,11 +1184,25 @@
                 headers['X-Firebase-AppCheck'] = appCheckToken;
             }
 
-            const response = await fetch(VERIFY_AFFILIATE_ENDPOINT, {
+            let response = await fetch(VERIFY_AFFILIATE_ENDPOINT, {
                 method: 'POST',
                 headers: headers,
                 body: JSON.stringify({ query: raw })
             });
+
+            if (response.status === 401 && typeof window.getAppCheckToken === 'function') {
+                try {
+                    const retryToken = await window.getAppCheckToken(true);
+                    if (retryToken && retryToken !== appCheckToken) {
+                        headers['X-Firebase-AppCheck'] = retryToken;
+                        response = await fetch(VERIFY_AFFILIATE_ENDPOINT, {
+                            method: 'POST',
+                            headers: headers,
+                            body: JSON.stringify({ query: raw })
+                        });
+                    }
+                } catch (_) {}
+            }
 
             if (response.status === 401) {
                 renderUnauthorizedPartner();

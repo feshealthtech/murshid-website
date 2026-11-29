@@ -4,13 +4,40 @@ const SPECIALISTS_SITEMAP_ENDPOINT =
   'https://us-central1-ai-apps-central.cloudfunctions.net/serveSpecialistsSitemap';
 const VALID_SLUG_REGEX = /^[a-z0-9_]{5,30}$/;
 
+const COMPANION_CONTENT_SECURITY_POLICY = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self' data:",
+  "img-src 'self' data:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  'upgrade-insecure-requests',
+].join('; ');
+
+const ERROR_CONTENT_SECURITY_POLICY = [
+  "default-src 'none'",
+  "style-src 'unsafe-inline'",
+  "object-src 'none'",
+  "base-uri 'none'",
+  "form-action 'none'",
+  "frame-ancestors 'none'",
+].join('; ');
+
 function buildCompanionNoCacheHeaders(baseHeaders) {
   const headers = new Headers(baseHeaders);
   headers.set('Cache-Control', 'no-cache, no-store, must-revalidate');
   headers.set('Pragma', 'no-cache');
   headers.set('Expires', '0');
+  headers.set('X-Content-Type-Options', 'nosniff');
+  headers.set('X-Frame-Options', 'DENY');
   headers.set('Referrer-Policy', 'no-referrer');
+  headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=()');
+  headers.set('Cross-Origin-Opener-Policy', 'same-origin');
   headers.set('X-Robots-Tag', 'noindex, nofollow');
+  headers.set('Content-Security-Policy', COMPANION_CONTENT_SECURITY_POLICY);
   return headers;
 }
 
@@ -27,6 +54,7 @@ const VERIFY_CONTENT_SECURITY_POLICY = [
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'none'",
+  'upgrade-insecure-requests',
 ].join('; ');
 
 function buildVerifyNoCacheHeaders(baseHeaders) {
@@ -37,22 +65,35 @@ function buildVerifyNoCacheHeaders(baseHeaders) {
   headers.set('X-Content-Type-Options', 'nosniff');
   headers.set('X-Frame-Options', 'DENY');
   headers.set('Referrer-Policy', 'no-referrer');
-  headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=()');
+  headers.set('Cross-Origin-Opener-Policy', 'same-origin');
   headers.set('Content-Security-Policy', VERIFY_CONTENT_SECURITY_POLICY);
   return headers;
 }
 
-const BIO_CONTENT_SECURITY_POLICY =
-  "object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'; upgrade-insecure-requests;";
+const BIO_CONTENT_SECURITY_POLICY = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://www.gstatic.com https://www.google.com https://recaptcha.net https://www.recaptcha.net",
+  "worker-src 'self' blob:",
+  "style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://www.gstatic.com",
+  "font-src 'self' https://cdnjs.cloudflare.com data:",
+  "img-src 'self' data: https:",
+  "frame-src https://www.google.com https://recaptcha.net https://www.recaptcha.net",
+  "connect-src 'self' https://us-central1-ai-apps-central.cloudfunctions.net https://firebaseappcheck.googleapis.com https://content-firebaseappcheck.googleapis.com https://firebaseinstallations.googleapis.com https://www.google.com https://www.gstatic.com https://recaptcha.net https://www.recaptcha.net",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "frame-ancestors 'self'",
+  "form-action 'self'",
+  'upgrade-insecure-requests',
+].join('; ');
 
 function applyBioSecurityHeaders(baseHeaders) {
   const headers = new Headers(baseHeaders);
   headers.set('X-Content-Type-Options', 'nosniff');
-  if (!headers.has('X-Frame-Options')) {
-    headers.set('X-Frame-Options', 'SAMEORIGIN');
-  }
+  headers.set('X-Frame-Options', 'SAMEORIGIN');
   headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
-  headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=()');
+  headers.set('Cross-Origin-Opener-Policy', 'same-origin');
   headers.set('Content-Security-Policy', BIO_CONTENT_SECURITY_POLICY);
   return headers;
 }
@@ -63,6 +104,11 @@ function methodNotAllowedResponse() {
     headers: {
       Allow: 'GET, HEAD',
       'Cache-Control': 'no-cache, no-store, must-revalidate',
+      'X-Content-Type-Options': 'nosniff',
+      'X-Frame-Options': 'DENY',
+      'Referrer-Policy': 'no-referrer',
+      'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+      'Content-Security-Policy': ERROR_CONTENT_SECURITY_POLICY,
     },
   });
 }
@@ -75,6 +121,12 @@ function invalidBioNotFoundResponse() {
       headers: {
         'Content-Type': 'text/html; charset=utf-8',
         'Cache-Control': 'no-cache, no-store, must-revalidate',
+        'X-Content-Type-Options': 'nosniff',
+        'X-Frame-Options': 'DENY',
+        'Referrer-Policy': 'no-referrer',
+        'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+        'X-Robots-Tag': 'noindex, nofollow',
+        'Content-Security-Policy': ERROR_CONTENT_SECURITY_POLICY,
       },
     }
   );
@@ -260,9 +312,17 @@ export async function handleWorkerRequest(request, env, fetchImpl = fetch) {
       const headers = applyBioSecurityHeaders(ssrResponse.headers);
       const rawCacheControl = (headers.get('cache-control') || '').toLowerCase();
       const isUncacheable =
-        rawCacheControl.includes('no-cache') || rawCacheControl.includes('no-store');
+        rawCacheControl.includes('no-cache') ||
+        rawCacheControl.includes('no-store') ||
+        rawCacheControl.includes('private');
 
-      if (ssrResponse.status === 200 && !isUncacheable) {
+      // Respect explicit shorter edge TTLs sent by upstream (e.g. s-maxage=300 on temporary maintenance pages)
+      const sMaxAgeMatch = rawCacheControl.match(/(?:^|[,\s])s-maxage\s*=\s*(\d+)/);
+      const explicitSMaxAge = sMaxAgeMatch ? Number.parseInt(sMaxAgeMatch[1], 10) : null;
+      const hasExplicitShortEdgeCache =
+        explicitSMaxAge !== null && Number.isFinite(explicitSMaxAge) && explicitSMaxAge < 86400;
+
+      if (ssrResponse.status === 200 && !isUncacheable && !hasExplicitShortEdgeCache) {
         headers.set(
           'Cache-Control',
           'public, max-age=60, s-maxage=86400, stale-while-revalidate=604800'
