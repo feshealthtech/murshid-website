@@ -205,7 +205,7 @@
         <p><strong>Patient Follow-up Web Form (End-to-End Encrypted):</strong> If you choose to utilize the Patient Follow-up Web Form feature to collect data from your patients, the App generates a secure, unique E2EE form link. The patient accesses this form via their web browser, where all input data (including physical measurements, health history, dietary assessments, and uploaded images) is encrypted <strong>locally in the patient's browser</strong> prior to transmission. This encryption uses authenticated <strong>AES-256-GCM</strong> cipher combined with asymmetric <strong>NaCl/X25519</strong> key exchange. The encrypted payload is saved as a secure client data package that the patient shares directly with the specialist (e.g., via direct secure messaging or email). At no stage does FES HealthTech collect, store, transmit, or have access to either the decryption keys or the patient's medical data on its servers. The decryption and import process occur exclusively on your local device.</p>
 
         <h3>D) Usage and Analytics Data</h3>
-        <p>We use <strong>Firebase Analytics</strong> to collect anonymous data about how you use the app, such as screens visited, frequency of using certain features, and session durations. This data is used exclusively to improve the user experience and develop features.</p>
+        <p>Where permitted by applicable regional law or after your explicit consent, we use <strong>Firebase Analytics</strong> (configured strictly without Advertising ID access or personal User IDs) to collect anonymous, aggregated usage telemetry—such as sanitized screen routes, feature usage frequency, and session durations—strictly to improve product reliability and develop features. Patient data, clinical identifiers, and query parameters are completely excluded, and native collection is disabled at startup prior to consent/jurisdiction evaluation.</p>
 
         <h3>E) Wallet and Cloud Subscriptions Data</h3>
         <p>The subscription system, Gold Points balance, and Blue Points are managed via <strong>Cloud Firestore</strong>. Cloud servers exclusively process and store the following operational data: the email address linked to the account, subscription details, points balance history, and dates of consumption transactions.</p>
@@ -270,8 +270,8 @@
           <tbody>
             <tr>
               <td><strong>Firebase (Google)</strong></td>
-              <td>Authentication, Subscriptions and Points Management, Analytics</td>
-              <td>Email address, subscription and points data, anonymous usage data</td>
+              <td>Authentication, Subscriptions, Points, Crashlytics &amp; Optional Analytics</td>
+              <td>Email address, subscription and points records, anonymized crash diagnostics, and anonymous usage analytics only where permitted/consented (Advertising ID disabled inside Analytics)</td>
               <td><a href="https://firebase.google.com/support/privacy" target="_blank">firebase.google.com/support/privacy</a></td>
             </tr>
             <tr>
@@ -400,8 +400,14 @@
           <li><strong>On Android:</strong> Go to Settings &rarr; Google &rarr; Ads &rarr; select "Delete advertising ID" or enable "Opt out of Ads Personalization".</li>
           <li><strong>On iOS:</strong> Go to Settings &rarr; Privacy &rarr; Tracking &rarr; turn off "Allow Apps to Request to Track".</li>
         </ul>
-        <h3>Firebase Analytics</h3>
-        <p>We use Firebase Analytics to analyze app usage. You can turn off analytics from the app settings at any time. All Firebase Analytics data is anonymous, aggregated, and not linked to your personal identity.</p>
+        <h3>Firebase Analytics (Regional Consent &amp; Opt-Out Control)</h3>
+        <p>We use <strong>Firebase Analytics</strong> strictly to measure aggregated app reliability and feature usage—never to inspect clinical records or identify users. To respect global privacy laws:</p>
+        <ul>
+          <li><strong>Disabled at Cold Start &amp; Advertising ID Decoupled:</strong> Native automatic analytics collection, analytics storage consent, and Advertising ID (<code>AD_ID</code>) collection inside Firebase Analytics are disabled at startup (<code>firebase_analytics_collection_enabled = false</code>, <code>google_analytics_adid_collection_enabled = false</code>). Your Google AdMob advertising consent (managed via Google UMP) remains strictly separate.</li>
+          <li><strong>UK, EEA &amp; Switzerland (Strict Opt-In):</strong> Usage analytics remain completely off on startup until you grant affirmative consent via the one-time in-app consent prompt or enable them manually in Settings.</li>
+          <li><strong>All Other Regions Worldwide (Instant Opt-Out):</strong> You can turn off usage analytics immediately at any time inside the app via <strong>Settings &rarr; Security &amp; Privacy &rarr; Anonymous Usage Analytics</strong>. Your choice persists even after sign-out and takes effect immediately without requiring an app restart.</li>
+          <li><strong>Data Hygiene:</strong> Zero personal User IDs are attached, dynamic route identifiers (such as patient or diet-plan IDs) and query parameters are stripped from screen names, and sensitive parameters are scrubbed before logging.</li>
+        </ul>
 
         <h3>HTML5 LocalStorage Disclosures (Web Platforms &amp; Portals)</h3>
         <p>Our public web properties, specialist Bio-Sites, and the Verification Portal (<code>/verify/</code>) do not deploy commercial tracking cookies, third-party advertising cookies, or cross-site tracking scripts. We utilize standard, strictly necessary <strong>HTML5 LocalStorage</strong> purely to retain functional client-side user interface preferences:</p>
@@ -464,7 +470,7 @@
           <li><strong>Right to Rectification:</strong> You can update and correct your professional profile data directly from within the app at any time.</li>
           <li><strong>Right to Data Portability:</strong> The app provides a feature to export your professional profile reports and logs in readable and usable formats.</li>
           <li><strong>Right to Erasure (Right to be Forgotten):</strong> You can request the permanent and direct deletion of your account and all your cloud data via the <a href="data-deletion.html" style="color:var(--m-primary); text-decoration:underline;">Data Deletion Request</a> page.</li>
-          <li><strong>Right to Withdraw Consent:</strong> You can at any time revoke the app's access to your Google or Google Drive account through your Google account security settings.</li>
+          <li><strong>Right to Withdraw Consent:</strong> You can at any time toggle off anonymous usage analytics (<strong>Firebase Analytics</strong>) in <strong>App Settings &rarr; Security &amp; Privacy</strong>, manage advertising consent via <strong>Ad Privacy Preferences (UMP)</strong>, or revoke Google Drive permissions through your Google account security settings.</li>
         </ul>
         <div class="legal-highlight">
           <p>👨‍⚕️ <strong>Roles of Data Controller and Data Processor (GDPR &amp; Saudi PDPL):</strong> Under applicable data protection frameworks, including the Saudi Personal Data Protection Law (PDPL) and EU General Data Protection Regulation (GDPR):</p>
@@ -484,7 +490,7 @@
         <ul>
           <li><strong>Contact Info:</strong> Email address (Used for authentication; Linked to User).</li>
           <li><strong>Purchases:</strong> Points balance and subscription transaction history (Used for account management; Linked to User).</li>
-          <li><strong>Usage Data:</strong> Screen navigation and session durations via Firebase Analytics (Used for diagnostics and analytics; Not Linked to User).</li>
+          <li><strong>Usage Data:</strong> Sanitized screen navigation and session durations via Firebase Analytics (Optional &amp; user-controlled: Opt-In in UK/EEA/CH, Opt-Out anytime in App Settings; Advertising ID disabled inside Analytics; Not Linked to User).</li>
           <li><strong>Diagnostics:</strong> Crash logs and performance metrics via Firebase Crashlytics (Used for app optimization; Not Linked to User).</li>
           <li><strong>Identifiers:</strong> Device ID and model (Used strictly for session security and anti-fraud management; Linked to User).</li>
         </ul>
@@ -547,8 +553,8 @@
             </tr>
             <tr>
               <td>Usage Data (Firebase Analytics)</td>
-              <td>Max 14 months (Google Policy)</td>
-              <td>Auto-deleted after the period ends</td>
+              <td>Max 14 months (Google Policy — collected only when enabled/consented; disable anytime in Settings)</td>
+              <td>Auto-deleted after the period ends; immediate cessation of collection upon Opt-Out</td>
             </tr>
             <tr>
               <td>Vault Verification Metadata &amp; Public Signing Key (Firestore)</td>
