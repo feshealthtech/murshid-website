@@ -785,11 +785,12 @@
         </div>
         <div class="faq-answer">
           <div class="faq-answer-inner">
-            No. The process of image processing and text extraction is completely secure and private:
+            No. Cloud OCR extraction is designed around strict privacy minimization:
             <ul>
-              <li>Cloud images are processed only to extract texts, words, and values, without linking them to any identifying patient data (like name, phone number, or address).</li>
-              <li>The image is automatically sent for OCR processing and then deleted immediately after returning the extracted values to the app.</li>
-              <li>All written medical data is stored locally on your device only and is never stored on our servers.</li>
+              <li>Before uploading an image, the built-in <strong>Privacy Crop &amp; Redact Editor</strong> and automatic metadata (EXIF) removal let you cover or crop any patient name, phone number, or ID (and PDF uploads display an explicit privacy verification prompt).</li>
+              <li>On FES HealthTech servers, the image is handled ephemerally in RAM strictly to forward text/table extraction and is discarded immediately afterward with zero storage on our servers.</li>
+              <li>Extraction runs over encrypted TLS via <strong>Google Gemini Paid API</strong> (under Google terms that prohibit using Paid API inputs/outputs to train models, subject to Google's standard operational safety terms).</li>
+              <li>All extracted medical values are saved locally on your device only and are never archived on our servers.</li>
             </ul>
             <div class="ans-note">📋 For more details, please read our complete <a href="privacy-policy.html" style="color:var(--m-primary)">Privacy Policy</a>.</div>
           </div>
