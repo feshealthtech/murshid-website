@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Offline-First Architecture & Patient Privacy in Clinical Nutrition — Murshid App</title>
-  <meta name="description" content="A technical and regulatory analysis of why offline-first architecture, local AES-256 database encryption, and Zero Cloud Data Exposure protect clinical nutrition practices under HIPAA and GDPR." />
+  <meta name="description" content="A technical and regulatory analysis of why offline-first App Sandbox isolation, AES-256-GCM encrypted backups/sync, and Zero Cloud Data Exposure protect clinical nutrition practices under HIPAA and GDPR." />
   <meta name="keywords" content="offline-first healthcare architecture, clinical data sovereignty, HIPAA offline nutrition, GDPR patient privacy, Zero Cloud Data Exposure, Isar NoSQL, murshid app" />
   <meta name="robots" content="index, follow" />
   <link rel="icon" href="../assets/logo-sq.webp" type="image/webp" />
@@ -16,7 +16,7 @@
 
   <!-- Open Graph -->
   <meta property="og:title" content="Offline-First Architecture & Patient Privacy in Clinical Nutrition Practice" />
-  <meta property="og:description" content="Technical and legal analysis: how local AES-256 database encryption and zero remote data exposure shield private nutrition clinics from collective cloud breaches." />
+  <meta property="og:description" content="Technical and legal analysis: how local OS Sandbox isolation, AES-256-GCM encrypted backups/sync, and zero remote data exposure shield private nutrition clinics from collective cloud breaches." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://murshid.feshealthtech.com/articles/offline-first-data-privacy-clinical-practice.html" />
   <meta property="og:image" content="https://murshid.feshealthtech.com/assets/og-preview.jpg?v=3" />
@@ -34,7 +34,7 @@
         "@type": "Article",
         "@id": "https://murshid.feshealthtech.com/articles/offline-first-data-privacy-clinical-practice.html",
         "headline": "Offline-First Architecture & Patient Privacy in Clinical Nutrition Practice",
-        "description": "An architectural and regulatory evaluation of why Zero Cloud Data Exposure and local AES-256 database encryption protect private healthcare clinics from enterprise cloud leaks while complying with HIPAA and GDPR.",
+        "description": "An architectural and regulatory evaluation of why Zero Cloud Data Exposure, local OS Sandbox isolation, and AES-256-GCM encrypted backups/E2EE sync protect private healthcare clinics from enterprise cloud leaks while supporting HIPAA and GDPR.",
         "inLanguage": "en",
         "mainEntityOfPage": "https://murshid.feshealthtech.com/articles/offline-first-data-privacy-clinical-practice.html",
         "author": {
@@ -235,7 +235,7 @@
         <span>✍️ Murshid Information Security Team — FES HealthTech</span>
         <span>⏱️ Reading Time: 11 min</span>
         <span>📅 Published: October 2026</span>
-        <span>🛡️ Standards: HIPAA, GDPR, AES-256 & TweetNaCl</span>
+        <span>🛡️ Standards: HIPAA, GDPR, AES-256-GCM &amp; X25519</span>
       </div>
     </div>
   </div>
@@ -283,7 +283,7 @@
       This architecture provides vital security and operational guarantees:
     </p>
     <ul>
-      <li><strong>Local AES-256 Encryption:</strong> Patient profiles, biometric charts, and financial records reside encrypted locally on the practitioner's personal device.</li>
+      <li><strong>Isolated Local Storage &amp; Encrypted Backups:</strong> Patient profiles, biometric charts, and financial records reside exclusively inside your device's OS-isolated App Sandbox &amp; disk encryption, while backups and E2EE sync/web forms use AES-256-GCM encryption.</li>
       <li><strong>Zero Cloud Exposure:</strong> Clinical files are never transmitted to central company cloud databases, completely eliminating large-scale cloud leak exposure.</li>
       <li><strong>Sub-Millisecond Speed:</strong> Querying records, executing calculations, and searching foods occurs in local memory with zero network latency.</li>
     </ul>
@@ -317,7 +317,7 @@
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px;">
         <a href="../features/offline-first-privacy.html" style="background:#fff; padding:16px; border-radius:12px; border:1px solid var(--m-border); text-decoration:none; color:inherit; display:block;">
           <strong style="color:var(--m-primary); font-size:0.92rem; display:block; margin-bottom:4px;">🔒 Offline-First & Privacy Architecture</strong>
-          <span style="font-size:0.83rem; color:var(--m-text-muted);">Isar embedded database engine and client-side device encryption. →</span>
+          <span style="font-size:0.83rem; color:var(--m-text-muted);">Isar embedded local database engine and AES-256-GCM encrypted backups. →</span>
         </a>
         <a href="../comparisons/murshid-vs-cloud-software.html" style="background:#fff; padding:16px; border-radius:12px; border:1px solid var(--m-border); text-decoration:none; color:inherit; display:block;">
           <strong style="color:#6366f1; font-size:0.92rem; display:block; margin-bottom:4px;">☁️ Murshid vs. Cloud EHRs</strong>

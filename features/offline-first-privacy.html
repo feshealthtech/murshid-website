@@ -35,7 +35,7 @@
         "@id": "https://murshid.feshealthtech.com/features/offline-first-privacy.html",
         "url": "https://murshid.feshealthtech.com/features/offline-first-privacy.html",
         "name": "Offline-First Architecture & Clinical Data Sovereignty — Murshid App",
-        "description": "Comprehensive reference guide to on-device offline database architecture, patient record encryption, and complete clinical data privacy for dietitians.",
+        "description": "Comprehensive reference guide to on-device offline database isolation, AES-256-GCM encrypted backups/sync, and complete clinical data privacy for dietitians.",
         "breadcrumb": {
           "@type": "BreadcrumbList",
           "itemListElement": [
@@ -77,7 +77,7 @@
             "name": "Where are patient clinical and financial records stored?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "All clinical records, biometric assessments, and accounting ledgers reside strictly on the dietitian's local device inside a high-speed, encrypted Isar database. Patient data is never uploaded, shared, sold, or used to train external artificial intelligence models."
+              "text": "All clinical records, biometric assessments, and accounting ledgers reside strictly on the dietitian's local device inside a high-speed Isar database isolated within your device's App Sandbox &amp; OS disk encryption, while backups and companion sync use AES-256-GCM. Patient data is never uploaded, shared, sold, or used to train external artificial intelligence models."
             }
           },
           {
@@ -93,7 +93,7 @@
             "name": "What happens to sensitive clinic data upon logout on shared devices?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Murshid implements a Leak-Proof Session Purge protocol. Logging out instantly purges volatile in-memory cache and locks the database, ensuring that rotating colleagues or shared workstation users cannot inspect unauthorized patient files."
+              "text": "Murshid implements a Leak-Proof Session Purge protocol. Logging out immediately wipes local Isar clinical tables, volatile in-memory cache, media files, and cryptographic keys from the device, ensuring rotating colleagues or shared workstation users cannot inspect unauthorized patient files."
             }
           },
           {
@@ -536,7 +536,7 @@
       <div class="workflow-step">
         <div class="step-number">4</div>
         <h4>Shared Workstation Session Purge</h4>
-        <p>Before leaving the medical center, the practitioner logs out. Murshid wipes the volatile app cache and locks the database, ensuring no rotating staff member can view confidential client records.</p>
+        <p>Before leaving the medical center, the practitioner logs out. Murshid executes a Leak-Proof Session Purge wiping local Isar clinical tables, media, volatile caches, and local keys, ensuring no rotating staff member can view client records.</p>
       </div>
     </div>
   </div>
@@ -578,7 +578,7 @@
           </tr>
           <tr>
             <td><strong>Client Health Data Sovereignty</strong></td>
-            <td><span class="check-yes">✔ Encrypted & stored exclusively on your device</span></td>
+            <td><span class="check-yes">✔ Isolated &amp; stored exclusively on your device (App Sandbox)</span></td>
             <td><span class="cross-no">✘ Hosted on 3rd-party clouds with breach risks</span></td>
             <td><span class="cross-no">✘ High risk of physical loss, theft, or wear</span></td>
           </tr>
@@ -625,7 +625,7 @@
 
       <div class="faq-card">
         <h3><span>❓</span> Where are patient clinical and financial records stored?</h3>
-        <p>All clinical records, biometric assessments, and accounting ledgers reside strictly on the dietitian's local device inside a high-speed, encrypted Isar database. Patient data is never uploaded, shared, sold, or used to train external artificial intelligence models.</p>
+        <p>All clinical records, biometric assessments, and accounting ledgers reside strictly on the dietitian's local device inside a high-speed Isar database isolated within your device's App Sandbox &amp; OS disk encryption, while backups and companion sync use AES-256-GCM. Patient data is never uploaded, shared, sold, or used to train external artificial intelligence models.</p>
       </div>
 
       <div class="faq-card">
@@ -635,7 +635,7 @@
 
       <div class="faq-card">
         <h3><span>❓</span> What happens to sensitive clinic data upon logout on shared devices?</h3>
-        <p>Murshid implements a Leak-Proof Session Purge protocol. Logging out instantly purges volatile in-memory cache and locks the database, ensuring that rotating colleagues or shared workstation users cannot inspect unauthorized patient files.</p>
+        <p>Murshid implements a Leak-Proof Session Purge protocol. Logging out immediately wipes local Isar clinical tables, volatile in-memory cache, media files, and cryptographic keys from the device, ensuring rotating colleagues or shared workstation users cannot inspect unauthorized patient files.</p>
       </div>
 
       <div class="faq-card">

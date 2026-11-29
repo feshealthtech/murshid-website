@@ -601,7 +601,7 @@
         </div>
         <div class="faq-answer">
           <div class="faq-answer-inner">
-            A one-touch feature designed to maintain your clinic's confidentiality. When activated from the finance screen, all numbers, charts, and financial amounts are immediately hidden and encrypted from the screen, allowing you to use the app and review appointments in front of patients or clinic visitors without revealing your revenue details.
+            A one-touch feature designed to maintain your clinic's confidentiality. When activated from the finance screen, all numbers, charts, and financial amounts are immediately hidden and visually masked from the screen, allowing you to use the app and review appointments in front of patients or clinic visitors without revealing your revenue details.
           </div>
         </div>
       </div>
@@ -769,7 +769,7 @@
           <div class="faq-answer-inner">
             The security of your patients' data is our top priority. Here is the full picture:
             <ul>
-              <li><strong>Primary Storage:</strong> Only on your phone inside the <strong>Isar</strong> database, encrypted with AES-256 standard — it cannot be accessed without the device key</li>
+              <li><strong>Primary Storage:</strong> Only on your phone inside the local <strong>Isar</strong> database within your operating system's isolated App Sandbox (protected by OS disk encryption such as Android FBE / iOS Data Protection when locked, plus optional biometric app lock and FLAG_SECURE screenshot prevention on Android)</li>
               <li><strong>No Uploads to Our Servers:</strong> We do not own or enable access to your patients' data on our servers</li>
               <li><strong>Backup (Optional):</strong> If enabled, data is encrypted locally with your 6-digit security PIN and uploaded to your personal Google Drive — only you hold the PIN and decryption key</li>
             </ul>
@@ -805,7 +805,7 @@
           <div class="faq-answer-inner">
             Yes, Murshid is designed to comply with the highest digital security standards in the healthcare sector:
             <ul>
-              <li><strong>AES-256 Encryption:</strong> The same encryption standard used by banks</li>
+              <li><strong>App Sandbox Isolation &amp; AES-256-GCM Backups/Sync:</strong> Local records stay isolated inside your device's OS App Sandbox &amp; device-lock disk encryption, while backups (<code>.msb</code>), companion sync, and web intake forms use AES-256-GCM &amp; X25519 encryption</li>
               <li><strong>SSL Pinning:</strong> Prevents Man-in-the-Middle (MITM) attacks on connections</li>
               <li><strong>Screenshot Prevention:</strong> On sensitive screens like patient files</li>
               <li><strong>Root & Jailbreak Detection:</strong> Alerts the user if the device is in an insecure state</li>
@@ -917,9 +917,9 @@
         </div>
         <div class="faq-answer">
           <div class="faq-answer-inner">
-            Murshid's database is fully encrypted, but here is what you should do:
+            Murshid isolates patient data strictly on your device, and here is what protects you and what you should do:
             <ul>
-              <li><strong>Encryption Protects You:</strong> The database is encrypted with AES-256 and cannot be opened without the device key</li>
+              <li><strong>Device &amp; App Protections:</strong> Clinical records reside inside your operating system's isolated App Sandbox protected by device lock &amp; OS disk encryption (Android FBE / iOS Data Protection) plus optional Biometric App Lock, while backups (<code>.msb</code>) and E2EE sync are AES-256-GCM encrypted</li>
               <li><strong>Do Immediately:</strong> Log out of your Google account on the lost device via myaccount.google.com ← Devices</li>
               <li><strong>If Backup is Enabled:</strong> On a new phone, log in with the same Google account and enter your 6-digit backup security PIN to decrypt and restore your data from Google Drive</li>
               <li><strong>If Backup is Not Enabled:</strong> Unfortunately, the data cannot be recovered — this is why we strongly recommend enabling backup</li>

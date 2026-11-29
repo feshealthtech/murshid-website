@@ -34,7 +34,7 @@
         "@type": "Article",
         "@id": "https://murshid.feshealthtech.com/ar/articles/offline-first-data-privacy-clinical-practice.html",
         "headline": "سيادة وأمان البيانات الطبية: معمارية العمل أوفلاين لحماية خصوصية مراجعي التغذية",
-        "description": "تحليل هندسي وقانوني لأهمية مبدأ عدم مشاركة البيانات مع السحابة، وكيف يحمي التشفير المحلي بمعايير HIPAA و GDPR العيادة من الاختراقات.",
+        "description": "تحليل هندسي وقانوني لأهمية مبدأ عدم مشاركة البيانات مع السحابة، وكيف تحمي معمارية الأوفلاين المعزولة محلياً وتشفير AES-256-GCM للنسخ والمزامنة العيادة وفق مبادئ HIPAA و GDPR.",
         "inLanguage": "ar",
         "mainEntityOfPage": "https://murshid.feshealthtech.com/ar/articles/offline-first-data-privacy-clinical-practice.html",
         "author": {
@@ -235,7 +235,7 @@
         <span>✍️ إعداد: فريق أمن المعلومات والامتثال السريري — FES HealthTech</span>
         <span>⏱️ وقت القراءة: 11 دقيقة</span>
         <span>📅 تاريخ النشر: أكتوبر 2026</span>
-        <span>🛡️ المعايير: HIPAA, GDPR, AES-256, Zero-Cloud Exposure</span>
+        <span>🛡️ المعايير: HIPAA, GDPR, AES-256-GCM, Zero-Cloud Exposure</span>
       </div>
     </div>
   </div>
@@ -283,7 +283,7 @@
       تتميز هذه المعمارية بخصائص أمنية وسريرية فريدة:
     </p>
     <ul>
-      <li><strong>تخزين محلي مشفر:</strong> تُحفظ كافة بيانات المراجعين، الخطط، والتقارير المالية محلياً على جهاز الأخصائي فقط، مشفرة بتشفير قياسي متقدم (AES-256).</li>
+      <li><strong>تخزين محلي معزول بالكامل:</strong> تُحفظ كافة بيانات المراجعين، الخطط، والتقارير المالية محلياً على جهاز الأخصائي فقط داخل حيز النظام المعزول (App Sandbox) وتشفير الجهاز، مع تشفير AES-256-GCM للنسخ الاحتياطية والمزامنة واستمارات الويب.</li>
       <li><strong>انعدام مخاطر التسريب المركزي:</strong> لا نملك خادماً مركزياً تتجمع فيه ملفات مرضاك؛ وبالتالي يستحيل اختراق عيادتك عبر اختراق أي نظام سحابي خارجي.</li>
       <li><strong>استجابة بالمللي ثانية:</strong> تتم عمليات قراءة البيانات والبحث الحسابي في ذاكرة الجهاز مباشرة دون انتظار إرسال واستقبال حزم الإنترنت عبر القارات.</li>
     </ul>
@@ -323,7 +323,7 @@
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px;">
         <a href="../features/offline-first-privacy.html" style="background:#fff; padding:16px; border-radius:12px; border:1px solid var(--m-border); text-decoration:none; color:inherit; display:block;">
           <strong style="color:var(--m-primary); font-size:0.92rem; display:block; margin-bottom:4px;">🔒 ركن الخصوصية والأوفلاين</strong>
-          <span style="font-size:0.83rem; color:var(--m-text-muted);">المعمارية التقنية لقاعدة Isar وتشفير الأجهزة المحلية. ←</span>
+          <span style="font-size:0.83rem; color:var(--m-text-muted);">المعمارية التقنية لقاعدة Isar المحلية وعزل البيانات أوفلاين. ←</span>
         </a>
         <a href="../comparisons/murshid-vs-cloud-software.html" style="background:#fff; padding:16px; border-radius:12px; border:1px solid var(--m-border); text-decoration:none; color:inherit; display:block;">
           <strong style="color:#6366f1; font-size:0.92rem; display:block; margin-bottom:4px;">☁️ مرشد مقابل البرمجيات السحابية</strong>

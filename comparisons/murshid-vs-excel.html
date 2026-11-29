@@ -77,7 +77,7 @@
             "name": "Are Excel spreadsheets compliant with patient medical privacy standards (HIPAA/GDPR)?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Standard Excel files (.xlsx) lack specialized clinical encryption and are frequently shared insecurely via email or unencrypted chat apps. Murshid operates with 100% offline-first local database encryption (AES-256) on the clinician's device, ensuring strict compliance with HIPAA and GDPR data sovereignty principles with zero third-party cloud exposure."
+              "text": "Standard Excel files (.xlsx) lack isolation or cryptographic workflows and are frequently shared insecurely via email or chat apps. Murshid operates 100% offline-first inside your device's isolated App Sandbox &amp; OS disk encryption (with optional Biometric App Lock, AES-256-GCM encrypted .msb backups, and E2EE web forms), supporting HIPAA and GDPR privacy principles with zero third-party cloud exposure."
             }
           },
           {
@@ -392,7 +392,7 @@
         </div>
         <div class="comp-stat-box">
           <div class="comp-stat-val">100% Offline</div>
-          <div class="comp-stat-lbl">Local encryption protecting patient confidentiality</div>
+          <div class="comp-stat-lbl">Local OS Sandbox isolation &amp; AES-256-GCM backups protecting patient privacy</div>
         </div>
         <div class="comp-stat-box">
           <div class="comp-stat-val">Zero Formula Errors</div>
@@ -518,8 +518,8 @@
     <div class="pillar-row reveal">
       <div class="pillar-card murshid-side">
         <span class="card-entity-tag tag-murshid">Murshid Ecosystem</span>
-        <h3 class="pillar-h3">Local Database Encryption & Full Data Sovereignty</h3>
-        <p class="pillar-p">Encrypted local NoSQL Isar database (AES-256) residing strictly on your hardware. No patient records are sent to third-party cloud servers, achieving full HIPAA & GDPR privacy alignment.</p>
+        <h3 class="pillar-h3">Local Sandbox Isolation &amp; Full Data Sovereignty</h3>
+        <p class="pillar-p">Isolated local NoSQL Isar database residing strictly inside your device's App Sandbox &amp; OS disk encryption (with optional Biometric App Lock, AES-256-GCM encrypted backups, and E2EE web forms). No patient records are sent to third-party cloud servers, supporting HIPAA &amp; GDPR privacy alignment.</p>
         <ul class="pillar-points">
           <li><span class="point-dot-good">✓</span> Total data sovereignty: your records are yours alone and never locked.</li>
           <li><span class="point-dot-good">✓</span> Web intake forms secured with TweetNaCl client-side encryption.</li>
@@ -640,7 +640,7 @@
           </tr>
           <tr>
             <td><strong>Medical Data Privacy & Security</strong></td>
-            <td class="col-murshid">🔒 Local AES-256 database; HIPAA & GDPR aligned</td>
+            <td class="col-murshid">🔒 Isolated on-device + AES-256-GCM backups; HIPAA &amp; GDPR aligned</td>
             <td class="col-excel">✕ Plaintext files shared via unencrypted email/chat</td>
           </tr>
           <tr>
@@ -687,7 +687,7 @@
 
       <div class="faq-card reveal">
         <h3><span>🔒</span> Will my patient records remain securely on my personal hardware?</h3>
-        <p>Yes, 100%. Murshid is built on a strict offline-first architecture. All patient profiles, biometric charts, and financial transactions are stored and encrypted locally on your device via the high-speed Isar database. No clinical records are uploaded or exposed to third-party cloud servers.</p>
+        <p>Yes, 100%. Murshid is built on a strict offline-first architecture. All patient profiles, biometric charts, and financial transactions stay strictly on your device inside the high-speed Isar database isolated within your OS App Sandbox &amp; device encryption (with AES-256-GCM encrypted backups and E2EE sync). No clinical records are uploaded or exposed to third-party cloud servers.</p>
       </div>
 
       <div class="faq-card reveal">

@@ -69,7 +69,7 @@
             "name": "What is the primary difference between Murshid and cloud nutrition software?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The primary difference is data sovereignty and offline reliability. Cloud EHRs require a constant internet connection, store your patients' sensitive records on centralized external servers, and charge recurring monthly subscriptions. Murshid operates 100% offline with sub-millisecond local speed, keeps patient data encrypted (AES-256) on your hardware compliant with HIPAA and GDPR, and offers fair economics."
+              "text": "The primary difference is data sovereignty and offline reliability. Cloud EHRs require a constant internet connection, store your patients' sensitive records on centralized external servers, and charge recurring monthly subscriptions. Murshid operates 100% offline with sub-millisecond local speed, keeps patient data isolated on your own device (protected by OS App Sandbox &amp; device encryption, with AES-256-GCM encrypted backups/sync) aligned with HIPAA and GDPR principles, and offers fair economics."
             }
           },
           {
@@ -93,7 +93,7 @@
             "name": "Is patient data safer in an offline-first app than on the cloud?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Murshid follows a strict 'Zero Cloud Data Exposure' model. Clinical files and biometric histories are encrypted locally on the practitioner's device using AES-256. They are never transmitted to or stored on central company servers, completely eliminating the risk of large-scale server breaches."
+              "text": "Yes. Murshid follows a strict 'Zero Cloud Data Exposure' model. Clinical files and biometric histories remain exclusively on the practitioner's device within the OS-isolated App Sandbox &amp; device encryption (with AES-256-GCM encryption protecting .msb backups, companion sync, and web intake forms). They are never transmitted to or stored on central company servers, completely eliminating the risk of large-scale server breaches."
             }
           },
           {
@@ -382,7 +382,7 @@
       <div class="comp-badge">☁️ vs ⚡ Architectural & Clinical Comparison</div>
       <h1 class="comp-title">Murshid vs. Cloud Nutrition Software:<br /><span style="color:var(--m-primary)">Data Sovereignty, Offline Speed & Multicultural Depth</span></h1>
       <p class="comp-desc">
-        Traditional cloud EHRs impose aggressive recurring subscriptions, require continuous internet, and store patient data on central servers. Discover how Murshid empowers your clinic with zero-latency offline performance, local encryption, and cross-cultural nutrition tables.
+        Traditional cloud EHRs impose aggressive recurring subscriptions, require continuous internet, and store patient data on central servers. Discover how Murshid empowers your clinic with zero-latency offline performance, local OS Sandbox isolation + AES-256-GCM encrypted backups/sync, and cross-cultural nutrition tables.
       </p>
 
       <div class="comp-stat-banner">
@@ -444,7 +444,7 @@
       <div class="pillar-card murshid-side">
         <span class="card-entity-tag tag-murshid">Murshid Platform</span>
         <h3 class="pillar-h3">True Data Sovereignty & Zero Cloud Exposure</h3>
-        <p class="pillar-p">Patient medical records, lab entries, and meal histories are encrypted locally (AES-256) on your personal hardware. We never sell your data, achieving strict HIPAA and GDPR data minimization principles.</p>
+        <p class="pillar-p">Patient medical records, lab entries, and meal histories remain isolated inside your device's App Sandbox &amp; OS disk encryption, while backups and sync use AES-256-GCM encryption. We never sell your data, supporting HIPAA and GDPR data minimization principles.</p>
         <ul class="pillar-points">
           <li><span class="point-dot-good">✓</span> Absolute ownership of your data with zero vendor lock-in.</li>
           <li><span class="point-dot-good">✓</span> Immunity against centralized cloud database leaks and attacks.</li>
@@ -545,7 +545,7 @@
           </tr>
           <tr>
             <td><strong>Patient Data Storage Location</strong></td>
-            <td class="col-murshid">🔒 Local device only with AES-256 encryption</td>
+            <td class="col-murshid">🔒 Isolated on-device + AES-256-GCM backups &amp; E2EE</td>
             <td class="col-cloud">Remote shared multi-tenant cloud servers</td>
           </tr>
           <tr>
