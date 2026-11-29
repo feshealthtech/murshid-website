@@ -22,7 +22,8 @@
       "/ar/companion/link/*",
       "/companion/link",
       "/companion/link/*",
-      "/sitemap-specialists.xml"
+      "/sitemap-specialists.xml",
+      "/api/geo"
     ]
   }
 }
