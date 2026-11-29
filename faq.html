@@ -819,6 +819,24 @@
 
       <div class="faq-item">
         <div class="faq-question">
+          <span class="faq-question-text">How does linking with the Murshid Companion app protect patient privacy?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            Murshid Companion linking is strictly opt-in and built on pairwise End-to-End Encryption (E2EE):
+            <ul>
+              <li><strong>Pairwise Mutual Encryption (<code>X25519 + HKDF-SHA256 + AES-256-GCM AAD</code>):</strong> Each linked patient channel generates an independent <code>X25519</code> keypair on both the specialist's device and the subscriber's device. Private keys stay inside hardware-backed device storage (and your PIN-protected <code>.msb</code> backup) and are never accessible to FES HealthTech servers.</li>
+              <li><strong>Authenticated Linking (48-Hour QR / PIN):</strong> The specialist generates a single-use 48-hour QR code, smart invite link, or 6-digit PIN. The subscriber signs in with Google (or Apple on upcoming iOS) inside Murshid Companion and must explicitly tap confirm to establish the channel.</li>
+              <li><strong>Unreadable Clinical Envelopes vs. Minimal Routing Metadata:</strong> Diet plans, appointments, form requests, and daily adherence logs travel solely as opaque ciphertext; cloud coordination stores only minimal routing metadata (public clinic name/slug, public keys, channel status, local CRM link number, and audit timestamps) plus Code-Only push tokens with zero patient names or medical content.</li>
+              <li><strong>Pediatric &amp; Minor Protection:</strong> Direct accounts for minors under 18 are strictly prohibited; specialists may issue Companion link codes for children solely to an adult parent or legal guardian's account.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
           <span class="faq-question-text">How can I permanently delete my account and all my data?</span>
           <span class="faq-toggle">+</span>
         </div>
@@ -826,16 +844,16 @@
           <div class="faq-answer-inner">
             You can request deletion in two ways:
             <ul>
-              <li><strong>From within the app (Fastest):</strong> Settings ← Account ← Delete Account and Data ← Confirm Deletion</li>
+              <li><strong>From within the app (Fastest):</strong> Settings ← Account ← Close Clinic &amp; Delete Account ← Export Mandatory <code>.msb</code> Archive ← Confirm Deletion</li>
               <li><strong>Via the website:</strong> Through the <a href="data-deletion.html" style="color:var(--m-primary)">Data Deletion Request page</a> on our website</li>
             </ul>
             <strong>What gets deleted:</strong>
             <ul>
-              <li>Your cloud profile data and Gold Points balance</li>
-              <li>Transaction history and synced settings</li>
-              <li>Local data on your phone (after you uninstall the app)</li>
+              <li>Your public Bio-Site, cloud profile data, active login sessions, and Gold/Blue Points balance</li>
+              <li>All Murshid Companion patient links are immediately revoked, pending 48-hour link codes are invalidated, and all cloud-relayed encrypted sync envelopes and activity feeds are stripped</li>
+              <li>Local clinic records and cryptographic keys on your phone (after mandatory encrypted <code>.msb</code> export for healthcare retention laws)</li>
             </ul>
-            <div class="ans-note warning">⚠️ Data deletion is irreversible. Make sure to export any data you need before deletion. Cloud data is deleted within 30 days.</div>
+            <div class="ans-note warning">⚠️ Data deletion is irreversible. Make sure to export and preserve your encrypted <code>.msb</code> archive and 6-digit security PIN before confirming. Web form deletion requests are processed within 48–72 business hours (max 30 days).</div>
           </div>
         </div>
       </div>

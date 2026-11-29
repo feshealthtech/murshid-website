@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Patient Companion App & Encrypted Live Sync (Murshid Client) — Murshid App</title>
-  <meta name="description" content="The definitive clinical guide for the Murshid Client companion app: encrypted QR pairing, daily hydration tracking, automated meal check-ins, and self-guided ADA exchange swaps without messaging app chaos." />
-  <meta name="keywords" content="dietitian patient companion app, client adherence tracking software, water intake tracker clinic, self-guided food exchanges, encrypted clinic pairing, Murshid app client" />
+  <title>Murshid Companion App &amp; Encrypted Live Sync — Murshid App</title>
+  <meta name="description" content="The definitive clinical guide for Murshid Companion: pairwise E2EE (X25519 + HKDF-SHA256 + AES-256-GCM) QR/PIN pairing, daily hydration tracking, automated meal check-ins, and self-guided ADA exchange swaps without messaging app chaos." />
+  <meta name="keywords" content="dietitian patient companion app, Murshid Companion, client adherence tracking software, water intake tracker clinic, self-guided food exchanges, encrypted clinic pairing" />
   <meta name="robots" content="index, follow" />
   <link rel="icon" href="../assets/logo-sq.webp" type="image/webp" />
 
@@ -15,8 +15,8 @@
   <link rel="alternate" hreflang="x-default" href="https://murshid.feshealthtech.com/features/patient-companion.html" />
 
   <!-- Open Graph / Social -->
-  <meta property="og:title" content="Patient Companion App & Encrypted Live Sync (Murshid Client) — Murshid App" />
-  <meta property="og:description" content="Professional clinical communication without messaging chaos: daily meal logs, hydration tracking, and self-guided ADA food swaps via encrypted QR pairing." />
+  <meta property="og:title" content="Murshid Companion App &amp; Encrypted Live Sync — Murshid App" />
+  <meta property="og:description" content="Professional clinical communication without messaging chaos: daily meal logs, hydration tracking, and self-guided ADA food swaps via pairwise End-to-End Encrypted QR/PIN pairing." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://murshid.feshealthtech.com/features/patient-companion.html" />
   <meta property="og:image" content="https://murshid.feshealthtech.com/assets/og-preview.jpg?v=3" />
@@ -34,8 +34,8 @@
         "@type": "WebPage",
         "@id": "https://murshid.feshealthtech.com/features/patient-companion.html",
         "url": "https://murshid.feshealthtech.com/features/patient-companion.html",
-        "name": "Patient Companion App & Encrypted Live Sync (Murshid Client) — Murshid App",
-        "description": "Comprehensive reference guide for Murshid Client companion application and encrypted synchronization with nutrition clinics.",
+        "name": "Murshid Companion App & Encrypted Live Sync — Murshid App",
+        "description": "Comprehensive reference guide for Murshid Companion and pairwise End-to-End Encrypted synchronization with nutrition clinics.",
         "breadcrumb": {
           "@type": "BreadcrumbList",
           "itemListElement": [
@@ -54,7 +54,7 @@
             {
               "@type": "ListItem",
               "position": 3,
-              "name": "Patient Companion App",
+              "name": "Murshid Companion App",
               "item": "https://murshid.feshealthtech.com/features/patient-companion.html"
             }
           ]
@@ -69,15 +69,15 @@
             "name": "How is the patient's smartphone paired with the clinic's software?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Pairing completes in seconds by scanning a dynamic encrypted QR code displayed on the dietitian's screen, or by entering a 6-digit secure token, establishing a private channel without complex login credentials."
+              "text": "The adult subscriber (or adult parent/legal guardian for pediatric care) signs in quickly using Google Sign-In (or Apple Sign-In on upcoming iOS) inside Murshid Companion, then scans a single-use 48-hour QR code, taps a smart invite link, or enters a 6-digit PIN from the dietitian and confirms the link to establish a pairwise X25519 + HKDF-SHA256 + AES-256-GCM encrypted channel."
             }
           },
           {
             "@type": "Question",
-            "name": "What can patients view and manage inside the Murshid Client app?",
+            "name": "What can patients view and manage inside the Murshid Companion app?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Patients view their structured daily meal schedule, log consumed water volume, record meal adherence, and track home body weight. They can also swap any food item for a clinically equivalent substitute from the same ADA exchange group."
+              "text": "Subscribers view their structured daily meal schedule, log consumed water volume, record meal adherence, track home body weight, manage appointment requests, and complete clinic follow-up forms. They can also swap any food item for a clinically equivalent substitute from the same ADA exchange group."
             }
           },
           {
@@ -93,7 +93,7 @@
             "name": "What happens if the patient has no internet access?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The companion app is completely offline-resilient. Diet plans, water logs, and meal check-ins function locally on the phone, queuing updates and syncing adherence metrics automatically once a connection is reestablished."
+              "text": "Murshid Companion is offline-resilient. Diet plans, water logs, and meal check-ins function locally on the phone, queuing encrypted updates and syncing adherence metrics automatically once a connection is reestablished."
             }
           },
           {
@@ -101,15 +101,15 @@
             "name": "How is confidential medical data protected between both devices?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Data transmission utilizes end-to-end encrypted transport channels. No patient records are shared with third parties or used to train external public artificial intelligence models."
+              "text": "Every clinic link uses a dedicated pairwise Curve25519 (X25519) keypair stored on each device, deriving per-channel HKDF-SHA256 keys to seal all clinical payloads with AES-256-GCM authenticated encryption (AAD), paired with Zero-Knowledge Code-Only push notifications. FES HealthTech holds zero decryption keys and cannot read patient plans or adherence logs."
             }
           },
           {
             "@type": "Question",
-            "name": "Does Murshid Client provide autonomous medical advice or automated prescriptions?",
+            "name": "Does Murshid Companion provide autonomous medical advice or automated prescriptions?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The companion app acts strictly as an adherence and communication channel delivering the dietitian's verified plan. Murshid is not a medical device (SaMD); all clinical and dietary prescriptions remain solely under the professional discretion of the licensed dietitian."
+              "text": "No. Murshid Companion acts strictly as an adherence and communication channel delivering the dietitian's verified plan. Murshid is not a medical device (SaMD) and not an emergency service; all clinical and dietary prescriptions remain solely under the professional discretion of the licensed dietitian."
             }
           }
         ]
@@ -359,20 +359,20 @@
      ════════════════════════════════════════ -->
 <section class="pillar-hero">
   <div class="container" style="text-align: center;">
-    <div class="badge-pill-main">📱 Patient Companion App — Murshid Client</div>
+    <div class="badge-pill-main">📱 Patient Companion App — Murshid Companion</div>
     <h1 style="font-size: clamp(2.2rem, 4.5vw, 3.4rem); font-weight: 900; line-height: 1.25; margin-bottom: 22px;">
       Interactive Patient Follow-Up Without Messaging Chaos<br />
-      <span style="color: #059669;">Encrypted Live Sync, Hydration Tracking, and Self-Guided Food Exchanges</span>
+      <span style="color: #059669;">Pairwise E2EE Sync, Hydration Tracking, and Self-Guided Food Exchanges</span>
     </h1>
     <p style="font-size: 1.15rem; color: var(--m-text-muted); max-width: 820px; margin: 0 auto 36px; line-height: 1.8;">
-      Bridge the communication black hole between clinical appointments. The Murshid Client companion app empowers patients to track daily meal adherence, log water intake, and perform self-guided ADA exchange swaps without spamming the dietitian's personal phone, while adherence metrics sync straight to the clinic chart.
+      Bridge the communication black hole between clinical appointments. The <strong>Murshid Companion</strong> app empowers adult subscribers (and legal guardians for pediatric care) to track daily meal adherence, log water intake, manage appointments and forms, and perform self-guided ADA exchange swaps without spamming the dietitian's personal phone, while encrypted adherence updates sync straight to the clinic chart.
     </p>
     <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
       <a href="https://play.google.com/store/apps/details?id=com.feshealthtech.murshid" target="_blank" rel="noopener noreferrer" class="m-btn m-btn-primary" style="padding: 14px 32px; font-size: 1rem; background: linear-gradient(135deg, #059669 0%, #047857 100%);">
         <span>Download Murshid Free</span>
       </a>
-      <a href="../index.html#pillars" class="m-btn m-btn-outline" style="padding: 14px 26px; font-size: 1rem;">
-        <span>Explore Platform Pillars</span>
+      <a href="../companion/index.html" class="m-btn m-btn-outline" style="padding: 14px 26px; font-size: 1rem;">
+        <span>Murshid Companion Portal ↗</span>
       </a>
     </div>
   </div>
@@ -431,10 +431,10 @@
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; margin-bottom: 40px;">
       <div style="background: var(--m-bg); border: 1px solid var(--m-border); border-radius: 16px; padding: 28px;">
         <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 12px; color: #059669; display: flex; align-items: center; gap: 10px;">
-          <span>📲</span> Instant Encrypted QR Pairing
+          <span>📲</span> Authenticated 48-Hour E2EE QR &amp; PIN Pairing
         </h3>
         <p style="color: var(--m-text-muted); line-height: 1.7; font-size: 0.95rem;">
-          The patient scans an encrypted QR code directly from the dietitian's tablet or computer. The active diet plan and water target transfer in under a second without account creation hurdles.
+          After quick one-tap Google Sign-In (or Apple Sign-In on upcoming iOS), the adult subscriber scans a single-use 48-hour QR code, opens a smart invite link, or enters a 6-digit PIN and confirms linking inside Murshid Companion—instantly establishing a pairwise <code>X25519 + HKDF-SHA256 + AES-256-GCM</code> encrypted channel.
         </p>
       </div>
 
@@ -449,10 +449,10 @@
 
       <div style="background: var(--m-bg); border: 1px solid var(--m-border); border-radius: 16px; padding: 28px;">
         <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 12px; color: #059669; display: flex; align-items: center; gap: 10px;">
-          <span>💧</span> Smart Hydration & Meal Check-Ins
+          <span>💧</span> Smart Hydration &amp; Meal Check-Ins
         </h3>
         <p style="color: var(--m-text-muted); line-height: 1.7; font-size: 0.95rem;">
-          Engaging visual trackers record daily cups of water consumed and completed meals. Adherence percentages compile automatically and sync to the clinician's Patient 360 view.
+          Engaging visual trackers record daily cups of water consumed and completed meals. Encrypted adherence updates compile automatically and sync directly into the clinician's Patient 360 view.
         </p>
       </div>
     </div>
@@ -466,30 +466,30 @@
   <div class="container">
     <div class="section-head">
       <span class="subhead">Practical Clinical Scenario</span>
-      <h2>In-Clinic Pairing & Remote Adherence Monitoring</h2>
+      <h2>In-Clinic Pairing &amp; Remote Adherence Monitoring</h2>
       <p>How the interactive pairing workflow unfolds during a consultation:</p>
     </div>
 
     <div style="max-width: 860px; margin: 0 auto;">
       <div class="workflow-card">
         <div class="workflow-step-num">Step 1</div>
-        <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 10px; color: var(--m-text);">Generate Encrypted QR Token in Clinic</h3>
+        <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 10px; color: var(--m-text);">Generate 48-Hour Encrypted QR / PIN Code in Clinic</h3>
         <p style="color: var(--m-text-muted); line-height: 1.7; font-size: 0.95rem;">
-          Upon finalizing the diet plan, the dietitian taps "Pair Client". A dynamic encrypted QR code appears. The patient opens Murshid Client on their smartphone and scans it in one second.
+          After obtaining client consent, the dietitian generates a single-use 48-hour QR code, smart invite link, or 6-digit PIN. The signed-in adult subscriber (or parent/guardian for pediatric care) scans it in Murshid Companion and taps Confirm to activate the pairwise E2EE link.
         </p>
       </div>
 
       <div class="workflow-card">
         <div class="workflow-step-num">Step 2</div>
-        <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 10px; color: var(--m-text);">Instant Plan & Hydration Target Transmission</h3>
+        <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 10px; color: var(--m-text);">End-to-End Encrypted Plan &amp; Hydration Transmission</h3>
         <p style="color: var(--m-text-muted); line-height: 1.7; font-size: 0.95rem;">
-          The daily meal schedule, portion sizes, timing, and personalized hydration goals load instantly onto the patient's device, operational completely offline throughout their day.
+          The daily meal schedule, portion sizes, timing, appointments, and personalized hydration goals decrypt locally onto the subscriber's device and operate smoothly offline throughout their day.
         </p>
       </div>
 
       <div class="workflow-card">
         <div class="workflow-step-num">Step 3</div>
-        <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 10px; color: var(--m-text);">Daily Check-Ins & Autonomous Meal Swaps</h3>
+        <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 10px; color: var(--m-text);">Daily Check-Ins &amp; Autonomous Meal Swaps</h3>
         <p style="color: var(--m-text-muted); line-height: 1.7; font-size: 0.95rem;">
           The patient logs water intake and confirms eaten meals. When dining out, they swap grilled salmon for grilled chicken; the app verifies exchange equivalency automatically.
         </p>
@@ -513,7 +513,7 @@
   <div class="container">
     <div class="section-head">
       <span class="subhead">Technical Comparison</span>
-      <h2>Murshid Client vs Unstructured Messaging Follow-Up</h2>
+      <h2>Murshid Companion vs Unstructured Messaging Follow-Up</h2>
       <p>Compare clinical privacy, patient autonomy, and compliance analytics:</p>
     </div>
 
@@ -521,8 +521,8 @@
       <table class="deep-table">
         <thead>
           <tr>
-            <th>Clinical & Operational Criteria</th>
-            <th>Murshid Client Companion App</th>
+            <th>Clinical &amp; Operational Criteria</th>
+            <th>Murshid Companion App</th>
             <th>Messaging Apps (WhatsApp / SMS)</th>
             <th>Static Paper Handouts</th>
           </tr>
@@ -542,7 +542,7 @@
           </tr>
           <tr>
             <td><strong>Interactive Hydration Tracking</strong></td>
-            <td><span class="check-yes">✓ Visual daily cup logging & streaks</span></td>
+            <td><span class="check-yes">✓ Visual daily cup logging &amp; streaks</span></td>
             <td>Subjective verbal estimates at visit</td>
             <td>Non-existent or easily forgotten</td>
           </tr>
@@ -554,7 +554,7 @@
           </tr>
           <tr>
             <td><strong>Offline-Resilient Usability</strong></td>
-            <td><span class="check-yes">✓ Works locally with background sync</span></td>
+            <td><span class="check-yes">✓ Works locally with encrypted background sync</span></td>
             <td><span class="cross-no">✗ Requires constant internet access</span></td>
             <td>Offline but lacks digital tracking</td>
           </tr>
@@ -578,12 +578,12 @@
     <div class="faq-block">
       <div class="faq-card">
         <h3><span>❓</span> How is the patient's smartphone paired with the clinic's software?</h3>
-        <p>Pairing completes in seconds by scanning a dynamic encrypted QR code displayed on the dietitian's screen, or by entering a 6-digit secure token, establishing a private channel without complex login credentials.</p>
+        <p>The adult subscriber (or adult parent/legal guardian for pediatric care) signs in quickly using Google Sign-In (or Apple Sign-In on upcoming iOS) inside Murshid Companion, then scans a single-use 48-hour QR code, taps a smart invite link, or enters a 6-digit PIN from the dietitian and confirms the link to establish a pairwise <code>X25519 + HKDF-SHA256 + AES-256-GCM</code> encrypted channel.</p>
       </div>
 
       <div class="faq-card">
-        <h3><span>❓</span> What can patients view and manage inside the Murshid Client app?</h3>
-        <p>Patients view their structured daily meal schedule, log consumed water volume, record meal adherence, and track home body weight. They can also swap any food item for a clinically equivalent substitute from the same ADA exchange group.</p>
+        <h3><span>❓</span> What can patients view and manage inside the Murshid Companion app?</h3>
+        <p>Subscribers view their structured daily meal schedule, log consumed water volume, record meal adherence, track home body weight, manage appointment requests, and complete clinic follow-up forms. They can also swap any food item for a clinically equivalent substitute from the same ADA exchange group.</p>
       </div>
 
       <div class="faq-card">
@@ -593,17 +593,17 @@
 
       <div class="faq-card">
         <h3><span>❓</span> What happens if the patient has no internet access?</h3>
-        <p>The companion app is completely offline-resilient. Diet plans, water logs, and meal check-ins function locally on the phone, queuing updates and syncing adherence metrics automatically once a connection is reestablished.</p>
+        <p>Murshid Companion is offline-resilient. Diet plans, water logs, and meal check-ins function locally on the phone, queuing encrypted updates and syncing adherence metrics automatically once a connection is reestablished.</p>
       </div>
 
       <div class="faq-card">
         <h3><span>❓</span> How is confidential medical data protected between both devices?</h3>
-        <p>Data transmission utilizes end-to-end encrypted transport channels. No patient records are shared with third parties or used to train external public artificial intelligence models.</p>
+        <p>Every clinic link uses a dedicated pairwise <strong>Curve25519 (X25519)</strong> keypair stored on each device, deriving per-channel <strong>HKDF-SHA256</strong> keys to seal all clinical payloads with <strong>AES-256-GCM</strong> authenticated encryption (<code>AAD</code>), paired with Zero-Knowledge Code-Only push notifications. FES HealthTech holds zero decryption keys and cannot read patient plans or adherence logs.</p>
       </div>
 
       <div class="faq-card">
-        <h3><span>❓</span> Does Murshid Client provide autonomous medical advice or automated prescriptions?</h3>
-        <p>No. The companion app acts strictly as an adherence and communication channel delivering the dietitian's verified plan. Murshid is not a medical device (SaMD); all clinical and dietary prescriptions remain solely under the professional discretion of the licensed dietitian.</p>
+        <h3><span>❓</span> Does Murshid Companion provide autonomous medical advice or automated prescriptions?</h3>
+        <p>No. Murshid Companion acts strictly as an adherence and communication channel delivering the dietitian's verified plan. Murshid is not a medical device (SaMD) and not an emergency service; all clinical and dietary prescriptions remain solely under the professional discretion of the licensed dietitian.</p>
       </div>
     </div>
   </div>
