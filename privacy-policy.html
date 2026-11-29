@@ -130,7 +130,7 @@
       <div class="m-label">Legal</div>
       <h1 class="m-title">Privacy Policy</h1>
       <p class="m-subtitle" style="margin:0;">We are committed to protecting your data and your patients' data with the highest security and privacy standards.</p>
-      <span class="legal-last-updated">Last Updated: October 14, 2026</span>
+      <span class="legal-last-updated">Last Updated: November 29, 2026</span>
     </div>
   </div>
 </section>
@@ -168,7 +168,7 @@
       <div class="legal-section" id="section1">
         <h2 class="legal-section-title"><span class="section-num">1</span> Introduction and Service Definition</h2>
         <p>Welcome to <strong>Murshid</strong>, the smart clinic management app designed for dietitians. This app is developed and fully managed by <strong>FES HealthTech</strong>, a company specializing in nutritional care technologies and medical content platforms.</p>
-        <p>This document defines the privacy policy applicable to the Murshid app, detailing the data we collect, how we use it, who we may share it with, and the safeguards we employ to protect it. <strong>This policy was last updated on October 14, 2026.</strong></p>
+        <p>This document defines the privacy policy applicable to the Murshid app, detailing the data we collect, how we use it, who we may share it with, and the safeguards we employ to protect it. <strong>This policy was last updated on November 29, 2026.</strong></p>
         <div class="legal-highlight">
           <p>⚠️ <strong>Important Notice:</strong> Please read this policy carefully before using the app. Your use of the Murshid app implies your full acceptance of the terms, conditions, and practices described in this document. If you do not agree to any of these terms, please stop using the app immediately.</p>
         </div>
@@ -224,6 +224,9 @@
 
         <h3>J) Clinical Audio Notes &amp; Voice Memos (Strict Local Storage)</h3>
         <p>Murshid includes a clinical notebook feature allowing you to record verbal patient observations, dictations, or clinical voice memos. When you record audio, the sound file is stored strictly in your device's local application sandbox. Audio recordings are NEVER uploaded to cloud servers, never processed through external cloud transcription APIs, never monitored, and never accessible to FES HealthTech or third parties.</p>
+
+        <h3>K) Cryptographic Vault Verification Metadata (Zero-Knowledge PIN Protection)</h3>
+        <p>To safeguard your encrypted clinic backups and digital signatures without ever accessing your private keys or backup archives, our cloud security vault (<code>users/{uid}/secure/vault</code>) stores strictly non-decryptable verification metadata: a one-way salted/peppered <strong>scrypt</strong> verifier hash of your 6-digit backup security PIN, a split-trust session release parameter, anti-brute-force cooldown counters, and your public <strong>Ed25519</strong> verification key. FES HealthTech NEVER stores your 6-digit PIN, backup decryption keys, or private signing keys, and cannot independently decrypt any <code>.msb</code> backup archive without your PIN.</p>
       </div>
 
       <div class="m-divider"></div>
@@ -285,8 +288,8 @@
             </tr>
             <tr>
               <td><strong>Google Drive</strong></td>
-              <td>Optional encrypted backup</td>
-              <td>Encrypted database file only (cannot be read without the user's key)</td>
+              <td>Optional encrypted clinic backup &amp; restore (<code>drive.appdata</code> &amp; <code>drive.file</code>)</td>
+              <td>AES-256-GCM encrypted <code>.msb</code> archive only, sealed by your 6-digit PIN (stored on your personal Google Drive outside FES HealthTech servers; unreadable without your PIN)</td>
               <td><a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a></td>
             </tr>
           </tbody>
@@ -304,8 +307,8 @@
         <h2 class="legal-section-title"><span class="section-num">5</span> Patient Data Protection and Geographical Residency</h2>
         <p>Recognizing the highly sensitive nature of patients' health and financial data, we adopt the highest technical and legal standards for data protection and geographical residency worldwide:</p>
         <ul>
-          <li><strong>AES-256 Encryption and Hardware Keystore/Keychain:</strong> The local Isar DB database is fully encrypted using the Advanced Encryption Standard (AES-256). Encryption keys are generated and stored locally in the device's secure hardware repository (Keystore on Android and Keychain on iOS), in a completely isolated environment (Zero-Knowledge Architecture). The company holds no cloud encryption keys and cannot decrypt or recover the data in case the device is lost or damaged without a previous backup.</li>
-          <li><strong>Local Storage and Global Data Residency:</strong> Since all patient data is stored locally ONLY on the dietitian's device within their country, the app voluntarily and autonomously complies with the geographical residency and health data localization requirements set out in global and regional regulations, such as: the General Data Protection Regulation (GDPR) in the EU, the Personal Data Protection Law (PDPL) in Saudi Arabia, the UAE Personal Data Protection Law, and health privacy laws (such as HIPAA frameworks for independent practitioners).</li>
+          <li><strong>AES-256 Encryption and Hardware Keystore/Keychain:</strong> The local Isar DB database is fully encrypted using the Advanced Encryption Standard (AES-256). Encryption keys are generated and stored locally in the device's secure hardware repository (Keystore on Android and Keychain on iOS), in a completely isolated environment (Zero-Knowledge Architecture). Under our Split-Trust PIN Vault design, FES HealthTech holds no cloud decryption keys or 6-digit backup PINs and cannot decrypt or recover local data or <code>.msb</code> backup archives without your user-held PIN and prior backup.</li>
+          <li><strong>Local Storage and Global Data Residency:</strong> Since all patient data is stored locally ONLY on the dietitian's device within their country, the app voluntarily and autonomously complies with the geographical residency and health data localization requirements set out in global and regional regulations, such as: the General Data Protection Regulation (GDPR) in the EU, the Personal Data Protection Law (PDPL) in Saudi Arabia, the UAE Personal Data Protection Law, and health privacy laws (such as HIPAA frameworks for independent practitioners). Should you voluntarily opt in to personal Google Drive cloud backups under explicit in-app consent, encrypted <code>.msb</code> archives are stored directly on your own Google Drive account outside FES HealthTech servers under your direct contract with Google LLC.</li>
           <li><strong>End-to-End Encrypted Patient Web Form:</strong> The Patient Web Form is designed to run entirely client-side using the browser's Web Crypto API. Encryption takes place locally on the patient's device using the dietitian's public key before the file is shared. This ensures that even during transit, the data remains fully encrypted and unreadable by intermediate networks, ISPs, or FES HealthTech.</li>
           <li><strong>OCR Image Processing and Privacy Protection:</strong> When the OCR feature is invoked, the selected image is transmitted upon the dietitian's request via an encrypted channel (SSL/TLS) for digital and real-time processing via the API, without any human review and without being saved on the company's servers. Google's privacy terms are enforced, which prevent the exploitation of API data to train models, and the dietitian is always advised to focus the camera on the medical table area and the required numbers.</li>
           <li><strong>Screenshot Prevention and Privacy Mode:</strong> Screenshot protection is automatically enabled on sensitive screens, in addition to the "Financial Privacy Mode" feature that obscures numbers and data with a single touch in front of clinic visitors.</li>
@@ -314,7 +317,7 @@
           <li><strong>Temporary Local Cache Encryption &amp; Automated Purging:</strong> To support local synchronization, secure document exports, and PDF generation, the App temporarily caches encrypted transfer bundles within sandboxed local application directories on the specialist's device. To minimize attack surface and prevent data residue, these temporary artifacts are automatically shredded and purged following defined lifecycles (temporary staging folders within 2 hours, and encrypted backup staging archives within 12 hours).</li>
         </ul>
         <div class="legal-highlight">
-          <p>🔒 <strong>Zero-Knowledge Architecture &amp; Data Residency Guarantee:</strong> Because all sensitive patient records, consultation notes, and health metrics are encrypted locally with hardware-bound keys and never touch FES HealthTech cloud servers, FES HealthTech operates in an absolute Zero-Knowledge capacity regarding patient health information. Only the practicing specialist possesses the cryptographic keys to decrypt and view patient records, satisfying the strictest global health data residency mandates.</p>
+          <p>🔒 <strong>Zero-Knowledge Architecture &amp; Data Residency Guarantee:</strong> Because sensitive patient records, consultation notes, and health metrics are kept locally on your device and any optional cloud backups are sealed by your user-held 6-digit security PIN before upload, FES HealthTech operates in a strict Zero-Knowledge capacity regarding patient health records and holds no decryption keys capable of opening patient files or <code>.msb</code> archives.</p>
         </div>
 
         <p class="legal-sub-title">Device Hardware Permissions Disclosures (Operating System Runtime Controls)</p>
@@ -362,16 +365,21 @@
       <!-- Section 6 -->
       <div class="legal-section" id="section6">
         <h2 class="legal-section-title"><span class="section-num">6</span> Backup on Google Drive and Google API Requirements</h2>
-        <p>The Murshid app provides an optional backup feature using Google Drive. Here are the full details and compliance disclosures:</p>
+        <p>The Murshid app provides an optional, user-controlled encrypted backup feature using your personal Google Drive account. Here are the exact technical and compliance disclosures:</p>
         <ul>
-          <li><strong>Completely Optional:</strong> The backup feature is disabled by default and you must enable it manually with your explicit consent.</li>
-          <li><strong>Encryption Before Upload:</strong> The database file is fully encrypted with a key derived from your account data before being uploaded to Google Drive. Even if a third party gains access to this file, they will not be able to read its contents.</li>
-          <li><strong>Limited Access Scope (drive.appdata scope):</strong> The app requests access strictly to its own hidden application folder (<code>appDataFolder</code>), which does not appear in your visible Google Drive and cannot be accessed by any other app (with temporary read-only compatibility via <code>drive.file</code> solely to recover legacy pre-update backups).</li>
-          <li><strong>We Do Not See Your Personal Files:</strong> The limited scope means the Murshid app cannot under any circumstances see your personal files, photos, or any other content in Google Drive.</li>
-          <li><strong>Managing Backups:</strong> You can delete the backup at any time from within the app settings or via the app permissions management in your Google account.</li>
+          <li><strong>Completely Optional &amp; Explicit Cross-Border Consent:</strong> Cloud backup is disabled by default. Before activation, you must set a 6-digit security PIN, review and accept our explicit in-app disclosure acknowledging that storing encrypted backups on your personal Google Drive account constitutes voluntary cloud storage on Google infrastructure outside FES HealthTech servers, and authorize your personal Google account.</li>
+          <li><strong>Zero-Knowledge Split-Trust Encryption Before Upload:</strong> Your clinic database and attachments are compressed and encrypted strictly on your device into a <code>.msb</code> archive using authenticated <strong>AES-256-GCM</strong> with a dedicated 256-bit key whose header is wrapped by your user-held <strong>6-digit security PIN</strong> and split-trust verification parameter. Neither Google nor FES HealthTech can read or decrypt your <code>.msb</code> backup archives without your PIN.</li>
+          <li><strong>Required Google Drive Scopes (<code>drive.appdata</code> &amp; <code>drive.file</code>):</strong> When enabling Google Drive backup, Murshid requests and requires two complementary, least-privilege scopes together:
+            <ul style="margin-top:6px;">
+              <li><code>drive.appdata</code> (Hidden App Data Folder): Stores your encrypted <code>.msb</code> backups inside a hidden, app-isolated space in your Google Drive so they do not appear in general folders and cannot be accidentally modified or deleted by other applications.</li>
+              <li><code>drive.file</code> (App-Created Backup Files): Enables Murshid exclusively to read, restore, manage, and delete Murshid-created backup files stored in the dedicated backup folder.</li>
+            </ul>
+          </li>
+          <li><strong>Strict Isolation From Personal Drive Files:</strong> Neither scope grants Murshid access to inspect, list, read, or modify unrelated files or content in your Google Drive account.</li>
+          <li><strong>In-App Backup Management &amp; Integrity Protection:</strong> You can list and permanently delete cloud backups directly inside Murshid Settings, or revoke access at any time via your Google Account permissions. To prevent accidental unrecoverability of earlier backup generations, the app strictly prevents deleting the sole remaining PIN-protected (<code>v3</code>) cloud backup while older backup files remain in Drive until you create a fresh <code>v3</code> backup or remove the older files first.</li>
         </ul>
         <div class="legal-highlight">
-          <p>🌐 <strong>Compliance with Google API Services User Data Policy:</strong> The use of information received from Google APIs and its transfer to any other app complies with the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" style="color:var(--m-primary); text-decoration:underline;">Google API Services User Data Policy</a>, including the Limited Use requirements. No data from Google Drive is shared with third parties, exploited for advertising purposes, or subject to human review.</p>
+          <p>🌐 <strong>Compliance with Google API Services User Data Policy:</strong> The use of information received from Google APIs and its transfer to any other app strictly complies with the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" style="color:var(--m-primary); text-decoration:underline;">Google API Services User Data Policy</a>, including the Limited Use requirements. No data from Google Drive is transferred to FES HealthTech servers, shared with third parties, exploited for advertising purposes, or subject to human review.</p>
         </div>
       </div>
 
@@ -543,9 +551,14 @@
               <td>Auto-deleted after the period ends</td>
             </tr>
             <tr>
-              <td>Google Drive Backup</td>
-              <td>Until manually deleted from your account</td>
-              <td>Can be deleted anytime directly from the App Data folder settings in your Google account (the company has no access post-account deletion)</td>
+              <td>Vault Verification Metadata &amp; Public Signing Key (Firestore)</td>
+              <td>While account remains active or preserved for 10-year archive recovery &amp; verification integrity</td>
+              <td>Zero decryption keys stored; preserves only non-decryptable split-trust PIN verification hash &amp; public Ed25519 key unless purged</td>
+            </tr>
+            <tr>
+              <td>Google Drive Backup (<code>.msb</code>)</td>
+              <td>Until manually deleted inside the app or from your Google account</td>
+              <td>Recent backups reside in hidden <code>appDataFolder</code>; deletable anytime inside Murshid Settings or Google Account permissions (FES HealthTech has zero post-deletion access)</td>
             </tr>
           </tbody>
         </table>

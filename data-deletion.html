@@ -545,7 +545,7 @@
       <span style="color:var(--m-text-muted)">→</span>
       <strong>"Close Clinic &amp; Delete Account" 🗑️</strong>
       <span style="color:var(--m-text-muted)">→</span>
-      <span>Export Mandatory Encrypted Backup (<code>.mbk</code>)</span>
+      <span>Export Mandatory Encrypted Backup (<code>.msb</code>)</span>
       <span style="color:var(--m-text-muted)">→</span>
       <span>Confirm Phrase</span>
     </div>
@@ -563,7 +563,7 @@
           <li>Public bio website (<code>specialist_sites</code>), reserved clinic URL slug (<code>slug_registry</code>), and uploaded public site media in Firebase Storage</li>
           <li>All Murshid Companion patient links are revoked with encrypted channels stripped, and all pending link codes are invalidated</li>
           <li>Wallet Gold &amp; Blue point balances are zeroed and non-store platform grants are revoked with an audit entry</li>
-          <li>Cloud Google Drive OAuth refresh tokens are deleted and all active login sessions are revoked immediately</li>
+          <li>All active login sessions are revoked immediately and local device Google Drive authorization state is cleared (FES HealthTech servers store zero Google Drive OAuth refresh tokens)</li>
         </ul>
         <div class="del-card-note">⏱ Executed immediately in-app, or within 48–72 business hours (max 30 days) for web form requests</div>
       </div>
@@ -573,17 +573,17 @@
         <span class="del-card-title">📱 Local Device Wipe &amp; Encrypted Archive</span>
         <ul>
           <li>All local clinic Isar database records, patient files, images, and local cryptographic keys are wiped from your device upon confirmation</li>
-          <li><strong>Mandatory 10-Year Archive (<code>.mbk</code>):</strong> Before deletion, the app requires exporting your encrypted backup in compliance with healthcare retention laws</li>
-          <li>Any personal Google Drive backups reside in your own Drive account and can be deleted directly by you at any time</li>
+          <li><strong>Mandatory 10-Year Archive (<code>.msb</code>):</strong> Before deletion, the app requires exporting your encrypted backup and preserving it alongside your 6-digit security PIN in compliance with healthcare retention laws</li>
+          <li>Your encrypted Google Drive backups reside in your personal Google account (with recent backups stored in the hidden <code>appDataFolder</code>) and can be deleted inside the app prior to closure or via Google Account permissions at any time; FES HealthTech servers have zero access to your Drive files</li>
         </ul>
         <div class="del-card-note">Murshid operates on a Zero-Knowledge local-first architecture and never stores unencrypted patient medical records on its servers.</div>
       </div>
 
       <!-- Card 3: Retained for Legal & Archive Recovery -->
       <div class="del-card del-card-blue">
-        <span class="del-card-title">🛡️ Retained Strictly for Compliance &amp; Recovery</span>
+        <span class="del-card-title">🛡️ Retained Strictly for Compliance &amp; Archive Recovery</span>
         <ul>
-          <li><strong>Encrypted Backup Vault Key (<code>secure/vault</code>):</strong> Preserved securely so you can restore your 10-year <code>.mbk</code> clinical archive if you return later</li>
+          <li><strong>Vault PIN Verification Metadata &amp; Public Key Registry (<code>secure/vault</code> &amp; <code>public_key_registry</code>):</strong> Servers NEVER hold your backup decryption keys or 6-digit PIN; only non-decryptable split-trust PIN verification metadata and your public Ed25519 verification key are preserved so you can unwrap your 10-year <code>.msb</code> archive using your PIN alone and preserve signature verification integrity if you return later</li>
           <li><strong>Phone Number Quarantine (90 days):</strong> Verified clinic phone numbers enter a 90-day anti-abuse cooldown</li>
           <li><strong>Financial &amp; Legal Audit Logs:</strong> Billing and closure audit trails are retained strictly as required by tax and accounting regulations</li>
           <li><strong>Dual-Persona Isolation:</strong> If the same email also uses Murshid Companion as a patient, that subscriber profile remains untouched</li>
@@ -601,7 +601,7 @@
 
   <div class="legal-highlight gold" style="background: rgba(56,189,248,0.07); border-color: rgba(56,189,248,0.3);">
     <strong style="color:#38bdf8;">⚖️ Regulatory Record Retention &amp; Reactivation</strong>
-    Under Article (31) of the Healthcare Professions Law and PDPL, healthcare practitioners must retain patient clinical records for at least 10 years. If you sign back into Murshid in the future with the same account, your account will reactivate cleanly so you can import your preserved <code>.mbk</code> archive (welcome bonuses are never re-granted).
+    Under Article (31) of the Healthcare Professions Law and PDPL, healthcare practitioners must retain patient clinical records for at least 10 years. Storing your exported <code>.msb</code> archive securely together with your 6-digit security PIN is essential (archives cannot be decrypted without your PIN); if you sign back into Murshid in the future with the same account, your account will reactivate cleanly so you can import your preserved <code>.msb</code> archive using your PIN (welcome bonuses are never re-granted).
   </div>
 
   <!-- 4. Form -->
@@ -757,7 +757,7 @@
       <div class="del-alt-step">
         <div class="del-alt-step-num">3</div>
         <span class="del-alt-step-emoji">💾</span>
-        <div class="del-alt-step-label">Export .mbk Backup</div>
+        <div class="del-alt-step-label">Export .msb Backup</div>
       </div>
       <div class="del-alt-arrow">→</div>
       <div class="del-alt-step">

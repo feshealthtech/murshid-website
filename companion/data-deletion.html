@@ -472,7 +472,7 @@
         <ul>
           <li>Your subscriber cloud profile (<code>patients</code>), public keys, and Firebase Authentication account for standalone accounts (for Dual-Persona users who also hold an active Specialist account on Murshid under the same email, only the Murshid Companion persona and data are purged while the Specialist sign-in remains preserved).</li>
           <li>All personal identifiers (email, public key, legacy name/phone) and all encrypted payloads (plans, daily telemetry, appointments, and form requests) are permanently stripped from cloud linkage records (<code>clinic_links</code>), leaving only a PII-free anonymized <code>REVOKED</code> status flag so the clinic is notified that sync has permanently ended.</li>
-          <li>All connected clinic sub-records, subscriber cloud vault keys, and ephemeral coordination channels.</li>
+          <li>All connected clinic sub-records, cloud vault PIN verification metadata &amp; epoch records (<code>secure/vault</code> &amp; <code>epochs</code>), and ephemeral coordination channels.</li>
         </ul>
       </div>
 
@@ -490,9 +490,9 @@
       <div class="del-card del-card-blue">
         <span class="del-card-title">☁️ Personal Google Drive Backups</span>
         <ul>
-          <li>Your encrypted <code>.mcb</code> backups reside strictly inside your private Google Drive.</li>
-          <li>FES HealthTech has zero access to your Google Drive.</li>
-          <li>You can delete your backup file anytime directly via your Google Drive interface.</li>
+          <li>Your encrypted <code>.mcb</code> backups reside inside the <strong>hidden application space (<code>appDataFolder</code>)</strong> of your personal Google Drive (and therefore do not appear as regular visible folders; you can delete them inside the app prior to account deletion or remove app data via your Google Account permissions).</li>
+          <li>FES HealthTech has zero access to inspect or delete files inside your Google Drive account.</li>
+          <li><strong>Impact of Account Deletion:</strong> Completing account deletion permanently destroys your local encryption keys and purges your cloud vault verification record (<code>secure/vault</code>), rendering any previous <code>.mcb</code> backups on Google Drive or your device permanently unusable and unrecoverable.</li>
         </ul>
       </div>
 
