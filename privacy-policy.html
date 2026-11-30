@@ -211,7 +211,7 @@
         <p>The subscription system, Gold Points balance, and Blue Points are managed via <strong>Cloud Firestore</strong>. Cloud servers exclusively process and store the following operational data: the email address linked to the account, subscription details, points balance history, and dates of consumption transactions.</p>
 
         <h3>F) Device and Session Management Data</h3>
-        <p>We collect hardware and connectivity identifiers including your <strong>Device Name/Model</strong>, <strong>Device ID</strong>, and <strong>Approximate Location (Country-level only, via IP)</strong>. We also monitor active sessions, last seen timestamps, and login attempts. This data is essential to link your device securely to your digital wallet, manage multi-device conflicts, enforce account-sharing prohibitions, and prevent abuse of the rewarded advertising system. We NEVER collect precise GPS location data, and your device/session data is never used for direct marketing.</p>
+        <p>We collect hardware and connectivity identifiers including your <strong>Device Name/Model</strong>, <strong>Device ID</strong>, and <strong>Approximate Location (country, approximate city/region, and device timezone — derived exclusively via our first-party Cloudflare edge routing and server-side local GeoIP lookup without storing raw IP addresses or calling external third-party IP lookup APIs)</strong>. We also monitor active sessions, last seen timestamps, and login attempts. This data is essential to link your device securely to your digital wallet, manage multi-device conflicts, enforce account-sharing prohibitions, and prevent abuse of the rewarded advertising system. We NEVER collect precise GPS location data, and your device/session data is never used for direct marketing.</p>
 
         <h3>G) Billing and Financial Transactions Data</h3>
         <p>The app allows issuing electronic invoices and financial receipts (such as simplified invoices compatible with ZATCA in Saudi Arabia, VAT settings, and customized global currencies). All billing data and financial records are stored locally ONLY on the dietitian's device under financial privacy mode, and are NEVER uploaded to any external servers.</p>
@@ -587,9 +587,9 @@
               <td>All active and suspended links are revoked immediately, and all encrypted sync envelopes and activity feeds are stripped upon clinic closure or subscriber account deletion</td>
             </tr>
             <tr>
-              <td>Clinical Link Lifecycle Audit History (Zero Clinical Content)</td>
-              <td>Retained for anti-fraud, compliance, and dispute auditability</td>
-              <td>Contains zero medical or encrypted clinical content; preserves strictly non-clinical link period timestamps, closure reasons, and public clinic identifiers</td>
+              <td>Clinical Link Lifecycle &amp; Eligibility Attestation Audit History (Zero Clinical Content)</td>
+              <td>Retained for anti-fraud, legal compliance, and dispute auditability</td>
+              <td>Contains zero medical or minor personal information; preserves strictly non-clinical link period timestamps, closure reasons, public clinic identifiers, and adult (18+) / guardian custody attestation timestamps and policy versions</td>
             </tr>
           </tbody>
         </table>
@@ -600,12 +600,12 @@
 
       <!-- Section 11 -->
       <div class="legal-section" id="section11">
-        <h2 class="legal-section-title"><span class="section-num">11</span> Privacy of Minors</h2>
-        <p>The Murshid app is designed exclusively for use by qualified adult dietitians aged <strong>18 years or older</strong>. This app is not directed at minors and they are not permitted to use it directly.</p>
+        <h2 class="legal-section-title"><span class="section-num">11</span> Privacy of Minors &amp; Dual-Lock Guardian Protection</h2>
+        <p>The Murshid app is designed exclusively for use by qualified adult dietitians aged <strong>18 years or older</strong>, who must explicitly confirm their 18+ professional status and accept our Terms and Privacy Policy at sign-in. This app is not directed at minors and they are not permitted to use it directly.</p>
         <div class="legal-highlight warning">
           <p>🚸 <strong>We Do Not Collect Data from Minors:</strong> We do not knowingly collect any personal data from individuals under the age of 18. If we discover that a minor has registered an account on the app, we will immediately delete their account and all associated data without prior notice.</p>
         </div>
-        <p>Regarding data of minor patients (patients treated by the dietitian, including any minor patient whose health intake is submitted via the Patient Follow-up Web Form or whose care plan is synced through <strong>Murshid Companion</strong>), that data falls under the full responsibility of the registered dietitian, subject to child health data protection laws applicable in the respective country. Direct accounts and independent use of Murshid Companion by minors under 18 are strictly prohibited: the dietitian is obligated to obtain verified legal consent from parents or guardians before sending web form links and to issue <strong>Murshid Companion</strong> link codes for pediatric patients <strong>exclusively to an authenticated adult parent or legal guardian's account</strong>.</p>
+        <p>Regarding minor patients treated by the dietitian (including pediatric cases using the Patient Follow-up Web Form or synced through <strong>Murshid Companion</strong>), full legal responsibility as Data Controller rests with the registered dietitian under applicable child health data protection laws. Direct accounts and independent use of the web form or Murshid Companion by minors under 18 are strictly prohibited, enforced through our <strong>Dual-Lock Guardian Workflow</strong>: (1) when creating a web form link, pushing an in-app form, or issuing/reactivating a Companion link code for a minor under 18, the specialist must check a mandatory confirmation box affirming parental/guardian consent and delivery strictly to an adult parent or legal guardian (18+); and (2) the adult guardian must independently confirm adult guardian custody inside the web form (sealed locally inside the encrypted <code>.mrshed</code> file) or inside Murshid Companion before claiming the clinic link (recorded solely as non-clinical timestamps and policy versions without transmitting minor age, birth date, or names to company servers).</p>
       </div>
 
       <div class="m-divider"></div>
