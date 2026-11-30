@@ -382,14 +382,19 @@ export async function handleWorkerRequest(request, env, fetchImpl = fetch) {
 
       const headers = applyBioSecurityHeaders(ssrResponse.headers);
       const rawCacheControl = (headers.get('cache-control') || '').toLowerCase();
+      const sMaxAgeMatch = rawCacheControl.match(/(?:^|[,\s])s-maxage\s*=\s*(\d+)/);
+      const maxAgeMatch = rawCacheControl.match(/(?:^|[,\s])max-age\s*=\s*(\d+)/);
+      const explicitSMaxAge = sMaxAgeMatch ? Number.parseInt(sMaxAgeMatch[1], 10) : null;
+      const explicitMaxAge = maxAgeMatch ? Number.parseInt(maxAgeMatch[1], 10) : null;
+
       const isUncacheable =
         rawCacheControl.includes('no-cache') ||
         rawCacheControl.includes('no-store') ||
-        rawCacheControl.includes('private');
+        rawCacheControl.includes('private') ||
+        explicitMaxAge === 0 ||
+        explicitSMaxAge === 0;
 
-      // Respect explicit shorter edge TTLs sent by upstream (e.g. s-maxage=300 on temporary maintenance pages)
-      const sMaxAgeMatch = rawCacheControl.match(/(?:^|[,\s])s-maxage\s*=\s*(\d+)/);
-      const explicitSMaxAge = sMaxAgeMatch ? Number.parseInt(sMaxAgeMatch[1], 10) : null;
+      // Respect explicit shorter edge TTLs sent by upstream (e.g. s-maxage=300 or dynamic remaining hosting TTL)
       const hasExplicitShortEdgeCache =
         explicitSMaxAge !== null && Number.isFinite(explicitSMaxAge) && explicitSMaxAge < 86400;
 
