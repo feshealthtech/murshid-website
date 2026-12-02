@@ -886,6 +886,10 @@
         <p class="m-form-desc">املأ النموذج التالي وسيقوم أحد المطورين أو المشرفين الطبيين بالرد عليك في أقرب وقت ممكن.</p>
 
         <form id="contactForm" novalidate>
+          <div style="position:absolute;left:-9999px;opacity:0;pointer-events:none;" aria-hidden="true">
+            <label for="websiteUrl">Website</label>
+            <input type="text" id="websiteUrl" name="websiteUrl" tabindex="-1" autocomplete="off" />
+          </div>
           
           <!-- Field 1: Name -->
           <div class="m-form-group">
@@ -962,6 +966,11 @@
               <span>📧 إرسال الرسالة</span>
             </button>
           </div>
+          <p class="m-recaptcha-notice" style="font-size:0.78rem;color:var(--m-text-muted);text-align:center;margin:12px 0 0;line-height:1.6;">
+            تُرسل الرسالة مباشرةً إلى خوادم FES HealthTech السيادية مع حماية reCAPTCHA Enterprise، وتنطبق
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="color:var(--m-primary);text-decoration:underline;">سياسة خصوصية Google</a>
+            و<a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer" style="color:var(--m-primary);text-decoration:underline;">شروط الخدمة</a>.
+          </p>
 
         </form>
       </div>
@@ -1051,23 +1060,14 @@
   </div>
 </footer>
 
-<!-- EmailJS SDK -->
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<!-- First-Party Sovereign Web Inbox & Firebase App Check -->
+<script type="module" src="../shared/verify-appcheck.js"></script>
+<script src="../shared/web-inbox-client.js"></script>
 <script src="../shared/murshid-script.js"></script>
 
 <script>
   document.addEventListener('DOMContentLoaded', function() {
     'use strict';
-
-    try {
-      if (typeof emailjs !== 'undefined') {
-        emailjs.init({
-          publicKey: "GRhnKzi6GMcVvCjb3",
-        });
-      }
-    } catch (e) {
-      console.warn("EmailJS could not be initialized.", e);
-    }
 
     const countries = [
       // --- Middle East & North Africa (MENA) ---
@@ -1331,33 +1331,38 @@
       }
 
       if (isFormValid) {
-        if (typeof emailjs === 'undefined') {
-          alert('تعذر إرسال الرسالة، يرجى تعطيل مانع الإعلانات وإعادة المحاولة.');
+        if (typeof window.MurshidWebInbox === 'undefined') {
+          alert('تعذر تحميل وحدة الإرسال المباشر. يرجى تحديث الصفحة أو مراسلتنا عبر support@feshealthtech.com.');
           return;
         }
 
         submitBtn.disabled = true;
         submitBtn.innerHTML = '<span>⚡ جارٍ إرسال الرسالة...</span>';
 
-        const templateParams = {
+        const payload = {
+          channel: 'murshid_contact',
+          locale: 'ar',
           fullName: fields.name.el.value.trim(),
-          organization: 'Murshid App - Arabic Contact',
+          organization: 'تطبيق مرشد - التواصل العربي',
           email: fields.email.el.value.trim(),
           phone: selectedCountry.dialCode + ' ' + phoneInput.value.trim(),
-          subject: subjectEl.options[subjectEl.selectedIndex].text,
+          countryCode: selectedCountry.code,
+          subjectCode: subjectEl.value,
+          subjectLabel: subjectEl.options[subjectEl.selectedIndex].text,
           message: fields.message.el.value.trim()
         };
 
-        emailjs.send('service_2gtw1uc', 'template_kjhcofd', templateParams)
-          .then(() => {
+        window.MurshidWebInbox.submit(payload, { formEl: form })
+          .then((res) => {
             submitBtn.disabled = false;
             submitBtn.innerHTML = '<span>📧 إرسال الرسالة</span>';
+            window.MurshidWebInbox.renderTicketBadge(successCardState, res.ticketId, true);
             formContainer.style.display = 'none';
             successCardState.style.display = 'flex';
           })
           .catch((error) => {
-            console.error('EmailJS Send Error:', error);
-            alert('عذراً، حدث خطأ أثناء إرسال رسالتك. يرجى المحاولة لاحقاً أو مراسلتنا عبر support@feshealthtech.com.');
+            console.error('Web Inbox Arabic Contact Error:', error);
+            alert((error && error.message ? error.message + '\n' : '') + 'يمكنك أيضاً مراسلتنا مباشرة عبر support@feshealthtech.com.');
             submitBtn.disabled = false;
             submitBtn.innerHTML = '<span>📧 إرسال الرسالة</span>';
           });

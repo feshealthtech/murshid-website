@@ -367,6 +367,10 @@
     <div class="m-card" style="padding: 32px 28px; margin-bottom: 32px;">
       <div id="deletionFormContainer">
         <form id="deletionForm" novalidate>
+          <div style="position:absolute;left:-9999px;opacity:0;pointer-events:none;" aria-hidden="true">
+            <label for="websiteUrl">Website</label>
+            <input type="text" id="websiteUrl" name="websiteUrl" tabindex="-1" autocomplete="off" />
+          </div>
 
           <div class="m-form-group">
             <label class="del-form-label" for="delEmail">Registered Email Address <span style="color:var(--m-primary)">*</span></label>
@@ -432,6 +436,13 @@
           <button type="submit" class="m-btn m-btn-primary" style="width:100%; justify-content:center; padding: 14px 24px; font-size:1.05rem; font-weight:700;">
             🗑️ Submit Account &amp; Data Deletion Request
           </button>
+          <p class="m-recaptcha-notice" style="font-size:0.78rem;color:var(--m-text-muted);text-align:center;margin:12px 0 0;line-height:1.55;">
+            Submitted directly to FES HealthTech first-party servers &amp; protected by reCAPTCHA Enterprise. The Google
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="color:var(--m-primary);text-decoration:underline;">Privacy Policy</a>
+            and
+            <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer" style="color:var(--m-primary);text-decoration:underline;">Terms of Service</a>
+            apply.
+          </p>
 
         </form>
       </div>
@@ -574,18 +585,12 @@
   </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script type="module" src="../shared/verify-appcheck.js"></script>
+<script src="../shared/web-inbox-client.js"></script>
 <script src="../shared/murshid-script.js"></script>
 <script>
   document.addEventListener('DOMContentLoaded', function() {
     'use strict';
-
-    // Initialize EmailJS with Public Key when CDN script is available
-    if (typeof emailjs !== 'undefined') {
-      emailjs.init({
-        publicKey: "GRhnKzi6GMcVvCjb3",
-      });
-    }
 
     const form = document.getElementById('deletionForm');
     const formContainer = document.getElementById('deletionFormContainer');
@@ -647,7 +652,7 @@
       }
     });
 
-    // Form submit interception
+    // Form submit interception (First-Party Sovereign Web Inbox)
     form.addEventListener('submit', function(e) {
       e.preventDefault();
 
@@ -686,19 +691,15 @@
           '📱 DATA DELETION REQUEST — MURSHID COMPANION (SUBSCRIBERS)',
           '======================================================',
           '• Target Application: Murshid Companion (Subscriber / Patient Mobile App)',
-          '• Account Classification: Patient / Subscriber Personal Account',
           '• Full Name: ' + fields.name.el.value.trim(),
           '• Subscriber Registered Email: ' + fields.email.el.value.trim(),
           '• Reason for Request: ' + selectedReasonText,
           '',
-          '------------------------------------------------------',
           '📝 Additional Notes from Subscriber:',
           notesVal || 'None provided',
           '',
-          '------------------------------------------------------',
-          '⚖️ Legal Declaration & Identity Acknowledgment:',
+          '⚖️ Legal Declaration:',
           '[✓] ' + confirmationStatement,
-          '[✓] System Note: Deletion purges subscriber telemetry, authentication profile, and unlinks all clinics. It does not delete independent historical clinical records archived by the treating specialist/clinic.',
           '======================================================'
         ].join('\n');
 
@@ -720,40 +721,37 @@
           box.style.display = 'block';
         }
 
-        if (typeof emailjs === 'undefined') {
+        if (typeof window.MurshidWebInbox === 'undefined') {
           showMailtoFallback('Automated messaging is unavailable in your browser. Click below to send your pre-filled deletion request directly to privacy@feshealthtech.com:');
           return;
         }
 
-        // UI Loading State
         submitBtn.disabled = true;
         const origText = submitBtn.innerHTML;
         submitBtn.innerHTML = '<span>⚡ Submitting Deletion Request...</span>';
 
-        const templateParams = {
-          templateTitle: '🗑️ [Murshid Companion - Patient App] Account & Cloud Data Deletion Request',
+        window.MurshidWebInbox.submit({
+          channel: 'companion_data_deletion',
+          locale: 'en',
           fullName: fields.name.el.value.trim(),
           email: fields.email.el.value.trim(),
-          phone: '(Not specified - Companion App Web Request)',
-          subject: emailSubject,
-          organization: 'Murshid Companion (Patient / Subscriber Mobile App)',
-          message: messageBody
-        };
-
-        emailjs.send('service_2gtw1uc', 'template_kjhcofd', templateParams)
-          .then(() => {
+          reasonCode: reasonSelect.value,
+          reasonLabel: selectedReasonText,
+          notes: notesVal,
+          legalDeclarationAccepted: true
+        }, { formEl: form })
+          .then((res) => {
             submitBtn.disabled = false;
             submitBtn.innerHTML = origText;
-            
-            // Smoothly hide form and show success state
+            window.MurshidWebInbox.renderTicketBadge(successCardState, res.ticketId, false);
             formContainer.style.display = 'none';
             successCardState.style.display = 'flex';
           })
           .catch((error) => {
-            console.error('EmailJS Companion Data Deletion Send Error:', error);
+            console.error('Web Inbox Companion Deletion Error:', error);
             submitBtn.disabled = false;
             submitBtn.innerHTML = origText;
-            showMailtoFallback('An error occurred during automated submission. Click below to send your pre-filled deletion request directly to privacy@feshealthtech.com:');
+            showMailtoFallback((error && error.message ? error.message + ' ' : '') + 'Click below to send your pre-filled deletion request directly to privacy@feshealthtech.com:');
           });
       }
     });

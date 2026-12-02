@@ -370,6 +370,10 @@
     <div class="m-card" style="padding: 32px 28px; margin-bottom: 32px;">
       <div id="deletionFormContainer">
         <form id="deletionForm" novalidate>
+          <div style="position:absolute;left:-9999px;opacity:0;pointer-events:none;" aria-hidden="true">
+            <label for="websiteUrl">Website</label>
+            <input type="text" id="websiteUrl" name="websiteUrl" tabindex="-1" autocomplete="off" />
+          </div>
 
           <div class="m-form-group">
             <label class="del-form-label" for="delEmail">البريد الإلكتروني المرتبط بالحساب <span style="color:var(--m-primary)">*</span></label>
@@ -435,6 +439,11 @@
           <button type="submit" class="m-btn m-btn-primary" style="width:100%; justify-content:center; padding: 14px 24px; font-size:1.05rem; font-weight:700;">
             🗑️ إرسال طلب حذف الحساب والبيانات
           </button>
+          <p class="m-recaptcha-notice" style="font-size:0.78rem;color:var(--m-text-muted);text-align:center;margin:12px 0 0;line-height:1.6;">
+            يُرسل الطلب مباشرةً إلى خوادم FES HealthTech السيادية مع حماية reCAPTCHA Enterprise، وتنطبق
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="color:var(--m-primary);text-decoration:underline;">سياسة خصوصية Google</a>
+            و<a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer" style="color:var(--m-primary);text-decoration:underline;">شروط الخدمة</a>.
+          </p>
 
         </form>
       </div>
@@ -577,18 +586,12 @@
   </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script type="module" src="../../shared/verify-appcheck.js"></script>
+<script src="../../shared/web-inbox-client.js"></script>
 <script src="../../shared/murshid-script.js"></script>
 <script>
   document.addEventListener('DOMContentLoaded', function() {
     'use strict';
-
-    // Initialize EmailJS with Public Key when CDN script is available
-    if (typeof emailjs !== 'undefined') {
-      emailjs.init({
-        publicKey: "GRhnKzi6GMcVvCjb3",
-      });
-    }
 
     const form = document.getElementById('deletionForm');
     const formContainer = document.getElementById('deletionFormContainer');
@@ -650,7 +653,7 @@
       }
     });
 
-    // Form submit interception
+    // Form submit interception (First-Party Sovereign Web Inbox)
     form.addEventListener('submit', function(e) {
       e.preventDefault();
 
@@ -688,20 +691,16 @@
           '======================================================',
           '📱 إشعار طلب حذف بيانات — تطبيق رفيق مرشد (للمشتركين)',
           '======================================================',
-          '• التطبيق المستهدف: رفيق مرشد (Murshid Companion - تطبيق المشترك / المراجع)',
-          '• نوع الحساب: حساب مشترك / مراجع شخصي (Subscriber / Patient Account)',
+          '• التطبيق المستهدف: رفيق مرشد (Murshid Companion)',
           '• الاسم الكامل للمشترك: ' + fields.name.el.value.trim(),
           '• البريد الإلكتروني للمشترك: ' + fields.email.el.value.trim(),
           '• سبب طلب الحذف: ' + selectedReasonText,
           '',
-          '------------------------------------------------------',
-          '📝 الملاحظات والتفاصيل الإضافية من المشترك:',
+          '📝 الملاحظات والتفاصيل الإضافية:',
           notesVal || 'لا توجد ملاحظات إضافية',
           '',
-          '------------------------------------------------------',
-          '⚖️ الإقرار القانوني ومطابقة الهوية:',
+          '⚖️ الإقرار القانوني:',
           '[✓] ' + confirmationStatement,
-          '[✓] ملاحظة النظام: حذف حساب المشترك يمحو بيانات حسابه وتطبيقه والروابط السحابية وفك ارتباط العيادات، ولكنه لا يمس السجلات الطبية السريرية المؤرشفة لدى العيادة المشرفة بصفتها جهة حفظ مستقلة.',
           '======================================================'
         ].join('\n');
 
@@ -723,40 +722,37 @@
           box.style.display = 'block';
         }
 
-        if (typeof emailjs === 'undefined') {
+        if (typeof window.MurshidWebInbox === 'undefined') {
           showMailtoFallback('تعذر تحميل خدمة الإرسال التلقائي في متصفحك. يمكنك إرسال الطلب فوراً عبر الزر التالي إلى privacy@feshealthtech.com:');
           return;
         }
 
-        // UI Loading State
         submitBtn.disabled = true;
         const origText = submitBtn.innerHTML;
         submitBtn.innerHTML = '<span>⚡ جارٍ إرسال طلب الحذف...</span>';
 
-        const templateParams = {
-          templateTitle: '🗑️ [رفيق مرشد - تطبيق المشترك] طلب مسح الحساب والبيانات السحابية',
+        window.MurshidWebInbox.submit({
+          channel: 'companion_data_deletion',
+          locale: 'ar',
           fullName: fields.name.el.value.trim(),
           email: fields.email.el.value.trim(),
-          phone: '(غير محدد - طلب حذف تطبيق المشترك عبر الويب)',
-          subject: emailSubject,
-          organization: 'رفيق مرشد (Murshid Companion) - تطبيق المشترك / المراجع',
-          message: messageBody
-        };
-
-        emailjs.send('service_2gtw1uc', 'template_kjhcofd', templateParams)
-          .then(() => {
+          reasonCode: reasonSelect.value,
+          reasonLabel: selectedReasonText,
+          notes: notesVal,
+          legalDeclarationAccepted: true
+        }, { formEl: form })
+          .then((res) => {
             submitBtn.disabled = false;
             submitBtn.innerHTML = origText;
-            
-            // Smoothly hide form and show success state
+            window.MurshidWebInbox.renderTicketBadge(successCardState, res.ticketId, true);
             formContainer.style.display = 'none';
             successCardState.style.display = 'flex';
           })
           .catch((error) => {
-            console.error('EmailJS Companion Data Deletion Send Error:', error);
+            console.error('Web Inbox Companion Deletion Error:', error);
             submitBtn.disabled = false;
             submitBtn.innerHTML = origText;
-            showMailtoFallback('تعذر إتمام الإرسال التلقائي. يمكنك إرسال تفاصيل طلبك مباشرة إلى privacy@feshealthtech.com عبر الزر التالي:');
+            showMailtoFallback((error && error.message ? error.message + ' ' : '') + 'يمكنك إرسال تفاصيل طلبك مباشرة إلى privacy@feshealthtech.com عبر الزر التالي:');
           });
       }
     });

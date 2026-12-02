@@ -610,6 +610,10 @@
     <div class="m-card">
       <div id="deletionFormContainer">
         <form id="deletionForm" novalidate>
+          <div style="position:absolute;left:-9999px;opacity:0;pointer-events:none;" aria-hidden="true">
+            <label for="websiteUrl">Website</label>
+            <input type="text" id="websiteUrl" name="websiteUrl" tabindex="-1" autocomplete="off" />
+          </div>
 
           <div class="m-form-group">
             <label class="del-form-label" for="delEmail">Email Address <span style="color:var(--m-primary)">*</span></label>
@@ -638,6 +642,20 @@
               autocomplete="name"
             />
             <div class="field-error-message" id="nameError">Please enter your full name (at least 3 characters)</div>
+          </div>
+
+          <div class="m-form-group">
+            <label class="del-form-label" for="delPhone">Verified Account Phone <span style="color:var(--m-text-muted);font-weight:500;font-size:0.85em;">(Optional — accelerates verification)</span></label>
+            <input
+              class="del-form-input"
+              type="tel"
+              id="delPhone"
+              name="delPhone"
+              placeholder="+44 7XXX XXXXXX (Optional — if verified on your clinic account)"
+              autocomplete="tel"
+              style="direction: ltr; text-align: left;"
+            />
+            <div style="font-size:0.8rem;color:var(--m-text-muted);margin-top:5px;">Optional. If you previously verified a phone number on your specialist account, entering it helps us cross-check ownership faster; otherwise we verify strictly via your registered email.</div>
           </div>
 
           <div class="m-form-group">
@@ -674,6 +692,13 @@
           <button type="submit" class="m-btn m-btn-primary" style="width:100%; justify-content:center; padding: 14px 24px; font-size:1rem;">
             🗑️ Submit Deletion Request
           </button>
+          <p class="m-recaptcha-notice" style="font-size:0.78rem;color:var(--m-text-muted);text-align:center;margin:12px 0 0;line-height:1.55;">
+            Submitted directly to FES HealthTech first-party servers &amp; protected by reCAPTCHA Enterprise. The Google
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="color:var(--m-primary);text-decoration:underline;">Privacy Policy</a>
+            and
+            <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer" style="color:var(--m-primary);text-decoration:underline;">Terms of Service</a>
+            apply.
+          </p>
 
         </form>
       </div>
@@ -819,18 +844,12 @@
     </div>
   </div>
 </footer>
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script type="module" src="shared/verify-appcheck.js"></script>
+<script src="shared/web-inbox-client.js"></script>
 <script src="shared/murshid-script.js"></script>
 <script>
   document.addEventListener('DOMContentLoaded', function() {
     'use strict';
-
-    // Initialize EmailJS with Public Key when CDN script is available
-    if (typeof emailjs !== 'undefined') {
-      emailjs.init({
-        publicKey: "GRhnKzi6GMcVvCjb3",
-      });
-    }
 
     const form = document.getElementById('deletionForm');
     const formContainer = document.getElementById('deletionFormContainer');
@@ -892,7 +911,7 @@
       }
     });
 
-    // Form submit interception
+    // Form submit interception (First-Party Sovereign Web Inbox)
     form.addEventListener('submit', function(e) {
       e.preventDefault();
 
@@ -921,18 +940,18 @@
       });
 
       if (isFormValid) {
-        // UI Loading State
         submitBtn.disabled = true;
         const origText = submitBtn.innerHTML;
         submitBtn.innerHTML = '<span>⚡ Submitting Deletion Request...</span>';
 
         const reasonSelect = fields.reason.el;
         const notesVal = document.getElementById('delNotes').value.trim();
+        const optionalPhoneVal = (document.getElementById('delPhone')?.value || '').trim();
         const confirmationStatement = "I declare that I am the true owner of the account and understand that data deletion is irreversible and cannot be recovered.";
 
         const reasonText = reasonSelect.options[reasonSelect.selectedIndex].text;
         const emailSubject = 'Murshid App - Account Data Deletion Request: ' + reasonText;
-        const emailBody = `Full Name: ${fields.name.el.value.trim()}\nRegistered Email: ${fields.email.el.value.trim()}\nReason: ${reasonText}\n\nAdditional Notes:\n${notesVal || 'None'}\n\nFinancial and Legal Declaration:\n[✓] ${confirmationStatement}`;
+        const emailBody = `Full Name: ${fields.name.el.value.trim()}\nRegistered Email: ${fields.email.el.value.trim()}${optionalPhoneVal ? '\nVerified Phone (Optional): ' + optionalPhoneVal : ''}\nReason: ${reasonText}\n\nAdditional Notes:\n${notesVal || 'None'}\n\nFinancial and Legal Declaration:\n[✓] ${confirmationStatement}`;
 
         function showMailtoFallback(notice) {
           let box = document.getElementById('deletionFallback');
@@ -950,37 +969,40 @@
           box.style.display = 'block';
         }
 
-        if (typeof emailjs === 'undefined') {
+        if (typeof window.MurshidWebInbox === 'undefined') {
           submitBtn.disabled = false;
           submitBtn.innerHTML = origText;
           showMailtoFallback('Automated submission could not load in your browser. Click below to send your pre-filled deletion request directly to privacy@feshealthtech.com:');
           return;
         }
 
-        const templateParams = {
-          templateTitle: '🗑️ Account Data Deletion Request',
+        const payload = {
+          channel: 'specialist_data_deletion',
+          locale: 'en',
           fullName: fields.name.el.value.trim(),
           email: fields.email.el.value.trim(),
-          phone: '(None - Deletion Request)',
-          subject: reasonText,
-          organization: 'Murshid App - Data Deletion Request',
-          message: `Reason for deletion request: ${reasonText}\n\nAdditional Notes:\n${notesVal || 'None'}\n\nFinancial and Legal Declaration:\n[✓] ${confirmationStatement}`
+          reasonCode: reasonSelect.value,
+          reasonLabel: reasonText,
+          notes: notesVal,
+          legalDeclarationAccepted: true
         };
+        if (optionalPhoneVal) {
+          payload.optionalVerifiedPhone = optionalPhoneVal;
+        }
 
-        emailjs.send('service_2gtw1uc', 'template_kjhcofd', templateParams)
-          .then(() => {
+        window.MurshidWebInbox.submit(payload, { formEl: form })
+          .then((res) => {
             submitBtn.disabled = false;
             submitBtn.innerHTML = origText;
-            
-            // Smoothly hide form and show success state
+            window.MurshidWebInbox.renderTicketBadge(successCardState, res.ticketId, false);
             formContainer.style.display = 'none';
             successCardState.style.display = 'flex';
           })
           .catch((error) => {
-            console.error('EmailJS Data Deletion Send Error:', error);
+            console.error('Web Inbox Data Deletion Error:', error);
             submitBtn.disabled = false;
             submitBtn.innerHTML = origText;
-            showMailtoFallback('We could not complete automated submission right now. Click below to send your pre-filled deletion request directly to privacy@feshealthtech.com:');
+            showMailtoFallback((error && error.message ? error.message + ' ' : '') + 'Click below to send your pre-filled deletion request directly to privacy@feshealthtech.com:');
           });
       }
     });

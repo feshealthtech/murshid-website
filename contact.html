@@ -909,6 +909,10 @@
         <p class="m-form-desc">Fill out the form and a developer or medical admin will get back to you as soon as possible.</p>
 
         <form id="contactForm" novalidate>
+          <div style="position:absolute;left:-9999px;opacity:0;pointer-events:none;" aria-hidden="true">
+            <label for="websiteUrl">Website</label>
+            <input type="text" id="websiteUrl" name="websiteUrl" tabindex="-1" autocomplete="off" />
+          </div>
           
           <!-- Field 1: Name -->
           <div class="m-form-group">
@@ -985,6 +989,13 @@
               <span>📧 Send Message</span>
             </button>
           </div>
+          <p class="m-recaptcha-notice" style="font-size:0.78rem;color:var(--m-text-muted);text-align:center;margin:12px 0 0;line-height:1.55;">
+            Submitted directly to FES HealthTech first-party servers &amp; protected by reCAPTCHA Enterprise. The Google
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="color:var(--m-primary);text-decoration:underline;">Privacy Policy</a>
+            and
+            <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer" style="color:var(--m-primary);text-decoration:underline;">Terms of Service</a>
+            apply.
+          </p>
 
         </form>
       </div>
@@ -1074,24 +1085,14 @@
   </div>
 </footer>
 
-<!-- EmailJS SDK -->
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<!-- First-Party Sovereign Web Inbox & Firebase App Check -->
+<script type="module" src="shared/verify-appcheck.js"></script>
+<script src="shared/web-inbox-client.js"></script>
 <script src="shared/murshid-script.js"></script>
 
 <script>
   document.addEventListener('DOMContentLoaded', function() {
     'use strict';
-
-    // Initialize EmailJS with Public Key
-    try {
-      if (typeof emailjs !== 'undefined') {
-        emailjs.init({
-          publicKey: "GRhnKzi6GMcVvCjb3",
-        });
-      }
-    } catch (e) {
-      console.warn("EmailJS could not be initialized. It might be blocked by an adblocker.", e);
-    }
 
 
     
@@ -1523,7 +1524,7 @@
       });
     });
 
-    // Form submission interceptor with EmailJS
+    // Form submission interceptor (First-Party Sovereign Web Inbox)
     form.addEventListener('submit', (e) => {
       e.preventDefault();
 
@@ -1555,8 +1556,8 @@
       }
 
       if (isFormValid) {
-        if (typeof emailjs === 'undefined') {
-          alert('Message sending is currently disabled. Please disable your adblocker and refresh the page to contact us.');
+        if (typeof window.MurshidWebInbox === 'undefined') {
+          alert('Direct submission client could not load. Please refresh the page or email us directly at support@feshealthtech.com.');
           return;
         }
 
@@ -1564,27 +1565,30 @@
         submitBtn.disabled = true;
         submitBtn.innerHTML = '<span>⚡ Sending message...</span>';
 
-        const templateParams = {
+        const payload = {
+          channel: 'murshid_contact',
+          locale: 'en',
           fullName: fields.name.el.value.trim(),
           organization: 'Murshid App - Dietitian Assistant',
           email: fields.email.el.value.trim(),
           phone: selectedCountry.dialCode + ' ' + phoneInput.value.trim(),
-          subject: subjectEl.options[subjectEl.selectedIndex].text,
+          countryCode: selectedCountry.code,
+          subjectCode: subjectEl.value,
+          subjectLabel: subjectEl.options[subjectEl.selectedIndex].text,
           message: fields.message.el.value.trim()
         };
 
-        emailjs.send('service_2gtw1uc', 'template_kjhcofd', templateParams)
-          .then(() => {
+        window.MurshidWebInbox.submit(payload, { formEl: form })
+          .then((res) => {
             submitBtn.disabled = false;
             submitBtn.innerHTML = '<span>📧 Send Message</span>';
-            
-            // Smoothly transition from Form Container to In-Card Success State
+            window.MurshidWebInbox.renderTicketBadge(successCardState, res.ticketId, false);
             formContainer.style.display = 'none';
             successCardState.style.display = 'flex';
           })
           .catch((error) => {
-            console.error('EmailJS Send Error:', error);
-            alert('Sorry, an error occurred while sending your message. Please try again later or contact us directly at support@feshealthtech.com.');
+            console.error('Web Inbox Contact Send Error:', error);
+            alert((error && error.message ? error.message + '\n' : '') + 'You can also contact us directly at support@feshealthtech.com.');
             submitBtn.disabled = false;
             submitBtn.innerHTML = '<span>📧 Send Message</span>';
           });

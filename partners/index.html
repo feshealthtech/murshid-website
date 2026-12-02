@@ -63,21 +63,9 @@
   }
   </script>
 
-  <!-- EmailJS SDK for Secure Form Transmission -->
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-  <script>
-    (function(){
-      try {
-        if (typeof emailjs !== 'undefined') {
-          emailjs.init({
-            publicKey: "GRhnKzi6GMcVvCjb3",
-          });
-        }
-      } catch(e) {
-        console.warn("EmailJS could not be initialized.", e);
-      }
-    })();
-  </script>
+  <!-- First-Party Sovereign Web Inbox & Firebase App Check (reCAPTCHA Enterprise) -->
+  <script type="module" src="../shared/verify-appcheck.js"></script>
+  <script src="../shared/web-inbox-client.js" defer></script>
 </head>
 <body class="partners-body">
 
@@ -1520,6 +1508,10 @@
             </div>
 
             <div class="b2b-booking-actions">
+              <div style="position:absolute;left:-9999px;opacity:0;pointer-events:none;" aria-hidden="true">
+                <label for="websiteUrl">Website</label>
+                <input type="text" id="websiteUrl" name="websiteUrl" tabindex="-1" autocomplete="off" />
+              </div>
               <div id="b2bFormErrorNotice" class="b2b-form-error-notice" role="alert" aria-live="assertive" style="display:none;">
                 <span class="error-notice-icon">⚠️</span>
                 <div class="error-notice-content">
@@ -1531,6 +1523,13 @@
               <button type="submit" id="b2bSubmitBtn" class="b2b-btn b2b-btn-gold b2b-submit-btn">
                 <span>⚡ Submit 2027 Initial Expression of Interest &amp; Eligibility Request</span>
               </button>
+              <p class="m-recaptcha-notice" style="font-size:0.78rem;color:var(--b2b-text-muted);text-align:center;margin:10px 0 0;line-height:1.55;">
+                Submitted directly to FES HealthTech first-party servers &amp; protected by reCAPTCHA Enterprise. The Google
+                <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="color:var(--b2b-accent);text-decoration:underline;">Privacy Policy</a>
+                and
+                <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer" style="color:var(--b2b-accent);text-decoration:underline;">Terms of Service</a>
+                apply.
+              </p>
               <div class="b2b-form-trust-pills">
                 <span>🔒 Strict Institutional Confidentiality</span>
                 <span>⚖️ Non-Binding Initial Application</span>

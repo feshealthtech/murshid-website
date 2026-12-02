@@ -63,21 +63,9 @@
   }
   </script>
 
-  <!-- EmailJS SDK for Secure Form Transmission -->
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-  <script>
-    (function(){
-      try {
-        if (typeof emailjs !== 'undefined') {
-          emailjs.init({
-            publicKey: "GRhnKzi6GMcVvCjb3",
-          });
-        }
-      } catch(e) {
-        console.warn("EmailJS could not be initialized.", e);
-      }
-    })();
-  </script>
+  <!-- First-Party Sovereign Web Inbox & Firebase App Check (reCAPTCHA Enterprise) -->
+  <script type="module" src="../../shared/verify-appcheck.js"></script>
+  <script src="../../shared/web-inbox-client.js" defer></script>
 </head>
 <body class="partners-body">
 
@@ -1520,6 +1508,10 @@
             </div>
 
             <div class="b2b-booking-actions">
+              <div style="position:absolute;left:-9999px;opacity:0;pointer-events:none;" aria-hidden="true">
+                <label for="websiteUrl">Website</label>
+                <input type="text" id="websiteUrl" name="websiteUrl" tabindex="-1" autocomplete="off" />
+              </div>
               <div id="b2bFormErrorNotice" class="b2b-form-error-notice" role="alert" aria-live="assertive" style="display:none;">
                 <span class="error-notice-icon">⚠️</span>
                 <div class="error-notice-content">
@@ -1531,6 +1523,11 @@
               <button type="submit" id="b2bSubmitBtn" class="b2b-btn b2b-btn-gold b2b-submit-btn">
                 <span>⚡ إرسال طلب إبداء الاهتمام المبدئي ومراجعة الأهلية لعام 2027</span>
               </button>
+              <p class="m-recaptcha-notice" style="font-size:0.78rem;color:var(--b2b-text-muted);text-align:center;margin:10px 0 0;line-height:1.6;">
+                يُرسل الطلب مباشرةً إلى خوادم FES HealthTech السيادية مع حماية reCAPTCHA Enterprise، وتنطبق
+                <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="color:var(--b2b-accent);text-decoration:underline;">سياسة خصوصية Google</a>
+                و<a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer" style="color:var(--b2b-accent);text-decoration:underline;">شروط الخدمة</a>.
+              </p>
               <div class="b2b-form-trust-pills">
                 <span>🔒 سرية مؤسسية تامة</span>
                 <span>⚖️ طلب إبداء اهتمام مبدئي غير ملزم</span>

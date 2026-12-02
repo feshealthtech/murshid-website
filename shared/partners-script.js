@@ -741,15 +741,6 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    // Ensure EmailJS is properly initialized with valid Public Key
-    if (typeof emailjs !== 'undefined') {
-      try {
-        emailjs.init({ publicKey: "GRhnKzi6GMcVvCjb3" });
-      } catch (e) {
-        console.warn("EmailJS inline init:", e);
-      }
-    }
-
     bookingForm.addEventListener('submit', (e) => {
       e.preventDefault();
 
@@ -835,30 +826,23 @@ document.addEventListener('DOMContentLoaded', () => {
         `⚖️ Regulatory Notice:\n` +
         `Submitted as a non-binding initial expression of interest for 2027 slot eligibility review via Murshid Ecosystem portal.`;
 
-      // Parameters harmonized with the shared EmailJS template (template_kjhcofd)
-      const templateParams = {
-        templateTitle: isRtl ? '🔬 طلب إبداء اهتمام برعاية حصة مركب تغذوي 2027' : '🔬 2027 Compound Slot Application',
-        fullName: `${name} — ${title}`,
-        organization: `${company} (${country})`,
-        email: email,
-        phone: phone,
-        subject: isRtl
-          ? `[طلب شراكة 2027] ${compound} | ${company}`
-          : `[2027 Partnership Application] ${compound} | ${company}`,
-        message: structuredMsgBody
-      };
-
-      const onSubmissionSuccess = () => {
+      const onSubmissionSuccess = (res) => {
         if (formSubmitBtn) {
           formSubmitBtn.disabled = false;
           formSubmitBtn.innerHTML = submitBtnOriginalHTML;
         }
         bookingForm.style.display = 'none';
         if (formSuccess) {
+          if (res && res.ticketId && window.MurshidWebInbox) {
+            window.MurshidWebInbox.renderTicketBadge(formSuccess, res.ticketId, isRtl);
+          }
           formSuccess.style.display = 'block';
+          const waBody = res && res.ticketId
+            ? `${structuredMsgBody}\n\n🎫 ${isRtl ? 'رقم التذكرة' : 'Ticket Ref'}: ${res.ticketId}`
+            : structuredMsgBody;
           const waBtn = document.getElementById('directWhatsAppLink');
           if (waBtn) {
-            waBtn.href = `https://wa.me/447716301961?text=${encodeURIComponent(structuredMsgBody)}`;
+            waBtn.href = `https://wa.me/447716301961?text=${encodeURIComponent(waBody)}`;
           }
           const tgBtn = document.getElementById('directTelegramLink');
           if (tgBtn) {
@@ -869,7 +853,7 @@ document.addEventListener('DOMContentLoaded', () => {
       };
 
       const onSubmissionFailure = (error) => {
-        console.error('EmailJS Send Error:', error);
+        console.error('Web Inbox B2B Send Error:', error);
         if (formSubmitBtn) {
           formSubmitBtn.disabled = false;
           formSubmitBtn.innerHTML = submitBtnOriginalHTML;
@@ -878,23 +862,41 @@ document.addEventListener('DOMContentLoaded', () => {
           formErrorNotice.style.display = 'flex';
         }
         if (formErrorSubtext) {
-          formErrorSubtext.textContent = isRtl
-            ? 'عذراً، حدث خطأ أثناء إرسال طلبك عبر الخادم. يرجى التحقق من اتصال الإنترنت أو المحاولة مجدداً أو مراسلتنا مباشرة عبر واتساب.'
-            : 'Sorry, an error occurred while transmitting your application. Please check your connection or contact us directly via WhatsApp.';
+          formErrorSubtext.textContent = (error && error.message)
+            ? error.message
+            : (isRtl
+              ? 'عذراً، حدث خطأ أثناء إرسال طلبك عبر الخادم. يرجى التحقق من اتصال الإنترنت أو المحاولة مجدداً أو مراسلتنا مباشرة عبر partnerships@feshealthtech.com أو واتساب.'
+              : 'Sorry, an error occurred while transmitting your application. Please check your connection or contact us directly at partnerships@feshealthtech.com or via WhatsApp.');
         }
         formErrorNotice?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       };
 
-      if (typeof emailjs !== 'undefined') {
-        emailjs.send('service_2gtw1uc', 'template_kjhcofd', templateParams)
-          .then(() => {
-            onSubmissionSuccess();
+      if (window.MurshidWebInbox && typeof window.MurshidWebInbox.submit === 'function') {
+        window.MurshidWebInbox.submit({
+          channel: 'b2b_partnership',
+          locale: isRtl ? 'ar' : 'en',
+          companyName: company,
+          targetCountryCode: countryVal || 'all',
+          targetCountryLabel: country,
+          compoundSlot: compound,
+          executiveName: name,
+          executiveTitle: title,
+          email: email,
+          phone: phone,
+          notes: notes
+        }, { formEl: bookingForm })
+          .then((res) => {
+            onSubmissionSuccess(res);
           })
           .catch((error) => {
             onSubmissionFailure(error);
           });
       } else {
-        onSubmissionFailure('EmailJS SDK not loaded');
+        onSubmissionFailure(new Error(
+          isRtl
+            ? 'تعذر تحميل وحدة الإرسال المباشر. يرجى تحديث الصفحة أو التواصل عبر partnerships@feshealthtech.com.'
+            : 'Direct submission client could not load. Please refresh or email partnerships@feshealthtech.com.'
+        ));
       }
     });
 

@@ -329,6 +329,11 @@
     <div class="m-card" style="padding: 32px 28px;">
       <div id="deletionFormContainer">
         <form id="deletionForm" novalidate>
+          <div style="position:absolute;left:-9999px;opacity:0;pointer-events:none;" aria-hidden="true">
+            <label for="websiteUrl">Website</label>
+            <input type="text" id="websiteUrl" name="websiteUrl" tabindex="-1" autocomplete="off" />
+          </div>
+
           <div class="m-form-group">
             <label class="del-form-label" for="delEmail">البريد الإلكتروني المسجل في التطبيق <span style="color:var(--m-primary)">*</span></label>
             <input class="del-form-input" type="email" id="delEmail" name="delEmail" required placeholder="name@example.com" autocomplete="email" style="direction: ltr; text-align: left;" />
@@ -339,6 +344,12 @@
             <label class="del-form-label" for="delName">الاسم الكامل أو اسم العيادة <span style="color:var(--m-primary)">*</span></label>
             <input class="del-form-input" type="text" id="delName" name="delName" required placeholder="للتحقق من ملكية الحساب" autocomplete="name" />
             <div class="field-error-message" id="nameError">يرجى إدخال الاسم الكامل (3 أحرف على الأقل)</div>
+          </div>
+
+          <div class="m-form-group">
+            <label class="del-form-label" for="delPhone">رقم الهاتف الموثّق بالحساب <span style="color:var(--m-text-muted);font-weight:500;font-size:0.85em;">(اختياري — لتسريع التحقق)</span></label>
+            <input class="del-form-input" type="tel" id="delPhone" name="delPhone" placeholder="+966 5X XXX XXXX / +44... (اختياري)" autocomplete="tel" style="direction: ltr; text-align: left;" />
+            <div style="font-size:0.8rem;color:var(--m-text-muted);margin-top:5px;">حقل اختياري غير إلزامي؛ إذا كنت قد وثّقت رقم هاتف على حساب عيادتك فإن إدخاله يساعد فريقنا في المطابقة السريعة، وإلا نتحقق من الملكية عبر بريدك المسجل.</div>
           </div>
 
           <div class="m-form-group">
@@ -370,6 +381,11 @@
           <button type="submit" class="m-btn m-btn-primary" style="width:100%; justify-content:center; padding: 14px 24px; font-size:1rem;">
             🗑️ إرسال طلب إغلاق العيادة وحذف الحساب
           </button>
+          <p class="m-recaptcha-notice" style="font-size:0.78rem;color:var(--m-text-muted);text-align:center;margin:12px 0 0;line-height:1.6;">
+            يُرسل الطلب مباشرةً إلى خوادم FES HealthTech السيادية مع حماية reCAPTCHA Enterprise، وتنطبق
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="color:var(--m-primary);text-decoration:underline;">سياسة خصوصية Google</a>
+            و<a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer" style="color:var(--m-primary);text-decoration:underline;">شروط الخدمة</a>.
+          </p>
         </form>
       </div>
 
@@ -419,14 +435,12 @@
   </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script type="module" src="../shared/verify-appcheck.js"></script>
+<script src="../shared/web-inbox-client.js"></script>
 <script src="../shared/murshid-script.js"></script>
 <script>
   document.addEventListener('DOMContentLoaded', function() {
     'use strict';
-    if (typeof emailjs !== 'undefined') {
-      emailjs.init({ publicKey: "GRhnKzi6GMcVvCjb3" });
-    }
 
     const form = document.getElementById('deletionForm');
     const formContainer = document.getElementById('deletionFormContainer');
@@ -485,15 +499,18 @@
       });
       if (!isFormValid) return;
 
-      const reasonText = fields.reason.el.options[fields.reason.el.selectedIndex].text;
+      const reasonSelect = fields.reason.el;
+      const reasonText = reasonSelect.options[reasonSelect.selectedIndex].text;
       const notesVal = document.getElementById('delNotes').value.trim();
+      const optionalPhoneVal = (document.getElementById('delPhone')?.value || '').trim();
       const emailSubject = '[مرشد للأخصائيين] طلب إغلاق العيادة وحذف الحساب: ' + reasonText;
       const emailBody = 'الاسم: ' + fields.name.el.value.trim() +
         '\nالبريد المسجل: ' + fields.email.el.value.trim() +
+        (optionalPhoneVal ? '\nرقم الهاتف الموثّق (اختياري): ' + optionalPhoneVal : '') +
         '\nالسبب: ' + reasonText +
         '\n\nالملاحظات:\n' + (notesVal || 'لا توجد');
 
-      if (typeof emailjs === 'undefined') {
+      if (typeof window.MurshidWebInbox === 'undefined') {
         showMailtoFallback(
           emailSubject,
           emailBody,
@@ -506,26 +523,33 @@
       const origText = submitBtn.innerHTML;
       submitBtn.innerHTML = '<span>⚡ جارٍ إرسال الطلب...</span>';
 
-      emailjs.send('service_2gtw1uc', 'template_kjhcofd', {
-        templateTitle: '🗑️ [تطبيق مرشد - الأخصائيين] طلب إغلاق العيادة وحذف الحساب',
+      const payload = {
+        channel: 'specialist_data_deletion',
+        locale: 'ar',
         fullName: fields.name.el.value.trim(),
         email: fields.email.el.value.trim(),
-        phone: '(غير محدد - طلب حذف أخصائي عبر الويب)',
-        subject: emailSubject,
-        organization: 'Murshid Specialist App - Clinic Closure & Account Deletion',
-        message: emailBody
-      }).then(() => {
+        reasonCode: reasonSelect.value,
+        reasonLabel: reasonText,
+        notes: notesVal,
+        legalDeclarationAccepted: true
+      };
+      if (optionalPhoneVal) {
+        payload.optionalVerifiedPhone = optionalPhoneVal;
+      }
+
+      window.MurshidWebInbox.submit(payload, { formEl: form }).then((res) => {
         submitBtn.disabled = false;
         submitBtn.innerHTML = origText;
+        window.MurshidWebInbox.renderTicketBadge(successCardState, res.ticketId, true);
         formContainer.style.display = 'none';
         successCardState.style.display = 'flex';
-      }).catch(() => {
+      }).catch((err) => {
         submitBtn.disabled = false;
         submitBtn.innerHTML = origText;
         showMailtoFallback(
           emailSubject,
           emailBody,
-          'تعذر إتمام الإرسال التلقائي. يمكنك إرسال تفاصيل طلبك مباشرة إلى privacy@feshealthtech.com عبر الزر التالي:'
+          (err && err.message ? err.message + ' ' : '') + 'يمكنك إرسال تفاصيل طلبك مباشرة إلى privacy@feshealthtech.com عبر الزر التالي:'
         );
       });
     });

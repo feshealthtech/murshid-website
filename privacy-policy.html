@@ -280,8 +280,8 @@
           <tbody>
             <tr>
               <td><strong>Firebase (Google)</strong></td>
-              <td>Authentication, Subscriptions, Points, E2EE Companion Routing, Code-Only Push (FCM), Crashlytics &amp; Optional Analytics</td>
-              <td>Email address, subscription/points records, opaque E2EE Companion sync envelopes &amp; minimal link routing metadata, FCM push tokens, anonymized crash diagnostics, and anonymous usage analytics only where permitted/consented (Advertising ID disabled inside Analytics)</td>
+              <td>Authentication, Subscriptions, Points, E2EE Companion Routing, Code-Only Push (FCM), First-Party Web Forms &amp; Anti-Abuse Attestation (reCAPTCHA Enterprise), Crashlytics &amp; Optional Analytics</td>
+              <td>Email address, subscription/points records, opaque E2EE Companion sync envelopes &amp; minimal link routing metadata, FCM push tokens, direct web contact/partnership/data-deletion submissions (processed exclusively on FES HealthTech first-party Cloud Functions &amp; Firestore with zero third-party email-relay vendors), anonymized crash diagnostics, and anonymous usage analytics only where permitted/consented (Advertising ID disabled inside Analytics)</td>
               <td><a href="https://firebase.google.com/support/privacy" target="_blank">firebase.google.com/support/privacy</a></td>
             </tr>
             <tr>
@@ -555,6 +555,11 @@
               <td>Abuse and Violation Reports (Cloud Firestore)</td>
               <td>Up to 24 months for trust, safety, and legal compliance auditing</td>
               <td>Archived and securely purged following compliance review cycles</td>
+            </tr>
+            <tr>
+              <td>First-Party Web Contact, Partnership &amp; Deletion Requests (Cloud Firestore)</td>
+              <td>Retained while processing your inquiry or as required for statutory deletion compliance auditing (with zero third-party email-relay vendors)</td>
+              <td>Statutory deletion audit tickets remain archived as proof of fulfillment; non-legal spam submissions may be audited and removed</td>
             </tr>
             <tr>
               <td>Gold/Blue Points Balance (Firestore)</td>
