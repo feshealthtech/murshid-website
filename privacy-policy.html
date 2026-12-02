@@ -168,7 +168,7 @@
       <div class="legal-section" id="section1">
         <h2 class="legal-section-title"><span class="section-num">1</span> Introduction and Service Definition</h2>
         <p>Welcome to <strong>Murshid</strong>, the smart clinic management app designed for dietitians. This app is developed and operated under the <strong>FES HealthTech</strong> brand, an independent global digital health software platform managed by the verified publisher of the Murshid applications as identified on the official Google Play Store / Apple App Store developer listing (together with any duly incorporated corporate successor entity upon formal incorporation and notice).</p>
-        <p>This document defines the privacy policy applicable to the Murshid app, detailing the data we collect, how we use it, who we may share it with, and the safeguards we employ to protect it. <strong>This policy was last updated on November 30, 2026.</strong></p>
+        <p>This document defines the privacy policy applicable to the Murshid app, detailing the data we collect, how we use it, who we may share it with, and the safeguards we employ to protect it. <strong>This policy was last updated on December 2, 2026.</strong></p>
         <div class="legal-highlight">
           <p>⚠️ <strong>Important Notice:</strong> Please read this policy carefully before using the app. Your use of the Murshid app implies your full acceptance of the terms, conditions, and practices described in this document. If you do not agree to any of these terms, please stop using the app immediately.</p>
         </div>
@@ -208,7 +208,7 @@
         <p>Where permitted by applicable regional law or after your explicit consent, we use <strong>Firebase Analytics</strong> (configured strictly without Advertising ID access or personal User IDs) to collect anonymous, aggregated usage telemetry—such as sanitized screen routes, feature usage frequency, and session durations—strictly to improve product reliability and develop features. Patient data, clinical identifiers, and query parameters are completely excluded, and native collection is disabled at startup prior to consent/jurisdiction evaluation.</p>
 
         <h3>E) Wallet and Cloud Subscriptions Data</h3>
-        <p>The subscription system, Gold Points balance, and Blue Points are managed via <strong>Cloud Firestore</strong>. Cloud servers exclusively process and store the following operational data: the email address linked to the account, subscription details, points balance history, and dates of consumption transactions.</p>
+        <p>The subscription system, Gold Points balance, and Blue Points are managed via <strong>Cloud Firestore</strong> in coordination with <strong>Google Play</strong>, the <strong>Apple App Store</strong>, and our technical subscription-infrastructure processor <strong>RevenueCat, Inc. (United States)</strong>. Cloud servers exclusively process and store operational entitlement records: the email address and anonymous account identifier linked to the account, store purchase receipts, active subscription entitlement status, renewal or cancellation lifecycle events, points balance history, and dates of consumption transactions. FES HealthTech never receives or stores your payment card numbers.</p>
 
         <h3>F) Device and Session Management Data</h3>
         <p>We collect hardware and connectivity identifiers including your <strong>Device Name/Model</strong>, <strong>Device ID</strong>, and <strong>Approximate Location (country, approximate city/region, and device timezone — derived exclusively via our first-party Cloudflare edge routing and server-side local GeoIP lookup without storing raw IP addresses or calling external third-party IP lookup APIs)</strong>. We also monitor active sessions, last seen timestamps, and login attempts. This data is essential to link your device securely to your digital wallet, manage multi-device conflicts, enforce account-sharing prohibitions, and prevent abuse of the rewarded advertising system. We NEVER collect precise GPS location data, and your device/session data is never used for direct marketing.</p>
@@ -235,6 +235,13 @@
           <li><strong>Opaque Encrypted Sync Envelopes (Zero Server Decryption):</strong> Published meal plans, clinic appointments, follow-up form requests, and incoming patient adherence telemetry/event badges traverse Cloud Functions and Cloud Firestore strictly as opaque ciphertext readable solely by your device and the linked subscriber's device.</li>
           <li><strong>Minimal Unencrypted Coordination &amp; Routing Metadata:</strong> To issue 48-hour single-use link codes (hashed PIN), route encrypted envelopes, enforce security/suspension guards, and preserve anti-fraud auditability, our cloud coordination records store strictly non-clinical routing metadata: public clinic name/slug, specialist public profile fields (name, title, phone/address/logo if configured), an anonymous clinic-local patient link number, public keys, E2EE protocol version, channel status (active, suspended, or revoked), and lifecycle audit timestamps.</li>
           <li><strong>Zero-Knowledge Specialist Push Token (FCM):</strong> Your device's Firebase Cloud Messaging token and preferred language code are used exclusively to deliver <strong>Code-Only opaque event notifications</strong> (e.g., new patient linked, appointment request, follow-up form submitted, key rotation required, or unlink event) containing zero patient names or clinical content; stale or revoked tokens are pruned automatically and cleared on logout or account deletion.</li>
+        </ul>
+
+        <h3>M) Optional Clinic Phone Verification via Telegram Messenger</h3>
+        <p>Specialists may voluntarily choose to verify their clinic phone number to display a verified phone indicator on their public Bio-Site and digitally signed PDF documents:</p>
+        <ul>
+          <li><strong>Minimal Verification Exchange:</strong> Phone verification is initiated only at your request through Murshid's official <strong>Telegram Messenger</strong> verification bot (<code>@Murshid_fes_bot</code>). Only the phone number you explicitly share via Telegram's native contact-sharing control, basic Telegram account identifiers needed to confirm ownership and link your account, verification timestamps, and optional bot alert preferences are stored. FES HealthTech never reads your Telegram chats, message history, or contacts, and zero patient clinical data is ever sent to Telegram.</li>
+          <li><strong>90-Day Phone Security Quarantine:</strong> To prevent impersonation, rapid account cycling, and promotional-bonus abuse, whenever a verified clinic phone number is unlinked, replaced, or released upon clinic closure or account deletion, that phone number enters a <strong>90-day security quarantine</strong> during which it cannot be re-verified on a different specialist account.</li>
         </ul>
       </div>
 
@@ -300,7 +307,25 @@
               <td><strong>Google Drive</strong></td>
               <td>Optional encrypted clinic backup &amp; restore (<code>drive.appdata</code> &amp; <code>drive.file</code>)</td>
               <td>AES-256-GCM encrypted <code>.msb</code> archive only, sealed by your 6-digit PIN (stored on your personal Google Drive outside FES HealthTech servers; unreadable without your PIN)</td>
-              <td><a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a></td>
+              <td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a></td>
+            </tr>
+            <tr>
+              <td><strong>RevenueCat, Inc. (United States)</strong></td>
+              <td>In-app subscription receipt validation, Pro entitlement management, and cross-session subscription lifecycle sync with Google Play &amp; Apple App Store</td>
+              <td>Anonymous account identifier, store purchase receipts, active subscription entitlement status, and renewal or cancellation events (zero patient clinical data and zero payment card numbers; governed by RevenueCat's DPA, EU SCCs, and UK IDTA)</td>
+              <td><a href="https://www.revenuecat.com/privacy/" target="_blank" rel="noopener noreferrer">revenuecat.com/privacy</a></td>
+            </tr>
+            <tr>
+              <td><strong>Telegram Messenger (Optional)</strong></td>
+              <td>Optional specialist clinic phone number verification via our official verification bot (<code>@Murshid_fes_bot</code>) and optional account security alerts</td>
+              <td>Only the clinic phone number you explicitly share during optional verification and basic Telegram account identifiers needed to confirm ownership (zero patient clinical data and zero access to private chats or contacts)</td>
+              <td><a href="https://telegram.org/privacy" target="_blank" rel="noopener noreferrer">telegram.org/privacy</a></td>
+            </tr>
+            <tr>
+              <td><strong>Google reCAPTCHA Enterprise</strong></td>
+              <td>Automated bot, scraping, and abuse protection across public Murshid web portals (Bio-Sites, Verification Portal, Encrypted Patient Web Form, and first-party web inquiry/deletion forms)</td>
+              <td>Browser and request integrity telemetry evaluated directly by Google under Firebase App Check solely to distinguish genuine visitors from automated abuse (subject to Google's <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a> and <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a>)</td>
+              <td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a></td>
             </tr>
           </tbody>
         </table>
@@ -442,7 +467,7 @@
         <p>When public visitors, prospective clients, or patients browse a Specialist Bio-Site:</p>
         <ul>
           <li><strong>No Tracking Cookies or User Profiling:</strong> We do not deploy third-party advertising cookies, cross-site behavioral trackers, canvas fingerprinting, or marketing profiling scripts on public Specialist Bio-Sites. Visitors browse freely without tracking across the web.</li>
-          <li><strong>Transient Edge Infrastructure Telemetry:</strong> Like any standard web infrastructure, our hosting environment (Google Cloud / Firebase Hosting edge nodes) processes minimal, transient technical request headers (such as incoming IP address, browser user-agent, and request timestamp) solely for low-level DDoS mitigation, edge caching, server health, and network security. These technical logs are transient and are never linked to personal health or user identities.</li>
+          <li><strong>Transient Edge Infrastructure &amp; Anti-Bot Attestation:</strong> Like any standard web infrastructure, our edge hosting environment (Cloudflare Workers and Google Cloud) processes minimal, transient technical request headers solely for low-level DDoS mitigation, edge caching, server health, and network security, reinforced by <strong>Google reCAPTCHA Enterprise</strong> (via Firebase App Check) to prevent automated scraping and abusive traffic (subject to Google's <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a> and <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a>). These technical checks are never linked to personal health identities.</li>
           <li><strong>No Collection of Visitor Clinical or Health Data:</strong> Browsing a Specialist Bio-Site does not collect or transmit medical or clinical information to FES HealthTech. The page is purely an informational directory and practice showcase.</li>
         </ul>
 
@@ -464,8 +489,8 @@
         <p>The Murshid Verification Portal allows patients, clinical partners, and institutions to verify the cryptographic authenticity of meal plans, certificates, and specialist credentials. When querying the Verification Portal:</p>
         <ul>
           <li><strong>Zero Clinical Data Transmission:</strong> The verification engine only receives and processes cryptographic hashes, Ed25519 digital signature payloads, and issued document metadata (such as document ID, issuance timestamp, and verification status). The private clinical contents, diagnostic narratives, and patient notes remain strictly local on the specialist's device and are never ingested, reconstructed, or stored by the verification server.</li>
-          <li><strong>Display of Verified Specialist Credentials:</strong> For verified records, the portal presents authorized public verification details of the issuing specialist (e.g., Verified Specialist Name, Professional Title, and Verification Badge) to assure the public against fraudulent impersonation and uncertified practice.</li>
-          <li><strong>Abuse Prevention &amp; Cryptographic Rate Limiting:</strong> Minimal operational telemetry (transient IP headers and Firebase App Check attestation tokens) is evaluated in real time solely to enforce query rate limits and defend against automated cryptographic brute-force scraping.</li>
+          <li><strong>Display of Verified Specialist Credentials:</strong> For verified records, the portal presents authorized public verification details of the issuing specialist (e.g., Verified Specialist Name, Professional Title, Verified Email, optional Telegram-Verified Clinic Phone if voluntarily verified, and Verification Badge) to assure the public against fraudulent impersonation and uncertified practice.</li>
+          <li><strong>Abuse Prevention &amp; Cryptographic Rate Limiting:</strong> Minimal operational telemetry (transient IP headers and Firebase App Check / <strong>Google reCAPTCHA Enterprise</strong> attestation tokens) is evaluated in real time solely to enforce query rate limits and defend against automated cryptographic brute-force scraping.</li>
         </ul>
       </div>
 
@@ -498,8 +523,8 @@
         <p class="legal-sub-title">App Store Privacy Disclosures Mapping (Google Play &amp; Apple App Store)</p>
         <p>For transparency during application store reviews, the data collected from the dietitian maps directly to the following official store privacy categories:</p>
         <ul>
-          <li><strong>Contact Info:</strong> Email address (Used for authentication; Linked to User).</li>
-          <li><strong>Purchases:</strong> Points balance and subscription transaction history (Used for account management; Linked to User).</li>
+          <li><strong>Contact Info:</strong> Email address (Used for authentication; Linked to User) and optional clinic phone number if voluntarily verified via Telegram (Used for verified specialist credentials and anti-fraud protection; Linked to User).</li>
+          <li><strong>Purchases:</strong> Points balance, store subscription receipts, and entitlement history synchronized via Google Play / Apple App Store and RevenueCat (Used for account and subscription management; Linked to User).</li>
           <li><strong>Usage Data:</strong> Sanitized screen navigation and session durations via Firebase Analytics (Optional &amp; user-controlled: Opt-In in UK/EEA/CH, Opt-Out anytime in App Settings; Advertising ID disabled inside Analytics; Not Linked to User).</li>
           <li><strong>Diagnostics:</strong> Crash logs and performance metrics via Firebase Crashlytics (Used for app optimization; Not Linked to User).</li>
           <li><strong>Identifiers:</strong> Device ID and model (Used strictly for session security and anti-fraud management; Linked to User).</li>
@@ -565,6 +590,16 @@
               <td>Gold/Blue Points Balance (Firestore)</td>
               <td>For the duration of account activity</td>
               <td>Permanently deleted with the account (non-recoverable)</td>
+            </tr>
+            <tr>
+              <td>Subscription Receipts &amp; Entitlement Records (Google Play / App Store / RevenueCat)</td>
+              <td>For active subscription tenure and statutory tax, refund, and billing audit retention periods</td>
+              <td>Account-level access ceases upon deletion; anonymized/statutory purchase receipt and billing records remain retained strictly as required by law</td>
+            </tr>
+            <tr>
+              <td>Optional Verified Clinic Phone &amp; Security Quarantine (Telegram Verification)</td>
+              <td>While verified on your active clinic account; plus a <strong>90-day security quarantine</strong> after unlinking, replacement, or account deletion</td>
+              <td>Active clinic linkage is removed immediately upon closure; the 90-day anti-abuse quarantine record expires automatically after 90 days</td>
             </tr>
             <tr>
               <td>Usage Data (Firebase Analytics)</td>

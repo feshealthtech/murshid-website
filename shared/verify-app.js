@@ -292,6 +292,17 @@
             footerBrandingText.childNodes[1].nodeValue = ' ' + (isAr ? 'محرك التحقق والتشفير الرسمي © 2026' : 'Cryptographic Verification Engine © 2026');
         }
 
+        const recaptchaPrefix = document.getElementById('recaptchaPrefixText');
+        if (recaptchaPrefix) recaptchaPrefix.textContent = isAr ? 'محمي بواسطة reCAPTCHA Enterprise وتنطبق' : 'This site is protected by reCAPTCHA and the Google';
+        const recaptchaPrivacy = document.getElementById('recaptchaPrivacyLink');
+        if (recaptchaPrivacy) recaptchaPrivacy.textContent = isAr ? 'سياسة خصوصية Google' : 'Privacy Policy';
+        const recaptchaAnd = document.getElementById('recaptchaAndText');
+        if (recaptchaAnd) recaptchaAnd.textContent = isAr ? 'و' : 'and';
+        const recaptchaTerms = document.getElementById('recaptchaTermsLink');
+        if (recaptchaTerms) recaptchaTerms.textContent = isAr ? 'شروط الخدمة' : 'Terms of Service';
+        const recaptchaSuffix = document.getElementById('recaptchaSuffixText');
+        if (recaptchaSuffix) recaptchaSuffix.textContent = isAr ? '.' : ' apply.';
+
         const langToggleBtn = document.getElementById('langToggleBtn');
         if (langToggleBtn) langToggleBtn.textContent = dict.switchLangBtn;
 

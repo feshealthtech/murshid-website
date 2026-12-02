@@ -2291,6 +2291,12 @@
                 <span id="footerBrandText">مدعوم عبر مرشد — مساعد أخصائي التغذية</span>
             </a>
             <p id="footerCopyrightText">© 2026 تطبيق مرشد. جميع الحقوق محفوظة.</p>
+            <p id="footerRecaptchaNotice" style="margin-top: 8px; font-size: 0.74rem; color: var(--text-muted, #64748b); line-height: 1.6;">
+                <span id="recaptchaPrefixText">محمي بواسطة reCAPTCHA Enterprise وتنطبق</span>
+                <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" id="recaptchaPrivacyLink" style="color: inherit; text-decoration: underline;">سياسة خصوصية Google</a>
+                <span id="recaptchaAndText">و</span>
+                <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer" id="recaptchaTermsLink" style="color: inherit; text-decoration: underline;">شروط الخدمة</a><span id="recaptchaSuffixText">.</span>
+            </p>
         </footer>
     </div>
 
@@ -2381,6 +2387,11 @@
                 legalDisclaimerText: 'هذا الموقع التعريفي يدار بشكل مستقل من قِبل صاحبه، وتعد كافة المعلومات والخدمات المقدمة على مسؤوليته المهنية الخاصة. منصة مرشد هي وسيط تقني لتنظيم الاستشارات وإدارة الممارسات ولا تقدم استشارات طبية أو علاجية مباشرة، ولا تتدخل في المحتوى المنشور أو التعاملات والاتفاقات المالية بين المستشار وعملائه.',
                 footerTermsLabel: 'شروط الاستخدام',
                 footerPrivacyLabel: 'سياسة الخصوصية',
+                recaptchaPrefix: 'محمي بواسطة reCAPTCHA Enterprise وتنطبق',
+                recaptchaPrivacy: 'سياسة خصوصية Google',
+                recaptchaAnd: 'و',
+                recaptchaTerms: 'شروط الخدمة',
+                recaptchaSuffix: '.',
                 reportViolationBtnText: 'الإبلاغ عن محتوى أو صفحة مخالفة',
                 reportModalTitle: 'الإبلاغ عن محتوى مخالف',
                 reportModalDesc: 'نلتزم بتوفير بيئة مهنية موثوقة وآمنة. إذا كانت هذه الصفحة تنتهك معايير النشر أو تتضمن ادعاءات غير مرخصة، يرجى تقديم بلاغ ليتم تدقيقه فوراً.',
@@ -2444,6 +2455,11 @@
                 legalDisclaimerText: 'This bio-site is managed independently by its owner, and all information and services provided are their sole professional responsibility. Murshid platform is a technical software facilitator for organizing consultations and practice management. It does not provide direct medical or therapeutic care, nor does it intervene in the published content or financial agreements between the specialist and their clients.',
                 footerTermsLabel: 'Terms of Use',
                 footerPrivacyLabel: 'Privacy Policy',
+                recaptchaPrefix: 'This site is protected by reCAPTCHA and the Google',
+                recaptchaPrivacy: 'Privacy Policy',
+                recaptchaAnd: 'and',
+                recaptchaTerms: 'Terms of Service',
+                recaptchaSuffix: ' apply.',
                 reportViolationBtnText: 'Report Violation or Misconduct',
                 reportModalTitle: 'Report Violation',
                 reportModalDesc: 'We are committed to maintaining a safe and verified environment. If this page violates publishing standards or contains unlicensed claims, please submit a report for immediate review.',
@@ -3271,6 +3287,16 @@
             if (footerTerms) footerTerms.textContent = dict.footerTermsLabel;
             const footerPrivacy = document.getElementById('footerPrivacyLabel');
             if (footerPrivacy) footerPrivacy.textContent = dict.footerPrivacyLabel;
+            const recaptchaPrefix = document.getElementById('recaptchaPrefixText');
+            if (recaptchaPrefix) recaptchaPrefix.textContent = dict.recaptchaPrefix;
+            const recaptchaPrivacy = document.getElementById('recaptchaPrivacyLink');
+            if (recaptchaPrivacy) recaptchaPrivacy.textContent = dict.recaptchaPrivacy;
+            const recaptchaAnd = document.getElementById('recaptchaAndText');
+            if (recaptchaAnd) recaptchaAnd.textContent = dict.recaptchaAnd;
+            const recaptchaTerms = document.getElementById('recaptchaTermsLink');
+            if (recaptchaTerms) recaptchaTerms.textContent = dict.recaptchaTerms;
+            const recaptchaSuffix = document.getElementById('recaptchaSuffixText');
+            if (recaptchaSuffix) recaptchaSuffix.textContent = dict.recaptchaSuffix;
             const reportBtn = document.getElementById('reportViolationBtnText');
             if (reportBtn) reportBtn.textContent = dict.reportViolationBtnText;
             const reportModalTitle = document.getElementById('reportModalTitle');
