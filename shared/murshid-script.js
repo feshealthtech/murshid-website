@@ -524,11 +524,12 @@ function initCompanionBetaModal() {
   });
 }
 
-/* ── Referral Tracking & Dynamic Store Linking ── */
+/* ── Referral & Promo Tracking + Dynamic Store Linking (Murshid Friends V2 — Zero PII) ── */
 function initReferralTracking() {
   try {
     const urlParams = new URLSearchParams(window.location.search);
     let refCode = urlParams.get('ref') || urlParams.get('referrer') || urlParams.get('mrshed_ref');
+    let promoCode = urlParams.get('promo');
 
     if (refCode && /^[A-Za-z0-9_-]{3,20}$/.test(refCode.trim())) {
       refCode = refCode.trim().toUpperCase();
@@ -537,9 +538,21 @@ function initReferralTracking() {
       refCode = localStorage.getItem('mrshed_ref_code');
     }
 
-    if (!refCode) return;
+    if (promoCode && /^[A-Za-z0-9_-]{3,32}$/.test(promoCode.trim())) {
+      const cleanPromo = promoCode.trim().toUpperCase();
+      if (!cleanPromo.startsWith('MRSH-') && !cleanPromo.startsWith('AFF-') && !cleanPromo.startsWith('DR-')) {
+        promoCode = cleanPromo;
+        localStorage.setItem('mrshed_promo_code', promoCode);
+      } else {
+        promoCode = localStorage.getItem('mrshed_promo_code');
+      }
+    } else {
+      promoCode = localStorage.getItem('mrshed_promo_code');
+    }
 
-    // 1. Update Specialist App Google Play Store links only (exclude com.feshealthtech.murshid.companion)
+    if (!refCode && !promoCode) return;
+
+    // 1. Update Specialist App Google Play Store links only (strictly exclude com.feshealthtech.murshid.companion)
     const candidatePlaySelector = 'a[href*="play.google.com/store/apps/details"]';
     const storeLinks = Array.from(document.querySelectorAll(candidatePlaySelector)).filter((link) => {
       try {
@@ -549,13 +562,19 @@ function initReferralTracking() {
         return false;
       }
     });
-    
-    // Merge existing UTM tags if present on the page URL
+
     const source = urlParams.get('utm_source') || 'google-play';
-    const medium = urlParams.get('utm_medium') || 'referral';
-    const campaign = urlParams.get('utm_campaign') || 'peer_ref';
-    
-    const referrerParam = `utm_source%3D${encodeURIComponent(source)}%26utm_medium%3D${encodeURIComponent(medium)}%26utm_campaign%3D${encodeURIComponent(campaign)}%26mrshed_ref%3D${encodeURIComponent(refCode)}`;
+    const medium = urlParams.get('utm_medium') || (promoCode && !refCode ? 'promo' : 'referral');
+    const campaign = urlParams.get('utm_campaign') || (promoCode ? 'promo_v2' : 'peer_ref');
+
+    const rawParts = [
+      `utm_source=${encodeURIComponent(source)}`,
+      `utm_medium=${encodeURIComponent(medium)}`,
+      `utm_campaign=${encodeURIComponent(campaign)}`,
+    ];
+    if (refCode) rawParts.push(`mrshed_ref=${encodeURIComponent(refCode)}`);
+    if (promoCode) rawParts.push(`promo=${encodeURIComponent(promoCode)}`);
+    const referrerParam = encodeURIComponent(rawParts.join('&'));
 
     storeLinks.forEach(link => {
       let currentHref = link.getAttribute('href') || '';
@@ -569,164 +588,161 @@ function initReferralTracking() {
       link.setAttribute('href', currentHref);
     });
 
-    // 2. Preserve referral parameter across language switch links & internal navigation
+    // 2. Preserve ref & promo parameters across language switch links & internal navigation
     const internalSwitchLinks = document.querySelectorAll('a[href="/"], a[href="/ar/"], a[href="/ar"], a[href*="/ar/"], a[href*="/contact.html"], a[href*="/faq.html"], .m-mobile-link');
     internalSwitchLinks.forEach(link => {
       try {
         const href = link.getAttribute('href');
         if (!href || href.startsWith('#') || href.startsWith('javascript:')) return;
         const targetUrl = new URL(href, window.location.origin);
-        if (targetUrl.origin === window.location.origin && !targetUrl.searchParams.has('ref')) {
-          targetUrl.searchParams.set('ref', refCode);
-          link.setAttribute('href', targetUrl.pathname + targetUrl.search + targetUrl.hash);
+        if (targetUrl.origin === window.location.origin) {
+          let changed = false;
+          if (refCode && !targetUrl.searchParams.has('ref')) {
+            targetUrl.searchParams.set('ref', refCode);
+            changed = true;
+          }
+          if (promoCode && !targetUrl.searchParams.has('promo')) {
+            targetUrl.searchParams.set('promo', promoCode);
+            changed = true;
+          }
+          if (changed) {
+            link.setAttribute('href', targetUrl.pathname + targetUrl.search + targetUrl.hash);
+          }
         }
       } catch (_) {}
     });
 
-    // 3. Top banner hidden per design requirement (referral tracking & dynamic store links remain active in background)
-    // showReferralBanner(refCode);
+    // 3. Render non-intrusive, Zero-PII official medical welcome ribbon when full DOM is present
+    if (typeof showReferralBanner === 'function' && typeof document !== 'undefined' && document.body && typeof document.createElement === 'function') {
+      showReferralBanner(refCode, promoCode);
+    }
   } catch (e) {
     console.warn('Referral tracking init failed:', e);
   }
 }
 
-function showReferralBanner(refCode) {
-  // Banner display is disabled to prevent overlapping the top navigation bar.
-  // Referral code extraction, localStorage persistence, and Google Play dynamic links remain 100% active.
-  return;
-
+function showReferralBanner(refCode, promoCode) {
+  if (!document || !document.body || !document.head) return;
   if (document.getElementById('m-referral-banner')) return;
 
+  const cleanRef = /^[A-Za-z0-9_-]{3,20}$/.test(String(refCode || '').trim())
+    ? String(refCode).trim().toUpperCase()
+    : '';
+  const cleanPromo = /^[A-Za-z0-9_-]{3,32}$/.test(String(promoCode || '').trim())
+    ? String(promoCode).trim().toUpperCase()
+    : '';
+  if (!cleanRef && !cleanPromo) return;
+
   const isRtl = document.documentElement.getAttribute('dir') === 'rtl' || document.documentElement.lang === 'ar';
+  const primaryCode = cleanPromo || cleanRef;
 
   const style = document.createElement('style');
   style.textContent = `
-    .m-ref-banner {
+    .m-ref-pill {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      background: linear-gradient(90deg, #0d9488 0%, #059669 50%, #0284c7 100%);
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: min(94vw, 680px);
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.96) 0%, rgba(15, 118, 110, 0.96) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(254, 240, 138, 0.35);
       color: #ffffff;
-      padding: 10px 16px;
-      font-size: 0.88rem;
+      padding: 12px 16px;
+      border-radius: 16px;
+      font-size: 0.86rem;
       font-weight: 600;
-      z-index: 10000;
+      z-index: 9500;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      direction: ${isRtl ? 'rtl' : 'ltr'};
+    }
+    .m-ref-pill-content {
       display: flex;
       align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
-      animation: mRefSlideDown 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    @keyframes mRefSlideDown {
-      from { transform: translateY(-100%); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-    .m-ref-banner-content {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      max-width: 1200px;
-      margin: 0 auto;
+      gap: 10px;
       flex-wrap: wrap;
       justify-content: center;
       text-align: center;
     }
     .m-ref-code-badge {
       background: rgba(0, 0, 0, 0.35);
-      border: 1.5px dashed #fef08a;
-      padding: 3px 12px;
+      border: 1px dashed #fef08a;
+      padding: 3px 10px;
       border-radius: 8px;
       font-family: monospace;
       font-weight: 800;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.2px;
       color: #fef08a;
-      font-size: 0.95rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      font-size: 0.9rem;
     }
     .m-ref-copy-btn {
-      background: rgba(255, 255, 255, 0.2);
-      border: 1px solid rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
       color: #ffffff;
       padding: 4px 10px;
-      border-radius: 6px;
+      border-radius: 8px;
       font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s;
-    }
-    .m-ref-copy-btn:hover {
-      background: rgba(255, 255, 255, 0.35);
-      transform: scale(1.03);
     }
     .m-ref-dl-btn {
       background: #ffffff;
       color: #0f766e;
-      padding: 4px 12px;
-      border-radius: 6px;
+      padding: 5px 12px;
+      border-radius: 8px;
       font-size: 0.78rem;
       font-weight: 800;
       text-decoration: none;
-      transition: all 0.2s;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .m-ref-dl-btn:hover {
-      background: #fef08a;
-      color: #000;
-      transform: scale(1.03);
     }
     .m-ref-close-btn {
       background: none;
       border: none;
-      color: #ffffff;
-      font-size: 1.3rem;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 1.2rem;
       cursor: pointer;
-      padding: 0 8px;
+      padding: 0 6px;
       line-height: 1;
-      opacity: 0.8;
-      transition: opacity 0.2s;
-    }
-    .m-ref-close-btn:hover {
-      opacity: 1;
     }
   `;
   document.head.appendChild(style);
 
-  const cleanRef = /^[A-Za-z0-9_-]{3,20}$/.test(String(refCode || '').trim())
-    ? String(refCode).trim().toUpperCase()
-    : '';
-  if (!cleanRef) return;
-
   const banner = document.createElement('div');
   banner.id = 'm-referral-banner';
-  banner.className = 'm-ref-banner';
+  banner.className = 'm-ref-pill';
 
   const content = document.createElement('div');
-  content.className = 'm-ref-banner-content';
+  content.className = 'm-ref-pill-content';
 
   const introSpan = document.createElement('span');
-  introSpan.textContent = isRtl
-    ? '🎉 مرحباً بك! تمت دعوتك برمز الإسناد الحصري:'
-    : '🎉 Welcome! Special invite code applied:';
+  if (cleanRef && cleanPromo) {
+    introSpan.textContent = isRtl
+      ? 'هديتك الترحيبية الفضية (7 أيام PRO) وكود الفعالية جاهزان للتفعيل التلقائي عند تحميل مرشد:'
+      : 'Your 7-day Silver PRO Welcome Gift & event code are ready automatically on download:';
+  } else if (cleanPromo) {
+    introSpan.textContent = isRtl
+      ? 'كود الفعالية جاهز للتفعيل التلقائي فور تثبيت تطبيق مرشد للأخصائيين:'
+      : 'Your event promo code is ready for automatic activation on Murshid:';
+  } else {
+    introSpan.textContent = isRtl
+      ? 'دعوة مهنية معتمدة — هديتك الترحيبية الفضية (7 أيام PRO) جاهزة عند التحميل:'
+      : 'Official colleague invite — your 7-day Silver PRO Welcome Gift is ready on download:';
+  }
 
   const codeSpan = document.createElement('span');
   codeSpan.className = 'm-ref-code-badge';
-  codeSpan.textContent = cleanRef;
+  codeSpan.textContent = cleanRef && cleanPromo ? `${cleanRef} • ${cleanPromo}` : primaryCode;
 
   const copyBtnEl = document.createElement('button');
   copyBtnEl.className = 'm-ref-copy-btn';
   copyBtnEl.id = 'mRefCopyBtn';
   copyBtnEl.type = 'button';
-  copyBtnEl.textContent = isRtl ? '📋 نسخ الكود' : '📋 Copy Code';
+  copyBtnEl.textContent = isRtl ? 'نسخ الكود' : 'Copy Code';
 
   const dlLink = document.createElement('a');
   dlLink.href = '#download';
   dlLink.className = 'm-ref-dl-btn';
-  dlLink.textContent = isRtl ? '📥 تحميل التطبيق' : '📥 Download App';
+  dlLink.textContent = isRtl ? 'تحميل مرشد' : 'Download Murshid';
 
   const closeBtnEl = document.createElement('button');
   closeBtnEl.className = 'm-ref-close-btn';
@@ -736,35 +752,27 @@ function showReferralBanner(refCode) {
   closeBtnEl.textContent = '×';
 
   content.appendChild(introSpan);
-  content.appendChild(document.createTextNode(' '));
   content.appendChild(codeSpan);
-  content.appendChild(document.createTextNode(' '));
   content.appendChild(copyBtnEl);
-  content.appendChild(document.createTextNode(' '));
   content.appendChild(dlLink);
-  content.appendChild(document.createTextNode(' '));
   content.appendChild(closeBtnEl);
   banner.appendChild(content);
 
-  document.body.prepend(banner);
-
-  const nav = document.getElementById('m-nav');
-  if (nav) {
-    nav.style.marginTop = '46px';
-  }
+  document.body.appendChild(banner);
 
   copyBtnEl.addEventListener('click', () => {
-    navigator.clipboard.writeText(cleanRef).then(() => {
-      copyBtnEl.textContent = isRtl ? '✅ تم النسخ!' : '✅ Copied!';
-      setTimeout(() => {
-        copyBtnEl.textContent = isRtl ? '📋 نسخ الكود' : '📋 Copy Code';
-      }, 2000);
-    });
+    if (navigator && navigator.clipboard) {
+      navigator.clipboard.writeText(primaryCode).then(() => {
+        copyBtnEl.textContent = isRtl ? 'تم النسخ ✓' : 'Copied ✓';
+        setTimeout(() => {
+          copyBtnEl.textContent = isRtl ? 'نسخ الكود' : 'Copy Code';
+        }, 2000);
+      });
+    }
   });
 
   closeBtnEl.addEventListener('click', () => {
     banner.style.display = 'none';
-    if (nav) nav.style.marginTop = '0';
   });
 }
 
