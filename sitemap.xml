@@ -83,36 +83,84 @@
     <priority>0.6</priority>
   </url>
 
-  <!-- Privacy Policy -->
+  <!-- Privacy Policy (English & Arabic) -->
   <url>
     <loc>https://murshid.feshealthtech.com/privacy-policy.html</loc>
-    <lastmod>2026-10-24</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://murshid.feshealthtech.com/privacy-policy.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://murshid.feshealthtech.com/ar/privacy-policy.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://murshid.feshealthtech.com/privacy-policy.html" />
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://murshid.feshealthtech.com/ar/privacy-policy.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://murshid.feshealthtech.com/ar/privacy-policy.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://murshid.feshealthtech.com/privacy-policy.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://murshid.feshealthtech.com/privacy-policy.html" />
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
 
-  <!-- Terms of Use -->
+  <!-- Terms of Use (English & Arabic) -->
   <url>
     <loc>https://murshid.feshealthtech.com/terms-of-use.html</loc>
-    <lastmod>2026-10-24</lastmod>
-    <changefreq>yearly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://murshid.feshealthtech.com/terms-of-use.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://murshid.feshealthtech.com/ar/terms-of-use.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://murshid.feshealthtech.com/terms-of-use.html" />
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://murshid.feshealthtech.com/ar/terms-of-use.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://murshid.feshealthtech.com/ar/terms-of-use.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://murshid.feshealthtech.com/terms-of-use.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://murshid.feshealthtech.com/terms-of-use.html" />
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <!-- Refund Policy (English & Arabic) -->
+  <url>
+    <loc>https://murshid.feshealthtech.com/refund-policy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://murshid.feshealthtech.com/refund-policy.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://murshid.feshealthtech.com/ar/refund-policy.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://murshid.feshealthtech.com/refund-policy.html" />
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://murshid.feshealthtech.com/ar/refund-policy.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://murshid.feshealthtech.com/ar/refund-policy.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://murshid.feshealthtech.com/refund-policy.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://murshid.feshealthtech.com/refund-policy.html" />
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
 
-  <!-- Refund Policy -->
-  <url>
-    <loc>https://murshid.feshealthtech.com/refund-policy.html</loc>
-    <lastmod>2026-10-24</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
-  </url>
-
-  <!-- Data Deletion -->
+  <!-- Data Deletion (English & Arabic) -->
   <url>
     <loc>https://murshid.feshealthtech.com/data-deletion.html</loc>
-    <lastmod>2026-10-24</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://murshid.feshealthtech.com/data-deletion.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://murshid.feshealthtech.com/ar/data-deletion.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://murshid.feshealthtech.com/data-deletion.html" />
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://murshid.feshealthtech.com/ar/data-deletion.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://murshid.feshealthtech.com/ar/data-deletion.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://murshid.feshealthtech.com/data-deletion.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://murshid.feshealthtech.com/data-deletion.html" />
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
 
   <!-- Murshid Companion Dedicated Portal & Landing Pages (English & Arabic) -->

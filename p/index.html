@@ -2269,12 +2269,12 @@
 
             <!-- Legal Documents Links (Terms of Use & Privacy Policy) -->
             <div class="legal-links-row" id="legalLinksRow">
-                <a href="../terms-of-use.html#section11" target="_blank" rel="noopener noreferrer" class="legal-footer-link" id="footerTermsLink">
+                <a href="../ar/terms-of-use.html#section11" target="_blank" rel="noopener noreferrer" class="legal-footer-link" id="footerTermsLink">
                     <i class="fa-regular fa-file-lines"></i>
                     <span id="footerTermsLabel">شروط الاستخدام</span>
                 </a>
                 <span class="legal-links-sep">•</span>
-                <a href="../privacy-policy.html#section8" target="_blank" rel="noopener noreferrer" class="legal-footer-link" id="footerPrivacyLink">
+                <a href="../ar/privacy-policy.html#section8" target="_blank" rel="noopener noreferrer" class="legal-footer-link" id="footerPrivacyLink">
                     <i class="fa-solid fa-shield-halved"></i>
                     <span id="footerPrivacyLabel">سياسة الخصوصية</span>
                 </a>
@@ -3285,8 +3285,20 @@
             if (legalText) legalText.textContent = dict.legalDisclaimerText;
             const footerTerms = document.getElementById('footerTermsLabel');
             if (footerTerms) footerTerms.textContent = dict.footerTermsLabel;
+            const footerTermsLink = document.getElementById('footerTermsLink');
+            if (footerTermsLink) {
+                footerTermsLink.href = (currentLang === 'en')
+                    ? '../terms-of-use.html#section11'
+                    : '../ar/terms-of-use.html#section11';
+            }
             const footerPrivacy = document.getElementById('footerPrivacyLabel');
             if (footerPrivacy) footerPrivacy.textContent = dict.footerPrivacyLabel;
+            const footerPrivacyLink = document.getElementById('footerPrivacyLink');
+            if (footerPrivacyLink) {
+                footerPrivacyLink.href = (currentLang === 'en')
+                    ? '../privacy-policy.html#section8'
+                    : '../ar/privacy-policy.html#section8';
+            }
             const recaptchaPrefix = document.getElementById('recaptchaPrefixText');
             if (recaptchaPrefix) recaptchaPrefix.textContent = dict.recaptchaPrefix;
             const recaptchaPrivacy = document.getElementById('recaptchaPrivacyLink');
