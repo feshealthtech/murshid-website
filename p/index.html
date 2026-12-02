@@ -380,6 +380,23 @@
             margin-bottom: 14px;
             font-weight: 500;
         }
+        .hero-rank-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin: 0 auto 14px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #FFFBEB, #FEF3C7);
+            border: 1px solid rgba(217, 119, 6, 0.28);
+            color: #92400E;
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1.35;
+            max-width: 100%;
+            flex-wrap: wrap;
+        }
 
         .bio-box {
             background: #F8FAFC;
@@ -2162,6 +2179,7 @@
                 <h1 class="specialist-name" id="doctorName">اسم الأخصائي</h1>
                 <p class="specialist-title" id="doctorTitle">أخصائي تغذية واستشارات معتمدة</p>
                 <p class="clinic-name" id="doctorClinic"></p>
+                <div id="gamificationRankBadge" class="hero-rank-badge" style="display: none;"></div>
 
                 <!-- Bio Box -->
                 <div class="bio-box" id="doctorBio"></div>
@@ -2949,6 +2967,47 @@
                 clinicEl.style.display = 'block';
             } else {
                 clinicEl.style.display = 'none';
+            }
+
+            // Optional Opt-In Verified Rank & League Badge (Zero extra visitor reads)
+            const rankBadgeEl = document.getElementById('gamificationRankBadge');
+            if (rankBadgeEl) {
+                const gb = site.gamificationBadge;
+                if (gb && typeof gb === 'object') {
+                    const leagueNamesAr = {
+                        bronze: 'البرونزي',
+                        silver: 'الفضي',
+                        gold: 'الذهبي',
+                        platinum: 'البلاتيني',
+                        diamond: 'الماسي',
+                        grandmaster: 'الأستاذ الأعظم'
+                    };
+                    const leagueNamesEn = {
+                        bronze: 'Bronze',
+                        silver: 'Silver',
+                        gold: 'Gold',
+                        platinum: 'Platinum',
+                        diamond: 'Diamond',
+                        grandmaster: 'Grandmaster'
+                    };
+                    const tier = typeof gb.leagueTier === 'string' ? gb.leagueTier.toLowerCase() : 'bronze';
+                    const leagueLabel = (isEnSite ? leagueNamesEn[tier] : leagueNamesAr[tier]) || tier;
+                    const parts = [];
+                    if (typeof gb.monthlyRank === 'number' && gb.monthlyRank > 0) {
+                        parts.push(isEnSite ? `Ranked #${gb.monthlyRank} (Monthly)` : `المصنّف #${gb.monthlyRank} شهرياً`);
+                    } else if (typeof gb.allTimeRank === 'number' && gb.allTimeRank > 0) {
+                        parts.push(isEnSite ? `Top #${gb.allTimeRank} Hall of Fame` : `ضمن أوائل #${gb.allTimeRank} عالمياً`);
+                    }
+                    parts.push(isEnSite ? `${leagueLabel} Division` : `دوري ${leagueLabel}`);
+                    if (gb.latestTrophy && typeof gb.latestTrophy.rank === 'number' && gb.latestTrophy.rank > 0) {
+                        parts.push(isEnSite ? `🏆 Top ${gb.latestTrophy.rank}` : `🏆 كأس التميز #${gb.latestTrophy.rank}`);
+                    }
+                    rankBadgeEl.textContent = `🏅 ${parts.join(' • ')}`;
+                    rankBadgeEl.style.display = 'inline-flex';
+                } else {
+                    rankBadgeEl.textContent = '';
+                    rankBadgeEl.style.display = 'none';
+                }
             }
 
             // Avatar (strict https:// validation)
