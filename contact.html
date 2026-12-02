@@ -936,8 +936,8 @@
               <!-- Selected Country Trigger -->
               <div class="country-selector-container">
                 <div class="selected-country-trigger" id="countryTrigger" role="combobox" aria-expanded="false" aria-haspopup="listbox" title="Select country code">
-                  <span class="trigger-flag" id="triggerFlag">🇸🇦</span>
-                  <span class="trigger-code" id="triggerCode" style="direction: ltr;">+966</span>
+                  <span class="trigger-flag" id="triggerFlag">🇬🇧</span>
+                  <span class="trigger-code" id="triggerCode" style="direction: ltr;">+44</span>
                   <span class="trigger-arrow">▼</span>
                 </div>
                 
@@ -1327,8 +1327,8 @@
     const subjectEl = document.getElementById('messageSubject');
     const submitBtn = form.querySelector('.m-form-submit-btn');
 
-    // Selected country state
-    let selectedCountry = countries.find(c => c.code === 'SA') || countries[0];
+    // Selected country state (defaults to UK on international English page)
+    let selectedCountry = countries.find(c => c.code === 'GB') || countries[0];
 
     // Populate country dropdown panel
     function renderCountryList(filterQuery = '') {
