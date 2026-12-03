@@ -2992,11 +2992,40 @@
                     };
                     const tier = typeof gb.leagueTier === 'string' ? gb.leagueTier.toLowerCase() : 'bronze';
                     const leagueLabel = (isEnSite ? leagueNamesEn[tier] : leagueNamesAr[tier]) || tier;
+                    const scopeType = typeof gb.topScopeType === 'string' ? gb.topScopeType.trim().toLowerCase() : '';
+                    const scopeKey = typeof gb.topScopeKey === 'string' ? gb.topScopeKey.trim().toUpperCase() : '';
+                    let scopeTag = '';
+                    if (scopeType === 'global') {
+                        scopeTag = isEnSite ? 'Global' : 'عالمياً';
+                    } else if (scopeType === 'country' && scopeKey) {
+                        let resolvedCountry = scopeKey;
+                        try {
+                            if (typeof Intl !== 'undefined' && typeof Intl.DisplayNames === 'function') {
+                                const dn = new Intl.DisplayNames([isEnSite ? 'en' : 'ar'], { type: 'region' });
+                                resolvedCountry = dn.of(scopeKey) || scopeKey;
+                            } else if (site.country) {
+                                resolvedCountry = String(site.country).trim();
+                            }
+                        } catch (_) {
+                            resolvedCountry = site.country ? String(site.country).trim() : scopeKey;
+                        }
+                        scopeTag = resolvedCountry;
+                    } else if (scopeType === 'region' && scopeKey) {
+                        scopeTag = isEnSite ? 'Regional' : 'إقليمياً';
+                    }
                     const parts = [];
                     if (typeof gb.monthlyRank === 'number' && gb.monthlyRank > 0) {
-                        parts.push(isEnSite ? `Ranked #${gb.monthlyRank} (Monthly)` : `المصنّف #${gb.monthlyRank} شهرياً`);
+                        parts.push(
+                            isEnSite
+                                ? `Ranked #${gb.monthlyRank}${scopeTag ? ` (${scopeTag})` : ' (Monthly)'}`
+                                : `المصنّف #${gb.monthlyRank} شهرياً${scopeTag ? ` (${scopeTag})` : ''}`
+                        );
                     } else if (typeof gb.allTimeRank === 'number' && gb.allTimeRank > 0) {
-                        parts.push(isEnSite ? `Top #${gb.allTimeRank} Hall of Fame` : `ضمن أوائل #${gb.allTimeRank} عالمياً`);
+                        parts.push(
+                            isEnSite
+                                ? `Top #${gb.allTimeRank}${scopeTag ? ` (${scopeTag})` : ' Hall of Fame'}`
+                                : `ضمن أوائل #${gb.allTimeRank}${scopeTag ? ` (${scopeTag})` : ' عالمياً'}`
+                        );
                     }
                     parts.push(isEnSite ? `${leagueLabel} Division` : `دوري ${leagueLabel}`);
                     if (gb.latestTrophy && typeof gb.latestTrophy.rank === 'number' && gb.latestTrophy.rank > 0) {
