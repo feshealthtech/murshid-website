@@ -23,7 +23,8 @@
       "/companion/link",
       "/companion/link/*",
       "/sitemap-specialists.xml",
-      "/api/geo"
+      "/api/geo",
+      "/api/directory/*"
     ]
   }
 }
