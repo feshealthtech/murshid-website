@@ -2,6 +2,14 @@ const SSR_BIO_META_ENDPOINT =
   'https://us-central1-ai-apps-central.cloudfunctions.net/serveSpecialistBioMeta';
 const SPECIALISTS_SITEMAP_ENDPOINT =
   'https://us-central1-ai-apps-central.cloudfunctions.net/serveSpecialistsSitemap';
+const DIRECTORY_MANIFEST_ENDPOINT =
+  'https://us-central1-ai-apps-central.cloudfunctions.net/getPublicDirectoryManifest';
+const DIRECTORY_SHARD_ENDPOINT =
+  'https://us-central1-ai-apps-central.cloudfunctions.net/getPublicDirectoryShard';
+const SPECIALIST_SITE_API_ENDPOINT =
+  'https://us-central1-ai-apps-central.cloudfunctions.net/getSpecialistSite';
+const DIRECTORY_EVENT_ENDPOINT =
+  'https://us-central1-ai-apps-central.cloudfunctions.net/recordPublicDirectoryEvent';
 const VALID_SLUG_REGEX = /^[a-z0-9_]{5,30}$/;
 
 const COMPANION_CONTENT_SECURITY_POLICY = [
@@ -224,6 +232,91 @@ function buildEdgeGeoResponse(request) {
   });
 }
 
+function isOfficialDirectoryOrigin(request) {
+  const candidates = [
+    request.headers.get('origin'),
+    request.headers.get('referer'),
+  ].filter(Boolean);
+  for (const raw of candidates) {
+    try {
+      const parsed = new URL(raw);
+      if (GEO_ALLOWED_ORIGINS.has(parsed.origin)) return true;
+    } catch (_) {}
+  }
+  return false;
+}
+
+function buildDirectoryJsonHeaders(request, cacheControl, baseHeaders = null) {
+  const headers = baseHeaders ? new Headers(baseHeaders) : new Headers();
+  headers.set('Content-Type', 'application/json; charset=utf-8');
+  headers.set('Cache-Control', cacheControl);
+  headers.set('X-Content-Type-Options', 'nosniff');
+  headers.set('X-Frame-Options', 'DENY');
+  headers.set('Referrer-Policy', 'no-referrer');
+  headers.set('X-Robots-Tag', 'noindex, nofollow');
+  headers.set('Content-Security-Policy', "default-src 'none'; frame-ancestors 'none'");
+  headers.set('Vary', 'Origin');
+
+  const origin = request.headers.get('origin');
+  if (origin && GEO_ALLOWED_ORIGINS.has(origin)) {
+    headers.set('Access-Control-Allow-Origin', origin);
+  }
+  return headers;
+}
+
+function buildDirectoryForwardHeaders(request, url) {
+  const forwardHeaders = new Headers();
+  const appCheck = request.headers.get('x-firebase-appcheck');
+  const clientIp = request.headers.get('cf-connecting-ip');
+  const userAgent = request.headers.get('user-agent');
+  const origin = request.headers.get('origin');
+  const referer = request.headers.get('referer');
+  const contentType = request.headers.get('content-type');
+
+  if (appCheck) forwardHeaders.set('x-firebase-appcheck', appCheck);
+  if (clientIp) {
+    forwardHeaders.set('cf-connecting-ip', clientIp);
+    forwardHeaders.set('X-Forwarded-For', clientIp);
+  }
+  if (userAgent) forwardHeaders.set('User-Agent', userAgent);
+  if (origin) forwardHeaders.set('Origin', origin);
+  if (referer) forwardHeaders.set('Referer', referer);
+  if (contentType) forwardHeaders.set('Content-Type', contentType);
+  forwardHeaders.set('X-Forwarded-Host', url.host);
+  return forwardHeaders;
+}
+
+async function tryMatchEdgeCache(cacheKeyUrl) {
+  try {
+    if (typeof caches !== 'undefined' && caches && caches.default) {
+      return await caches.default.match(new Request(cacheKeyUrl, { method: 'GET' }));
+    }
+  } catch (_) {}
+  return null;
+}
+
+async function tryPutEdgeCache(cacheKeyUrl, response) {
+  try {
+    if (typeof caches !== 'undefined' && caches && caches.default) {
+      await caches.default.put(new Request(cacheKeyUrl, { method: 'GET' }), response.clone());
+    }
+  } catch (_) {}
+}
+
+function isCacheControlUncacheable(rawCacheControl) {
+  const cc = (rawCacheControl || '').toLowerCase();
+  if (!cc) return false;
+  if (cc.includes('no-cache') || cc.includes('no-store') || cc.includes('private')) {
+    return true;
+  }
+  const sMaxAge = cc.match(/(?:^|[,\s])s-maxage\s*=\s*(\d+)/);
+  const maxAge = cc.match(/(?:^|[,\s])max-age\s*=\s*(\d+)/);
+  if ((sMaxAge && Number.parseInt(sMaxAge[1], 10) === 0) || (maxAge && Number.parseInt(maxAge[1], 10) === 0)) {
+    return true;
+  }
+  return false;
+}
+
 export async function handleWorkerRequest(request, env, fetchImpl = fetch) {
   const url = new URL(request.url);
   const pathname = url.pathname;
@@ -233,6 +326,204 @@ export async function handleWorkerRequest(request, env, fetchImpl = fetch) {
   if (pathname === '/api/geo' || pathname === '/api/geo/') {
     if (!isReadMethod) return methodNotAllowedResponse();
     return buildEdgeGeoResponse(request);
+  }
+
+  // 0b. Global Specialists Directory Edge Routes (/api/directory/*)
+  if (pathname === '/api/directory/manifest' || pathname === '/api/directory/manifest/') {
+    if (!isReadMethod) return methodNotAllowedResponse();
+    const cacheKey = `${url.origin}/api/directory/manifest`;
+    if (request.method === 'GET') {
+      const cached = await tryMatchEdgeCache(cacheKey);
+      if (cached) return cached;
+    }
+    try {
+      const upstream = await fetchImpl(DIRECTORY_MANIFEST_ENDPOINT, {
+        method: request.method,
+        headers: buildDirectoryForwardHeaders(request, url),
+      });
+      const cacheHeader =
+        upstream.status === 200 && !isCacheControlUncacheable(upstream.headers.get('cache-control'))
+          ? 'public, max-age=60, s-maxage=300, stale-while-revalidate=600'
+          : 'no-cache, no-store, must-revalidate';
+      const outRes = new Response(request.method === 'HEAD' ? null : upstream.body, {
+        status: upstream.status,
+        headers: buildDirectoryJsonHeaders(request, cacheHeader, upstream.headers),
+      });
+      if (request.method === 'GET' && upstream.status === 200 && !isCacheControlUncacheable(cacheHeader)) {
+        await tryPutEdgeCache(cacheKey, outRes);
+      }
+      return outRes;
+    } catch (_) {
+      return new Response(JSON.stringify({ ok: false, error: 'DIRECTORY_UPSTREAM_UNAVAILABLE' }), {
+        status: 502,
+        headers: buildDirectoryJsonHeaders(request, 'no-store'),
+      });
+    }
+  }
+
+  if (pathname === '/api/directory/index' || pathname === '/api/directory/index/') {
+    if (!isReadMethod) return methodNotAllowedResponse();
+    const country = (url.searchParams.get('country') || '').trim().toUpperCase();
+    const vParam = (url.searchParams.get('v') || '').replace(/[^0-9A-Za-z_-]/g, '').slice(0, 32);
+    if (country !== 'GLOBAL_ONLINE' && !/^[A-Z]{2}$/.test(country)) {
+      return new Response(JSON.stringify({ ok: false, error: 'INVALID_SHARD_KEY' }), {
+        status: 400,
+        headers: buildDirectoryJsonHeaders(request, 'no-store'),
+      });
+    }
+
+    const cacheKey = `${url.origin}/api/directory/index?country=${country}${vParam ? `&v=${vParam}` : ''}`;
+    if (request.method === 'GET') {
+      const cached = await tryMatchEdgeCache(cacheKey);
+      if (cached) return cached;
+    }
+
+    try {
+      const upstreamUrl = new URL(DIRECTORY_SHARD_ENDPOINT);
+      upstreamUrl.searchParams.set('country', country);
+      if (vParam) upstreamUrl.searchParams.set('v', vParam);
+
+      const upstream = await fetchImpl(upstreamUrl.toString(), {
+        method: request.method,
+        headers: buildDirectoryForwardHeaders(request, url),
+      });
+      const upstreamCc = upstream.headers.get('cache-control') || '';
+      const cacheHeader =
+        upstream.status === 200 && !isCacheControlUncacheable(upstreamCc)
+          ? upstreamCc || 'public, max-age=300, s-maxage=86400, stale-while-revalidate=604800'
+          : 'no-cache, no-store, must-revalidate';
+      const outRes = new Response(request.method === 'HEAD' ? null : upstream.body, {
+        status: upstream.status,
+        headers: buildDirectoryJsonHeaders(request, cacheHeader, upstream.headers),
+      });
+      if (request.method === 'GET' && upstream.status === 200 && !isCacheControlUncacheable(cacheHeader)) {
+        await tryPutEdgeCache(cacheKey, outRes);
+      }
+      return outRes;
+    } catch (_) {
+      return new Response(JSON.stringify({ ok: false, error: 'DIRECTORY_UPSTREAM_UNAVAILABLE' }), {
+        status: 502,
+        headers: buildDirectoryJsonHeaders(request, 'no-store'),
+      });
+    }
+  }
+
+  if (pathname.startsWith('/api/directory/profile/')) {
+    if (!isReadMethod) return methodNotAllowedResponse();
+    const segments = pathname.split('/').filter(Boolean); // ['api','directory','profile','<slug>']
+    if (segments.length !== 4) {
+      return new Response(JSON.stringify({ ok: false, error: 'INVALID_SLUG_FORMAT' }), {
+        status: 404,
+        headers: buildDirectoryJsonHeaders(request, 'no-store'),
+      });
+    }
+    let slug = '';
+    try {
+      slug = decodeURIComponent(segments[3]).trim().toLowerCase();
+    } catch (_) {
+      slug = '';
+    }
+    if (!slug || (slug !== 'showcase' && !VALID_SLUG_REGEX.test(slug))) {
+      return new Response(JSON.stringify({ ok: false, error: 'INVALID_SLUG_FORMAT' }), {
+        status: 404,
+        headers: buildDirectoryJsonHeaders(request, 'no-store'),
+      });
+    }
+
+    const hasAppCheck = Boolean(request.headers.get('x-firebase-appcheck'));
+    if (!hasAppCheck && !isOfficialDirectoryOrigin(request)) {
+      return new Response(JSON.stringify({ ok: false, error: 'UNAUTHORIZED_APP_CHECK_REQUIRED' }), {
+        status: 401,
+        headers: buildDirectoryJsonHeaders(request, 'no-store'),
+      });
+    }
+
+    const vParam = (url.searchParams.get('v') || '').replace(/[^0-9A-Za-z_-]/g, '').slice(0, 32);
+    const cacheKey = `${url.origin}/api/directory/profile/${slug}${vParam ? `?v=${vParam}` : ''}`;
+    if (request.method === 'GET') {
+      const cached = await tryMatchEdgeCache(cacheKey);
+      if (cached) return cached;
+    }
+
+    try {
+      const upstreamUrl = new URL(SPECIALIST_SITE_API_ENDPOINT);
+      upstreamUrl.searchParams.set('slug', slug);
+      const upstream = await fetchImpl(upstreamUrl.toString(), {
+        method: request.method,
+        headers: buildDirectoryForwardHeaders(request, url),
+      });
+
+      const upstreamCc = upstream.headers.get('cache-control') || '';
+      const rawBody = request.method === 'HEAD' ? null : await upstream.text();
+      let isSensitiveState = false;
+      if (rawBody && upstream.status === 200) {
+        try {
+          const parsed = JSON.parse(rawBody);
+          isSensitiveState = Boolean(
+            parsed?.isSuspended || parsed?.isStopped || parsed?.isMaintenance || parsed?.isExpired
+          );
+        } catch (_) {}
+      }
+
+      const canCache =
+        request.method === 'GET' &&
+        upstream.status === 200 &&
+        !isSensitiveState &&
+        !isCacheControlUncacheable(upstreamCc);
+      const outCc = canCache
+        ? upstreamCc || 'public, max-age=60, s-maxage=300, stale-while-revalidate=600'
+        : 'no-cache, no-store, must-revalidate';
+
+      const outRes = new Response(rawBody, {
+        status: upstream.status,
+        headers: buildDirectoryJsonHeaders(request, outCc, upstream.headers),
+      });
+      if (canCache) {
+        await tryPutEdgeCache(cacheKey, outRes);
+      }
+      return outRes;
+    } catch (_) {
+      return new Response(JSON.stringify({ ok: false, error: 'DIRECTORY_UPSTREAM_UNAVAILABLE' }), {
+        status: 502,
+        headers: buildDirectoryJsonHeaders(request, 'no-store'),
+      });
+    }
+  }
+
+  if (pathname === '/api/directory/event' || pathname === '/api/directory/event/') {
+    if (request.method === 'OPTIONS') {
+      return new Response(null, {
+        status: 204,
+        headers: buildDirectoryJsonHeaders(request, 'no-store'),
+      });
+    }
+    if (request.method !== 'POST') {
+      return new Response('Method Not Allowed', {
+        status: 405,
+        headers: {
+          Allow: 'POST, OPTIONS',
+          'Cache-Control': 'no-store',
+          'X-Content-Type-Options': 'nosniff',
+        },
+      });
+    }
+    try {
+      const bodyText = await request.text();
+      const upstream = await fetchImpl(DIRECTORY_EVENT_ENDPOINT, {
+        method: 'POST',
+        headers: buildDirectoryForwardHeaders(request, url),
+        body: bodyText,
+      });
+      return new Response(upstream.body, {
+        status: upstream.status,
+        headers: buildDirectoryJsonHeaders(request, 'no-store, no-cache, must-revalidate', upstream.headers),
+      });
+    } catch (_) {
+      return new Response(JSON.stringify({ ok: false, error: 'DIRECTORY_UPSTREAM_UNAVAILABLE' }), {
+        status: 502,
+        headers: buildDirectoryJsonHeaders(request, 'no-store'),
+      });
+    }
   }
 
   // 1. Companion App Link fallback (/companion/link*, /ar/companion/link*)
