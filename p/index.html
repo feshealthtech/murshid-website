@@ -18,6 +18,7 @@
     <meta name="twitter:title" id="twTitle" content="الموقع المهني — مرشد مساعد أخصائي التغذية">
     <meta name="twitter:description" id="twDesc" content="تعرف على الخدمات الاستشارية وباقات المتابعة واحجز استشارتك مباشرة">
     <meta property="twitter:image" id="twImage" content="../assets/og-preview.jpg">
+    <script type="application/ld+json" id="specialistJsonLd">{}</script>
 
     <!-- Favicon -->
     <link rel="icon" type="image/webp" href="../assets/logo-sq.webp">
@@ -396,6 +397,39 @@
             line-height: 1.35;
             max-width: 100%;
             flex-wrap: wrap;
+        }
+        .directory-badges-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin: 0 auto 14px;
+            max-width: 100%;
+        }
+        .directory-badge-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 700;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            border: 1px solid var(--primary-tint);
+            line-height: 1.35;
+        }
+        .directory-badge-chip.mode {
+            background: #EFF6FF;
+            color: #1D4ED8;
+            border-color: #BFDBFE;
+        }
+        .directory-badge-chip.secondary {
+            background: #F8FAFC;
+            color: #475569;
+            border-color: #E2E8F0;
+            font-weight: 600;
         }
 
         .bio-box {
@@ -2180,6 +2214,7 @@
                 <p class="specialist-title" id="doctorTitle">أخصائي تغذية واستشارات معتمدة</p>
                 <p class="clinic-name" id="doctorClinic"></p>
                 <div id="gamificationRankBadge" class="hero-rank-badge" style="display: none;"></div>
+                <div id="directoryMetaBadges" class="directory-badges-row" style="display: none;"></div>
 
                 <!-- Bio Box -->
                 <div class="bio-box" id="doctorBio"></div>
@@ -3039,6 +3074,114 @@
                 }
             }
 
+            // Directory Standardized Specialty & Consultation Mode Badges + Schema.org JSON-LD
+            const dirSpecLabels = {
+                weight_management: { ar: 'إدارة الوزن وتكوين الجسم', en: 'Weight Management & Body Composition' },
+                sports_performance: { ar: 'التغذية الرياضية والأداء البدني', en: 'Sports & Athletic Performance Nutrition' },
+                healthy_weight_gain: { ar: 'التغذية لزيادة الوزن وبناء الكتلة الصحية', en: 'Healthy Weight & Muscle Gain Nutrition' },
+                diabetes_metabolic_support: { ar: 'التغذية المساندة للسكري ومقاومة الإنسولين', en: 'Supportive Nutrition for Diabetes & Insulin Resistance' },
+                pediatric_growth: { ar: 'تغذية الأطفال والمراهقين والنمو', en: 'Pediatric & Adolescent Growth Nutrition' },
+                maternal_lactation: { ar: 'تغذية الحوامل والمرضعات', en: 'Maternal, Prenatal & Lactation Nutrition' },
+                digestive_gut_health: { ar: 'تغذية صحة الجهاز الهضمي والقولون', en: 'Digestive & Gut Health Nutrition' },
+                renal_nutrition_support: { ar: 'التغذية المساندة لصحة الكلى', en: 'Renal Supportive Nutrition' },
+                cardio_lipid_support: { ar: 'تغذية صحة القلب والدهون وضغط الدم', en: 'Cardiovascular & Lipid Supportive Nutrition' },
+                bariatric_nutrition: { ar: 'تغذية ما قبل وما بعد جراحات السمنة', en: 'Pre & Post-Bariatric Nutrition' },
+                womens_hormonal_pcos: { ar: 'تغذية صحة المرأة والتوازن الهرموني', en: 'Women’s Health & Hormonal Balance Nutrition' },
+                food_allergies_intolerances: { ar: 'تغذية الحساسيات وعدم تحمل الطعام', en: 'Food Allergies & Intolerances Nutrition' },
+                geriatric_nutrition: { ar: 'تغذية كبار السن', en: 'Geriatric & Healthy Aging Nutrition' },
+                plant_based_special_diets: { ar: 'التغذية النباتية والأنماط الغذائية الخاصة', en: 'Plant-Based & Specialized Dietary Patterns' },
+                behavioral_eating_habits: { ar: 'التغذية السلوكية وتعديل العادات الغذائية', en: 'Behavioral Nutrition & Eating Habits' },
+                general_preventive_wellness: { ar: 'التغذية العامة ونمط الحياة الصحي', en: 'General Nutrition & Preventive Wellness' }
+            };
+            const dirModeLabels = {
+                online_only: { ar: 'أونلاين فقط', en: 'Online Only', icon: 'fa-solid fa-laptop-medical' },
+                in_person_only: { ar: 'حضوري بالعيادة فقط', en: 'In-Person Only', icon: 'fa-solid fa-building' },
+                both: { ar: 'أونلاين وحضوري', en: 'Online & In-Person', icon: 'fa-solid fa-globe' }
+            };
+            const resolveCountryName = (cc, fallbackCountry) => {
+                if (cc && typeof Intl !== 'undefined' && typeof Intl.DisplayNames === 'function') {
+                    try {
+                        const dn = new Intl.DisplayNames([isEnSite ? 'en' : 'ar'], { type: 'region' });
+                        const localized = dn.of(cc.toUpperCase());
+                        if (localized) return localized;
+                    } catch (_) {}
+                }
+                return fallbackCountry || (cc ? cc.toUpperCase() : '');
+            };
+            const dirBadgesEl = document.getElementById('directoryMetaBadges');
+            const specKey = typeof site.primarySpecialty === 'string' ? site.primarySpecialty.trim().toLowerCase() : '';
+            const secondaryKeys = Array.isArray(site.secondarySpecialties)
+                ? site.secondarySpecialties.map(s => String(s || '').trim().toLowerCase()).filter(Boolean)
+                : [];
+            const modeKey = typeof site.consultationMode === 'string' ? site.consultationMode.trim().toLowerCase() : '';
+            const knowsAboutList = [];
+
+            if (dirBadgesEl) {
+                dirBadgesEl.innerHTML = '';
+                if (specKey && dirSpecLabels[specKey]) {
+                    const label = isEnSite ? dirSpecLabels[specKey].en : dirSpecLabels[specKey].ar;
+                    knowsAboutList.push(label);
+                    const chip = document.createElement('span');
+                    chip.className = 'directory-badge-chip';
+                    chip.innerHTML = `<i class="fa-solid fa-award"></i><span>${escapeHtml(label)}</span>`;
+                    dirBadgesEl.appendChild(chip);
+                }
+                if (modeKey && dirModeLabels[modeKey]) {
+                    const modeObj = dirModeLabels[modeKey];
+                    const modeLabel = isEnSite ? modeObj.en : modeObj.ar;
+                    const chip = document.createElement('span');
+                    chip.className = 'directory-badge-chip mode';
+                    chip.innerHTML = `<i class="${modeObj.icon}"></i><span>${escapeHtml(modeLabel)}</span>`;
+                    dirBadgesEl.appendChild(chip);
+                }
+                secondaryKeys.forEach(sk => {
+                    if (!dirSpecLabels[sk] || sk === specKey) return;
+                    const sLabel = isEnSite ? dirSpecLabels[sk].en : dirSpecLabels[sk].ar;
+                    knowsAboutList.push(sLabel);
+                    const chip = document.createElement('span');
+                    chip.className = 'directory-badge-chip secondary';
+                    chip.textContent = sLabel;
+                    dirBadgesEl.appendChild(chip);
+                });
+                dirBadgesEl.style.display = dirBadgesEl.children.length > 0 ? 'flex' : 'none';
+            }
+
+            // Dynamic Schema.org JSON-LD (areaServed + knowsAbout)
+            try {
+                const jsonLdEl = document.getElementById('specialistJsonLd');
+                if (jsonLdEl) {
+                    const countryDisplay = resolveCountryName(site.countryCode, site.country);
+                    const regionDisplay = (site.regionCode && !String(site.regionCode).endsWith('-ALL') ? site.regionCode : '') || site.city || '';
+                    const areaServed = [];
+                    if (countryDisplay) {
+                        areaServed.push({
+                            '@type': 'Country',
+                            name: countryDisplay,
+                            ...(site.countryCode ? { identifier: String(site.countryCode).toUpperCase() } : {})
+                        });
+                    }
+                    if (regionDisplay) {
+                        areaServed.push({
+                            '@type': 'AdministrativeArea',
+                            name: String(regionDisplay)
+                        });
+                    }
+                    const ldPayload = {
+                        '@context': 'https://schema.org',
+                        '@type': 'Person',
+                        name: site.displayName || fallbackName,
+                        jobTitle: site.professionalTitle || fallbackTitle,
+                        ...(site.clinicName ? { worksFor: { '@type': 'Organization', name: site.clinicName } } : {}),
+                        description: site.bio || defaultBioMeta,
+                        url: window.location.href,
+                        ...(safeMetaAvatar ? { image: safeMetaAvatar } : {}),
+                        ...(knowsAboutList.length > 0 ? { knowsAbout: knowsAboutList } : {}),
+                        ...(areaServed.length > 0 ? { areaServed } : {})
+                    };
+                    jsonLdEl.textContent = JSON.stringify(ldPayload);
+                }
+            } catch (_) {}
+
             // Avatar (strict https:// validation)
             const avatarEl = document.getElementById('doctorAvatar');
             if (safeMetaAvatar) {
@@ -3231,9 +3374,14 @@
 
             // Render Location (governed by vis.showLocation)
             const locationSection = document.getElementById('locationSection');
-            const cityText = [site.city, site.country].filter(Boolean).join('، ');
+            const resolvedCountryDisplay = (site.countryCode && typeof Intl !== 'undefined' && typeof Intl.DisplayNames === 'function')
+                ? (() => { try { return new Intl.DisplayNames([isEnSite ? 'en' : 'ar'], { type: 'region' }).of(String(site.countryCode).toUpperCase()) || site.country; } catch (_) { return site.country; } })()
+                : site.country;
+            const subdivisionDisplay = site.city || (site.regionCode && !String(site.regionCode).endsWith('-ALL') ? site.regionCode : '');
+            const cityText = [subdivisionDisplay, resolvedCountryDisplay].filter(Boolean).join(isEnSite ? ', ' : '، ');
+            const fullAddressDisplay = [site.addressLine, site.address].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(' — ');
             const safeMapUrl = toSafeHttpsUrl(site.mapUrl, true);
-            const hasLocation = cityText || site.address || safeMapUrl;
+            const hasLocation = cityText || fullAddressDisplay || safeMapUrl;
             const showLocation = vis.showLocation !== false && hasLocation;
 
             if (showLocation) {
@@ -3245,8 +3393,8 @@
                     document.getElementById('cityRow').style.display = 'none';
                 }
 
-                if (site.address) {
-                    document.getElementById('addressText').textContent = site.address;
+                if (fullAddressDisplay) {
+                    document.getElementById('addressText').textContent = fullAddressDisplay;
                     document.getElementById('addressRow').style.display = 'flex';
                 } else {
                     document.getElementById('addressRow').style.display = 'none';
