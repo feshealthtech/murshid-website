@@ -46,10 +46,46 @@
           "bestRating": "5",
           "worstRating": "1"
         },
+        "isAccessibleForFree": true,
         "offers": {
-          "@type": "Offer",
-          "price": "0.00",
-          "priceCurrency": "USD"
+          "@type": "AggregateOffer",
+          "lowPrice": "0.00",
+          "highPrice": "29.99",
+          "priceCurrency": "USD",
+          "offerCount": 5,
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "المجانية الكاملة (Free Forever)",
+              "price": "0.00",
+              "priceCurrency": "USD",
+              "description": "كافة الميزات السريرية مفتوحة مجاناً وبعدد غير محدود للمراجعين مع نظام إعلانات مكافآت اختياري مريح."
+            },
+            {
+              "@type": "Offer",
+              "name": "مرشد بلس (Plus — 200 نقطة ذهبية/شهر)",
+              "price": "2.99",
+              "priceCurrency": "USD"
+            },
+            {
+              "@type": "Offer",
+              "name": "مرشد برو (Pro — 600 نقطة ذهبية/شهر)",
+              "price": "6.99",
+              "priceCurrency": "USD"
+            },
+            {
+              "@type": "Offer",
+              "name": "مرشد ماكس (Max — 1,400 نقطة ذهبية/شهر)",
+              "price": "14.99",
+              "priceCurrency": "USD"
+            },
+            {
+              "@type": "Offer",
+              "name": "مرشد ألترا (Ultra — 3,200 نقطة ذهبية/شهر)",
+              "price": "29.99",
+              "priceCurrency": "USD"
+            }
+          ]
         },
         "publisher": {
           "@type": "Organization",
@@ -123,6 +159,30 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "نعم، يحتوي التطبيق على منشئ مواقع متكامل يمكن الأخصائي من إطلاق موقع تعريفي لعيادته يعرض خدماته وأسعاره ومواعيد العمل وحجز الاستشارات دون الحاجة لأي خبرة برمجية."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "هل تطبيق مرشد مجاني أم مدفوع؟ وهل الإصدار المجاني محدود؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "تطبيق مرشد مجاني بالكامل وشامل لجميع الميزات السريرية دون أي قيود أو حدود لعدد المراجعين؛ تشمل الباقة المجانية إدارة ملفات المراجعين بلا حد، وبنك الأغذية أوفلاين (13,000 صنف)، والمكتبة الصيدلانية (10,000 دواء)، وأكثر من 70 بروتوكولاً سريرياً، والمعادلات ومنحنيات النمو، وتقارير PDF بشعار العيادة، والفوترة، وتطبيق المراجع المرافق، وحتى الاستخراج الذكي OCR عبر النقاط الذهبية المكتسبة مجاناً."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "هل يحتوي تطبيق مرشد على إعلانات مزعجة؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "لا، يعمل الإصدار المجاني بنظام إعلانات مكافآت اختياري وعادل ومريح جداً دون إعلانات منبثقة مفاجئة تقاطع جلستك مع المراجع. يبدأ حسابك بـ 500 نقطة زرقاء ترحيبية مجانية ومكافآت يومية، ولا تشاهد إعلاناً قصيراً إلا بمحض اختيارك عندما ترغب في شحن رصيد إضافي (50 نقطة زرقاء أو نقطة ذهبية). كما يمكنك إزالة الإعلانات كلياً عبر أي اشتراك يبدأ من 2.99 دولار شهرياً."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "ما هي أسعار باقات مرشد وحزم الذهب الدائم؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "الاشتراكات اختيارية تماماً وتوفر تجربة خالية من الإعلانات ونقاطاً زرقاء غير محدودة وحصة ذهب شهرية متجددة وأولوية في الدليل: بلس ($2.99/شهرياً أو $29.99/سنوياً لـ 200 ذهب)، برو ($6.99/شهرياً أو $69.99/سنوياً لـ 600 ذهب — الأكثر شعبية)، ماكس ($14.99/شهرياً أو $149.99/سنوياً لـ 1,400 ذهب)، وألترا ($29.99/شهرياً أو $299.99/سنوياً لـ 3,200 ذهب). كما تتوفر 5 حزم ذهب دائم لمرة واحدة من 100 إلى 2,600 نقطة ($1.99 إلى $34.99) لا تنتهي صلاحيتها أبداً."
             }
           }
         ]
@@ -797,7 +857,7 @@
       <a href="protocols.html" class="feat-card reveal" style="text-decoration: none; color: inherit; display: block; border-color: rgba(99, 102, 241, 0.3);">
         <div class="feat-icon">📚</div>
         <h3 class="feat-title" style="color: #6366f1;">أطلس القوالب والبروتوكولات (70+)</h3>
-        <p class="feat-text">أكثر من 67 قالباً وبروتوكولاً تغذوياً سريرياً مبنياً على معايير ADA و ESPEN و KDOQI جاهزاً للتخصيص الكامل.</p>
+        <p class="feat-text">أكثر من 70 قالباً وبروتوكولاً تغذوياً سريرياً مبنياً على معايير ADA و ESPEN و KDOQI جاهزاً للتخصيص الكامل.</p>
         <span class="feat-tag" style="color: #6366f1;">تصفح الدليل الشامل ←</span>
       </a>
     </div>
@@ -910,9 +970,9 @@
   <div class="container">
     <div class="text-center reveal" style="margin-bottom:48px">
       <span class="m-label">نظام النقاط الذكي</span>
-      <h2 class="m-title">المحفظة <span class="gold-span">المزدوجة</span> — فلسفة عادلة ومبتكرة</h2>
+      <h2 class="m-title">المحفظة <span class="gold-span">المزدوجة</span> — فلسفة عادلة ومريحة</h2>
       <p class="m-subtitle">
-        عملك اليومي الأساسي مجاني دائماً. تدفع فقط للذكاء الاصطناعي السحابي المتقدم — مع طرق متعددة لكسب النقاط مجاناً.
+        كافة الميزات السريرية مفتوحة مجاناً من اليوم الأول دون إعلانات مزعجة. تشاهد إعلانات المكافآت بمحض اختيارك فقط عند الحاجة، أو تفعّل أي باقة للحصول على نقاط زرقاء غير محدودة وتجربة بلا إعلانات.
       </p>
     </div>
     <div class="wallet-grid">
@@ -920,14 +980,14 @@
       <div class="wallet-card blue-card reveal-right">
         <div class="wallet-icon">🔵</div>
         <h3 class="wallet-title">النقاط الزرقاء</h3>
-        <p class="wallet-subtitle">طاقة العمل اليومي في العيادة — مجانية دائماً</p>
+        <p class="wallet-subtitle">طاقة العمل اليومي في العيادة — مجانية دائماً (وغير محدودة للمشتركين)</p>
         <div class="wallet-items">
-          <div class="wallet-item"><span class="wi-dot"></span>إضافة وتعديل وإدارة ملفات المراجعين بالكامل</div>
-          <div class="wallet-item"><span class="wi-dot"></span>حسابات المؤشرات الغذائية الفورية (BMI, BMR, TDEE)</div>
-          <div class="wallet-item"><span class="wi-dot"></span>بناء وتصميم الأنظمة الغذائية وجداول التمارين يدوياً</div>
-          <div class="wallet-item"><span class="wi-dot"></span>تصدير تقارير PDF احترافية فاخرة بشعار عيادتك</div>
-          <div class="wallet-item"><span class="wi-dot"></span>مشاهدة إعلان = 50 نقطة زرقاء فورية</div>
-          <div class="wallet-item"><span class="wi-dot"></span>500 نقطة زرقاء هدية ترحيبية فور إنشاء الحساب</div>
+          <div class="wallet-item"><span class="wi-dot"></span>إضافة وتعديل عدد غير محدود من ملفات المراجعين</div>
+          <div class="wallet-item"><span class="wi-dot"></span>حسابات المؤشرات الغذائية الفورية والمعادلات الست ومنحنيات النمو</div>
+          <div class="wallet-item"><span class="wi-dot"></span>بناء وتصميم الأنظمة الغذائية وجداول التمارين وتقارير PDF بشعار عيادتك</div>
+          <div class="wallet-item"><span class="wi-dot"></span>500 نقطة زرقاء ترحيبية + مكافآت دخول يومية + 200 نقطة لإكمال ملفك</div>
+          <div class="wallet-item"><span class="wi-dot"></span>إعلان مكافأة اختياري مريح (دون مقاطعة لعملك) = 50 نقطة زرقاء فورية</div>
+          <div class="wallet-item"><span class="wi-dot"></span>غير محدودة تلقائياً عند الاشتراك في أي باقة (ابتداءً من $2.99)</div>
         </div>
       </div>
 
@@ -935,14 +995,14 @@
       <div class="wallet-card gold-card reveal-left">
         <div class="wallet-icon">🟡</div>
         <h3 class="wallet-title">النقاط الذهبية</h3>
-        <p class="wallet-subtitle">طاقة الذكاء الاصطناعي السحابي — عادلة ومدروسة</p>
+        <p class="wallet-subtitle">طاقة الذكاء الاصطناعي والخدمات السحابية — بطرق مجانية أو مرنة</p>
         <div class="wallet-items">
-          <div class="wallet-item"><span class="wi-dot"></span>استخراج ذكي لنتائج التحاليل الطبية بالـ OCR السحابي</div>
-          <div class="wallet-item"><span class="wi-dot"></span>استخراج ذكي لبيانات الأدوية والوصفات الطبية من الصور</div>
-          <div class="wallet-item"><span class="wi-dot"></span>التعرف التلقائي على الوثائق والمستندات وتحويلها لنصوص</div>
-          <div class="wallet-item"><span class="wi-dot"></span>معالجة متقدمة لصور التحاليل المعقدة بجودة عالية</div>
-          <div class="wallet-item"><span class="wi-dot"></span>مشاهدة إعلان مميز = نقطة ذهبية واحدة مجاناً</div>
-          <div class="wallet-item"><span class="wi-dot"></span>اشتراك Pro يمنحك 500 نقطة ذهبية شهرياً — أو اكسبها عبر برنامج الإحالات</div>
+          <div class="wallet-item"><span class="wi-dot"></span>استخراج نتائج التحاليل الطبية والأدوية من الصور بالذكاء الاصطناعي (OCR)</div>
+          <div class="wallet-item"><span class="wi-dot"></span>استعلامات بنك USDA ومزامنة رفيق مرشد المشفرة طرفياً واستضافة موقع العيادة</div>
+          <div class="wallet-item"><span class="wi-dot"></span>طرق مجانية: إعلان مكافأة اختياري (= 1 ذهب) أو برنامج إحالات الزملاء</div>
+          <div class="wallet-item"><span class="wi-dot"></span>رصيد شهري متجدد عبر 4 باقات (من 200 إلى 3,200 نقطة ذهبية شهرياً)</div>
+          <div class="wallet-item"><span class="wi-dot"></span>5 حزم ذهب دائم للشراء لمرة واحدة بدون اشتراك — لا تنتهي صلاحيتها أبداً</div>
+          <div class="wallet-item"><span class="wi-dot"></span>أولوية ظهور وتصدّر أعلى في الدليل العالمي للأخصائيين (من وزن 100 إلى 1,000)</div>
         </div>
       </div>
     </div>
@@ -986,84 +1046,224 @@
 
 
 <!-- ════════════════════════════════════════
-     PRICING
+     PRICING (SUBSCRIPTIONS V2)
      ════════════════════════════════════════ -->
-<section class="section-pad" id="pricing" aria-label="الأسعار والباقات">
+<section class="section-pad pricing-v2-section" id="pricing" aria-label="الأسعار والباقات" data-pricing-scope data-billing-cycle="monthly">
   <div class="container">
-    <div class="text-center reveal" style="margin-bottom:48px">
-      <span class="m-label">الأسعار والباقات</span>
-      <h2 class="m-title">باقات واضحة وعادلة — <span>للجميع</span></h2>
-      <p class="m-subtitle">مجاني تماماً للاحتياجات اليومية الأساسية. ترقية Pro تمنحك إزالة كاملة للإعلانات، رصيداً وفيراً من النقاط الذهبية، وأدوات الذكاء الاصطناعي المتقدمة.</p>
+    <div class="text-center reveal" style="margin-bottom:40px">
+      <span class="m-label">الأسعار والباقات بشفافية كاملة</span>
+      <h2 class="m-title">مجاني بكامل الميزات للجميع — <span>وباقات مرنة للنمو</span></h2>
+      <p class="m-subtitle">
+        لا يُقفل مرشد أي ميزة سريرية خلف دفع إجباري. جميع أدوات العيادة متاحة مجاناً بنظام إعلانات مكافآت اختياري ومريح تماماً، ويمكنك الترقية في أي وقت لإزالة الإعلانات والحصول على نقاط زرقاء بلا حدود وحصة ذهب شهرية.
+      </p>
     </div>
-    <div class="pricing-grid">
-      <!-- Free -->
-      <div class="pricing-card reveal-right">
-        <div class="pricing-name">المجانية (Free)</div>
-        <div class="pricing-price">$<span class="price-curr"></span>0<span class="price-period">/شهرياً</span></div>
-        <p class="pricing-desc">مثالية للأخصائيين الراغبين في إدارة عيادتهم ومراجعيهم بدون أي تكاليف مادية</p>
-        <div class="pricing-divider"></div>
-        <div class="pricing-features">
-          <div class="pf-item"><span class="pf-check">✓</span> عدد غير محدود من ملفات المراجعين</div>
-          <div class="pf-item"><span class="pf-check">✓</span> كافة المعادلات والحاسبات الغذائية والبدنية</div>
-          <div class="pf-item"><span class="pf-check">✓</span> بناء وتصميم الأنظمة الغذائية وجداول التمارين كاملة</div>
-          <div class="pf-item"><span class="pf-check">✓</span> تصدير تقارير PDF مطبوعة بشعار عيادتك</div>
-          <div class="pf-item"><span class="pf-check">✓</span> فواتير وسندات متعددة العملات مع نسب ضرائب مخصصة ورمز QR ذكي</div>
-          <div class="pf-item"><span class="pf-check">✓</span> إرسال رسائل التذكير بقوالب واتساب الذكية</div>
-          <div class="pf-item"><span class="pf-check">✓</span> 500 نقطة زرقاء ترحيبية فور التسجيل</div>
-          <div class="pf-item"><span class="pf-check">✓</span> كسب 50 نقطة زرقاء عند مشاهدة كل إعلان</div>
-          <div class="pf-item"><span class="pf-x">✗</span> تجربة خالية من الإعلانات (يحتوي إعلانات)</div>
-          <div class="pf-item"><span class="pf-x">✗</span> ميزات الاستخراج الذكي السحابي للتحاليل (OCR)</div>
-          <div class="pf-item"><span class="pf-x">✗</span> رصيد شهري من النقاط الذهبية</div>
-        </div>
-        <a href="#download" class="m-btn m-btn-outline" style="width:100%;justify-content:center" id="free-plan-btn">ابدأ مجاناً الآن</a>
-      </div>
 
-      <!-- Pro Monthly -->
-      <div class="pricing-card featured reveal-left" style="padding-top: 56px;">
-        <span class="pricing-popular" style="background: var(--m-primary); color: #000; font-weight: 900; top: -14px; white-space: nowrap;">⚡ عرض خاص - وفر 50%</span>
-        <div class="pricing-name">برو الشهري (Pro Monthly)</div>
-        <div class="pricing-price">
-          <span style="text-decoration: line-through; color: var(--m-text-muted); font-size: 1.1rem; margin-left: 8px; font-weight: 500;">$40</span>
-          $<span class="price-curr">19</span><span class="price-period">.99/شهرياً</span>
+    <!-- Full-Featured Free Forever Banner -->
+    <div class="pricing-free-banner reveal">
+      <div>
+        <span class="pfb-badge">✓ الإصدار الكامل مجاناً 100%</span>
+        <div class="pfb-title">الباقة المجانية الشاملة (Free Forever)</div>
+        <div class="pfb-price-row">
+          <span class="pfb-price">$0</span>
+          <span class="pfb-period">/ للأبد — دون بطاقة بنكية</span>
         </div>
-        <p class="pricing-desc">للأخصائيين الذين يرغبون في الاستفادة القصوى من ميزات الذكاء الاصطناعي. وفر 50% لفترة محدودة</p>
-        <div class="pricing-divider"></div>
-        <div class="pricing-features">
-          <div class="pf-item"><span class="pf-check">✓</span> تشمل كافة ميزات الباقة المجانية بالكامل</div>
-          <div class="pf-item"><span class="pf-check">✓</span> 🚫 إزالة تامة لكافة الإعلانات المزعجة</div>
-          <div class="pf-item"><span class="pf-check">✓</span> 🟡 500 نقطة ذهبية تضاف لرصيدك شهرياً</div>
-          <div class="pf-item"><span class="pf-check">✓</span> استخراج نتائج التحاليل الطبية بالذكاء الاصطناعي السحابي</div>
-          <div class="pf-item"><span class="pf-check">✓</span> قراءة واستخراج أسماء الأدوية والروشتات الطبية بالـ OCR</div>
-          <div class="pf-item"><span class="pf-check">✓</span> نسخ احتياطي سحابي مشفر على Google Drive</div>
-          <div class="pf-item"><span class="pf-check">✓</span> قوالب تقارير PDF حصرية واحترافية فائقة الجمال</div>
-          <div class="pf-item"><span class="pf-check">✓</span> مزامنة البيانات بين أجهزتك ونقل آمن للملفات</div>
-          <div class="pf-item"><span class="pf-check">✓</span> أولوية قصوى في الدعم الفني وخدمة العملاء</div>
-        </div>
-        <a href="#download" class="m-btn m-btn-gold" style="width:100%;justify-content:center" id="pro-monthly-btn">ابدأ باقة برو الشهرية</a>
+        <p class="pfb-desc">
+          استخدم جميع الأدوات السريرية والإدارية لإدارة عيادتك بالكامل دون حد لعدد المراجعين ودون إعلانات منبثقة مزعجة.
+        </p>
       </div>
- 
-      <!-- Pro Yearly -->
-      <div class="pricing-card featured reveal-left" style="padding-top: 56px; background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(245, 158, 11, 0.04)); border-color: var(--m-gold); box-shadow: 0 0 16px var(--m-gold-glow);">
-        <span class="pricing-popular" style="background: var(--m-gold); color: #000; font-weight: 900; top: -14px; white-space: nowrap;">⭐ القيمة الأفضل - وفر 58%</span>
-        <div class="pricing-name" style="color: var(--m-gold);">برو السنوي (Pro Yearly)</div>
-        <div class="pricing-price">
-          <span style="text-decoration: line-through; color: var(--m-text-muted); font-size: 1.1rem; margin-left: 8px; font-weight: 500;">$480</span>
-          $<span class="price-curr">199</span><span class="price-period">.99/سنوياً</span>
+      <div class="pfb-features">
+        <div class="pfb-feat"><span class="pfb-feat-check">✓</span> عدد غير محدود لملفات المراجعين والزيارات</div>
+        <div class="pfb-feat"><span class="pfb-feat-check">✓</span> بنك 13,000 طعام + 10,000 دواء أوفلاين بالكامل</div>
+        <div class="pfb-feat"><span class="pfb-feat-check">✓</span> 70+ بروتوكولاً سريرياً + المعادلات الست + WHO Z-Score</div>
+        <div class="pfb-feat"><span class="pfb-feat-check">✓</span> تقارير PDF بشعار العيادة + الفوترة ورمز QR</div>
+        <div class="pfb-feat"><span class="pfb-feat-check">✓</span> تطبيق المرافق + موقع العيادة + نسخ Drive المشفر</div>
+        <div class="pfb-feat"><span class="pfb-feat-check">✓</span> وصول للـ OCR بالذهب المجاني (مكافآت وإحالات)</div>
+      </div>
+      <div class="pfb-cta-wrap">
+        <a href="#download" class="m-btn m-btn-primary" style="width:100%;justify-content:center" id="free-plan-btn">ابدأ مجاناً بالكامل</a>
+        <span class="pfb-cta-note">500 نقطة زرقاء ترحيبية فور الدخول</span>
+      </div>
+    </div>
+
+    <!-- Fair & Respectful Ad Model Callout -->
+    <div class="fair-ads-callout reveal">
+      <div class="fac-icon" aria-hidden="true">🤝</div>
+      <div class="fac-body">
+        <h3>فلسفة الإعلانات العادلة والمريحة — صفر مقاطعة لجلستك</h3>
+        <p>
+          الإصدار المجاني في مرشد <strong>ليس مقصوصاً ولا يفرض إعلانات مفاجئة مزعجة</strong> أثناء فحص المراجع. تبدأ بـ 500 نقطة زرقاء مجانية مع مكافآت يومية، وتشاهد إعلان مكافأة قصيراً <strong>بمحض اختيارك فقط</strong> لشحن 50 نقطة زرقاء أو نقطة ذهبية وقتما احتجت.
+        </p>
+      </div>
+    </div>
+
+    <!-- Interactive Billing Toggle (Monthly Default) -->
+    <div class="pricing-toggle-wrap reveal">
+      <div class="pricing-billing-toggle" role="group" aria-label="اختر دورة الفوترة">
+        <button type="button" class="billing-pill active" data-billing-btn="monthly" aria-pressed="true">الفوترة الشهرية</button>
+        <button type="button" class="billing-pill" data-billing-btn="yearly" aria-pressed="false">
+          <span>الفوترة السنوية</span>
+          <span class="billing-save-chip">وفر حتى 17%</span>
+        </button>
+      </div>
+      <p class="pricing-toggle-hint">الأسعار بالدولار الأمريكي كمرجع — يظهر السعر النهائي تلقائياً بعملتك المحلية داخل متجر Google Play أو App Store.</p>
+    </div>
+
+    <!-- 4 Luxury Subscription Tiers -->
+    <div class="pricing-v2-grid">
+      <!-- 1. Plus -->
+      <article class="tier-card tier-plus reveal">
+        <span class="tier-ribbon">بداية مريحة</span>
+        <div class="tier-name">بلس (Plus)</div>
+        <p class="tier-tagline">تخلص من الإعلانات كلياً واحصل على نقاط زرقاء بلا حدود وحصة ذهب شهرية أساسية.</p>
+        <div class="tier-price-block">
+          <div class="tier-price-top">
+            <span class="tier-price-main" data-price-monthly="$2.99" data-price-yearly="$29.99">$2.99</span>
+            <span class="tier-period" data-period-monthly="/شهرياً" data-period-yearly="/سنوياً">/شهرياً</span>
+          </div>
+          <div class="tier-price-meta" data-yearly-only hidden>
+            <span class="tier-price-strike">$35.88</span>
+            <span class="tier-save-tag">وفر 16%</span>
+          </div>
+          <div class="tier-equiv-monthly" data-yearly-only hidden>يعادل ~$2.50 شهرياً</div>
         </div>
-        <p class="pricing-desc">الاشتراك السنوي الأكثر توفيراً. يعادل 16.66$ شهرياً فقط. وفر 58% مقارنة بالسعر الأصلي</p>
-        <div class="pricing-divider"></div>
-        <div class="pricing-features">
-          <div class="pf-item"><span class="pf-check">✓</span> كل ما تحتويه باقة برو الشهرية بالكامل</div>
-          <div class="pf-item"><span class="pf-check">✓</span> 🚫 إزالة تامة وشاملة لجميع الإعلانات</div>
-          <div class="pf-item"><span class="pf-check">✓</span> 🟡 500 نقطة ذهبية تضاف شهرياً تلقائياً</div>
-          <div class="pf-item"><span class="pf-check">✓</span> استخراج غير محدود للتحاليل المخبرية بـ OCR السحابي</div>
-          <div class="pf-item"><span class="pf-check">✓</span> قراءة الوصفات الطبية والأدوية بالذكاء الاصطناعي</div>
-          <div class="pf-item"><span class="pf-check">✓</span> نسخ احتياطي سحابي مشفر مع استرجاع لحظي</div>
-          <div class="pf-item"><span class="pf-check">✓</span> وصول لكافة نماذج وقوالب التقارير الحصرية</div>
-          <div class="pf-item"><span class="pf-check">✓</span> مزامنة بين الأجهزة وأولوية VIP في الدعم الفني</div>
-          <div class="pf-item"><span class="pf-check">✓</span> الخيار الأمثل والأنسب لإدارة عيادتك على المدى الطويل</div>
+        <div class="tier-quota-pill">🟡 200 نقطة ذهبية شهرياً</div>
+        <div class="tier-divider"></div>
+        <div class="tier-features">
+          <div class="tier-feat"><span class="tier-feat-icon">✓</span> <strong>نقاط زرقاء غير محدودة</strong> وإزالة تامة للإعلانات</div>
+          <div class="tier-feat"><span class="tier-feat-icon">✓</span> حصة شهرية تتجدد تلقائياً (200 ذهب/شهر)</div>
+          <div class="tier-feat"><span class="tier-feat-icon">✓</span> أولوية قياسية في الدليل العالمي (وزن 100)</div>
+          <div class="tier-feat"><span class="tier-feat-icon">✓</span> شمول كامل لجميع أدوات العيادة والأوفلاين</div>
         </div>
-        <a href="#download" class="m-btn m-btn-gold" style="width:100%;justify-content:center" id="pro-annual-btn">🟡 اشترك في باقة برو السنوية</a>
+        <a href="#download" class="m-btn m-btn-outline tier-cta">اختر باقة بلس</a>
+      </article>
+
+      <!-- 2. Pro -->
+      <article class="tier-card tier-pro reveal">
+        <span class="tier-ribbon">⭐ الأكثر شعبية</span>
+        <div class="tier-name">برو (Pro)</div>
+        <p class="tier-tagline">الاختيار المثالي للأخصائيين النشطين بفضل رصيد الذهب المضاعف 3× وأولوية متقدمة.</p>
+        <div class="tier-price-block">
+          <div class="tier-price-top">
+            <span class="tier-price-main" data-price-monthly="$6.99" data-price-yearly="$69.99">$6.99</span>
+            <span class="tier-period" data-period-monthly="/شهرياً" data-period-yearly="/سنوياً">/شهرياً</span>
+          </div>
+          <div class="tier-price-meta" data-yearly-only hidden>
+            <span class="tier-price-strike">$83.88</span>
+            <span class="tier-save-tag">وفر 17%</span>
+          </div>
+          <div class="tier-equiv-monthly" data-yearly-only hidden>يعادل ~$5.83 شهرياً</div>
+        </div>
+        <div class="tier-quota-pill">🟡 600 نقطة ذهبية شهرياً</div>
+        <div class="tier-divider"></div>
+        <div class="tier-features">
+          <div class="tier-feat"><span class="tier-feat-icon">✓</span> <strong>نقاط زرقاء غير محدودة</strong> وتجربة صافية بلا إعلانات</div>
+          <div class="tier-feat"><span class="tier-feat-icon">✓</span> حصة ذهب مثالية لقراءة التحاليل والأدوية بـ OCR والمزامنة</div>
+          <div class="tier-feat"><span class="tier-feat-icon">✓</span> أولوية متقدمة في الدليل العالمي (وزن 230)</div>
+          <div class="tier-feat"><span class="tier-feat-icon">✓</span> إمكانية الترقية الفورية في أي وقت مع خصم نسبي</div>
+        </div>
+        <a href="#download" class="m-btn m-btn-gold tier-cta" id="pro-monthly-btn">اختر باقة برو ⭐</a>
+      </article>
+
+      <!-- 3. Max -->
+      <article class="tier-card tier-max reveal">
+        <span class="tier-ribbon">💎 لنمو العيادات</span>
+        <div class="tier-name">ماكس (Max)</div>
+        <p class="tier-tagline">مصممة للعيادات المزدحمة التي تعتمد بكثافة على الذكاء الاصطناعي السحابي وتطبيق المرافق.</p>
+        <div class="tier-price-block">
+          <div class="tier-price-top">
+            <span class="tier-price-main" data-price-monthly="$14.99" data-price-yearly="$149.99">$14.99</span>
+            <span class="tier-period" data-period-monthly="/شهرياً" data-period-yearly="/سنوياً">/شهرياً</span>
+          </div>
+          <div class="tier-price-meta" data-yearly-only hidden>
+            <span class="tier-price-strike">$179.88</span>
+            <span class="tier-save-tag">وفر 17%</span>
+          </div>
+          <div class="tier-equiv-monthly" data-yearly-only hidden>يعادل ~$12.50 شهرياً</div>
+        </div>
+        <div class="tier-quota-pill">🟡 1,400 نقطة ذهبية شهرياً</div>
+        <div class="tier-divider"></div>
+        <div class="tier-features">
+          <div class="tier-feat"><span class="tier-feat-icon">✓</span> <strong>نقاط زرقاء غير محدودة</strong> وإزالة شاملة للإعلانات</div>
+          <div class="tier-feat"><span class="tier-feat-icon">✓</span> رصيد ضخم لعمليات OCR والربط اليومي وتحديث الموقع</div>
+          <div class="tier-feat"><span class="tier-feat-icon">✓</span> أولوية عالية في الدليل العالمي للأخصائيين (وزن 500)</div>
+          <div class="tier-feat"><span class="tier-feat-icon">✓</span> دعم واستجابة أسرع للعيادات ذات الكثافة العالية</div>
+        </div>
+        <a href="#download" class="m-btn m-btn-primary tier-cta">اختر باقة ماكس</a>
+      </article>
+
+      <!-- 4. Ultra -->
+      <article class="tier-card tier-ultra reveal">
+        <span class="tier-ribbon">👑 أولوية VIP</span>
+        <div class="tier-name">ألترا (Ultra)</div>
+        <p class="tier-tagline">الباقة التنفيذية الأعلى لعيادات النخبة والمراكز متعددة الحالات مع أقصى تصدّر بالدليل.</p>
+        <div class="tier-price-block">
+          <div class="tier-price-top">
+            <span class="tier-price-main" data-price-monthly="$29.99" data-price-yearly="$299.99">$29.99</span>
+            <span class="tier-period" data-period-monthly="/شهرياً" data-period-yearly="/سنوياً">/شهرياً</span>
+          </div>
+          <div class="tier-price-meta" data-yearly-only hidden>
+            <span class="tier-price-strike">$359.88</span>
+            <span class="tier-save-tag">وفر 17%</span>
+          </div>
+          <div class="tier-equiv-monthly" data-yearly-only hidden>يعادل ~$25.00 شهرياً</div>
+        </div>
+        <div class="tier-quota-pill">🟡 3,200 نقطة ذهبية شهرياً</div>
+        <div class="tier-divider"></div>
+        <div class="tier-features">
+          <div class="tier-feat"><span class="tier-feat-icon">✓</span> <strong>نقاط زرقاء غير محدودة</strong> بدون أي إعلانات</div>
+          <div class="tier-feat"><span class="tier-feat-icon">✓</span> أكبر حصة ذهبية شهرية في مرشد (3,200 نقطة/شهر)</div>
+          <div class="tier-feat"><span class="tier-feat-icon">✓</span> أقصى وزن تصدّر في الدليل العالمي (وزن VIP: 1,000)</div>
+          <div class="tier-feat"><span class="tier-feat-icon">✓</span> تجربة النخبة لإدارة العيادة بدون أي قيود</div>
+        </div>
+        <a href="#download" class="m-btn tier-cta" id="pro-annual-btn">اختر باقة ألترا 👑</a>
+      </article>
+    </div>
+
+    <!-- Compact Permanent Gold Packs Strip + Full Pricing Page Link -->
+    <div class="gold-store-panel reveal">
+      <div class="gold-store-head">
+        <div>
+          <h3>🟡 لا تفضل الاشتراك الشهري؟ اشترِ حزم الذهب الدائم لمرة واحدة</h3>
+          <p>رصيد ذهبي دائم <strong>لا تنتهي صلاحيته أبداً</strong> ولا يُسحب عند إلغاء أي اشتراك — يبدأ من $1.99 مع هدايا بونص تصل إلى +30%.</p>
+        </div>
+        <a href="pricing.html" class="m-btn m-btn-secondary" style="white-space:nowrap;">تفاصيل الحزم وجدول المقارنة ←</a>
+      </div>
+      <div class="gold-packs-grid">
+        <div class="gold-pack-card">
+          <span class="gp-badge">بداية سريعة</span>
+          <div class="gp-name">حزمة البداية</div>
+          <div class="gp-total">100 نقطة ذهب دائم</div>
+          <div class="gp-breakdown">شحن فوري لمرة واحدة</div>
+          <div class="gp-price">$1.99</div>
+        </div>
+        <div class="gold-pack-card">
+          <span class="gp-badge">+10% هدية</span>
+          <div class="gp-name">حزمة العيادة</div>
+          <div class="gp-total">275 نقطة ذهب دائم</div>
+          <div class="gp-breakdown">250 أساسي + 25 مجاناً</div>
+          <div class="gp-price">$4.99</div>
+        </div>
+        <div class="gold-pack-card gold-pack-popular">
+          <span class="gp-badge">الأفضل قيمة +20%</span>
+          <div class="gp-name">الحزمة المفضلة</div>
+          <div class="gp-total">600 نقطة ذهب دائم</div>
+          <div class="gp-breakdown">500 أساسي + 100 مجاناً</div>
+          <div class="gp-price">$9.99</div>
+        </div>
+        <div class="gold-pack-card">
+          <span class="gp-badge">+30% بونص</span>
+          <div class="gp-name">حزمة التوسع</div>
+          <div class="gp-total">1,300 نقطة ذهب دائم</div>
+          <div class="gp-breakdown">1,000 أساسي + 300 مجاناً</div>
+          <div class="gp-price">$19.99</div>
+        </div>
+        <div class="gold-pack-card gold-pack-mega">
+          <span class="gp-badge">حزمة عملاقة +30%</span>
+          <div class="gp-name">حزمة النخبة 👑</div>
+          <div class="gp-total">2,600 نقطة ذهب دائم</div>
+          <div class="gp-breakdown">2,000 أساسي + 600 مجاناً</div>
+          <div class="gp-price">$34.99</div>
+        </div>
       </div>
     </div>
   </div>
@@ -1186,6 +1386,7 @@
       <div>
         <h3 class="m-footer-col-title">المعرفة والمقارنات</h3>
         <ul class="m-footer-links">
+          <li><a href="pricing.html">الأسعار وحزم الذهب الدائم</a></li>
           <li><a href="articles/index.html">مركز المعرفة والمقالات</a></li>
           <li><a href="protocols.html">أطلس البروتوكولات (70+)</a></li>
           <li><a href="comparisons/murshid-vs-excel.html">مرشد مقابل إكسل</a></li>

@@ -14,6 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCookieBanner();
   initBetaModal();
   initCompanionBetaModal();
+  initPricingBillingToggle();
   initDynamicYear();
   initReferralTracking();
 });
@@ -775,4 +776,43 @@ function showReferralBanner(refCode, promoCode) {
     banner.style.display = 'none';
   });
 }
+
+/* ── Subscriptions V2 Interactive Monthly/Yearly Toggle ── */
+function initPricingBillingToggle() {
+  const scopes = document.querySelectorAll('[data-pricing-scope]');
+  if (!scopes.length) return;
+
+  scopes.forEach(scope => {
+    const monthlyBtn = scope.querySelector('[data-billing-btn="monthly"]');
+    const yearlyBtn = scope.querySelector('[data-billing-btn="yearly"]');
+    if (!monthlyBtn || !yearlyBtn) return;
+
+    const applyCycle = cycle => {
+      const isYearly = cycle === 'yearly';
+      scope.dataset.billingCycle = isYearly ? 'yearly' : 'monthly';
+
+      monthlyBtn.classList.toggle('active', !isYearly);
+      monthlyBtn.setAttribute('aria-pressed', String(!isYearly));
+      yearlyBtn.classList.toggle('active', isYearly);
+      yearlyBtn.setAttribute('aria-pressed', String(isYearly));
+
+      scope.querySelectorAll('[data-price-monthly][data-price-yearly]').forEach(el => {
+        el.textContent = isYearly ? el.dataset.priceYearly : el.dataset.priceMonthly;
+      });
+      scope.querySelectorAll('[data-period-monthly][data-period-yearly]').forEach(el => {
+        el.textContent = isYearly ? el.dataset.periodYearly : el.dataset.periodMonthly;
+      });
+      scope.querySelectorAll('[data-yearly-only]').forEach(el => {
+        el.hidden = !isYearly;
+      });
+    };
+
+    monthlyBtn.addEventListener('click', () => applyCycle('monthly'));
+    yearlyBtn.addEventListener('click', () => applyCycle('yearly'));
+
+    // Explicit Monthly default on initial render
+    applyCycle('monthly');
+  });
+}
+
 

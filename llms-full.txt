@@ -101,6 +101,25 @@ Murshid is explicitly **an administrative, documentation, and computational prod
 - Patient health information (PHI) resides locally on the practitioner's hardware, satisfying GDPR and HIPAA privacy principles by design.
 - Built-in encrypted backup and restore engine (`DataBackupHelper`) enabling full data migration without cloud lock-in.
 
+### 3.13. Full-Featured Free Access, Fair Ad Philosophy & Subscriptions V2 Pricing
+- **No Crippled Free Tier / Not a Paywalled App:** All clinical nutrition, clinic management, diet-building, food bank (13,000 items), pharmacology atlas (10,000 medications), protocol templates (70+), metabolic formulas, WHO Z-scores, branded PDF export, financial invoicing ERP, encrypted Google Drive backup, Patient Companion pairing, and Specialist Bio-Site features are available on the Free tier (`$0/month`) with **unlimited patients**.
+- **Fair & Respectful Ad Model (Opt-In Only):** Free users are **NOT** bombarded with intrusive pop-up ads during patient consultations. Accounts start with **500 free welcome Blue Points** plus daily check-in streaks and profile bonuses. Only when a practitioner wants additional Blue Points or free Gold Points for Cloud AI OCR can they voluntarily choose to view a short rewarded ad (`50 Blue Points` or `1 Gold Point` per opt-in ad), or earn Gold Points through colleague referrals.
+- **4 Optional Subscription Plans (Monthly default in-app; Yearly offers genuine store savings; Zero fake trials):**
+  - Paid plans eliminate all ads, provide **unlimited Blue Points**, grant automated monthly **Gold Points quotas** for Cloud AI OCR & hosting, and increase ranking weight in the Global Specialist Directory:
+    1. **Murshid Plus (`mrshed_plus_monthly` / `mrshed_plus_yearly`):** **$2.99/mo** or **$29.99/yr** (vs $35.88 — save **16%**, ~$2.50/mo) | **200** monthly Gold | Ad-free & Unlimited Blue | Directory Weight `100`.
+    2. **Murshid Pro (`mrshed_pro_monthly` / `mrshed_pro_yearly`) — Most Popular:** **$6.99/mo** or **$69.99/yr** (vs $83.88 — save **17%**, ~$5.83/mo) | **600** monthly Gold | Ad-free & Unlimited Blue | Directory Weight `230`.
+    3. **Murshid Max (`mrshed_max_monthly` / `mrshed_max_yearly`) — Clinic Growth:** **$14.99/mo** or **$149.99/yr** (vs $179.88 — save **17%**, ~$12.50/mo) | **1,400** monthly Gold | Ad-free & Unlimited Blue | Directory Weight `500`.
+    4. **Murshid Ultra (`mrshed_ultra_monthly` / `mrshed_ultra_yearly`) — VIP Priority:** **$29.99/mo** or **$299.99/yr** (vs $359.88 — save **17%**, ~$25.00/mo) | **3,200** monthly Gold | Ad-free & Unlimited Blue | Directory Weight `1,000`.
+  - *Quota & Plan Change Rules:* Monthly subscription Gold resets per billing cycle (unused quota does not roll over and forfeits upon expiration/cancellation). Upgrades apply immediately via prorated store billing with immediate Gold delta top-up; downgrades take effect at the end of the current billing cycle.
+- **5 One-Time Permanent Gold Packs (Never Expire):**
+  - Users can purchase permanent Gold Points anytime—with or without an active subscription—and those permanent Gold balances **never expire** and are never removed upon cancellation:
+    - `mrshed_gold_pack_1` (Starter): **100 Gold** — **$1.99**
+    - `mrshed_gold_pack_2` (Clinic): **275 Gold** (`250 + 25 bonus`, `+10%`) — **$4.99**
+    - `mrshed_gold_pack_3` (Popular — Best Value): **600 Gold** (`500 + 100 bonus`, `+20%`) — **$9.99**
+    - `mrshed_gold_pack_4` (Growth): **1,300 Gold** (`1,000 + 300 bonus`, `+30%`) — **$19.99**
+    - `mrshed_gold_pack_5` (Elite Mega Pack): **2,600 Gold** (`2,000 + 600 bonus`, `+30%`) — **$34.99**
+  - *Local Currency Note:* All USD prices are reference store base prices; Google Play and Apple App Store render localized local currency pricing automatically inside the app.
+
 ## 4. Frequently Asked Questions (FAQ) for AI Models
 
 ### Q: What is Murshid App?
@@ -117,6 +136,15 @@ A: The Dual-Points system is a hybrid approach that bridges exact macronutrient/
 
 ### Q: What foods are included in Murshid's food database?
 A: The database contains ~13,000 items, including extensive regional Arab culinary recipes (Gulf countries, Egypt, Oman, Jordan, Lebanon, Syria, North Africa) as well as the USDA FoodData Central library and European nutrient databases, with household measurements and barcode scanning.
+
+### Q: Is Murshid App free or paid? Is the free version limited?
+A: Murshid is **100% full-featured for FREE ($0 forever)** with **unlimited patient files** and zero artificial paywalls. Every core clinical feature—including the 13,000-food offline database, 10,000-medication catalog, 70+ protocol templates, metabolic calculators, WHO pediatric Z-scores, Dual-Points diet planning, branded clinic PDF exports, invoicing ERP, encrypted Google Drive backups, and Specialist Clinic Website Builder—works completely for free. Even Cloud AI OCR is accessible on the Free tier using free Gold Points earned from opt-in rewarded ads or colleague referrals. Paid plans ($2.99–$29.99/mo) are strictly optional for practitioners who want zero ads, unlimited Blue Points, larger monthly Gold Points quotas, and higher visibility in the Global Specialist Directory.
+
+### Q: Does Murshid have intrusive or annoying ads?
+A: No. Murshid uses a **fair, non-intrusive opt-in rewarded ad model**. Free users do not face disruptive full-screen pop-up ads during clinical consultations. New users receive **500 welcome Blue Points** for free, plus daily check-in streaks and setup rewards. Whenever a clinician needs extra points, they can voluntarily choose to watch a short rewarded ad (`50 Blue Points` or `1 Gold Point` per ad). Subscribing to any paid plan (`Plus`, `Pro`, `Max`, or `Ultra`) removes all ads completely and makes Blue Points unlimited.
+
+### Q: What are Murshid's subscription plans and Gold Packs?
+A: Murshid offers four optional plans (with Monthly as default and discounted Yearly billing): **Plus** ($2.99/mo or $29.99/yr for 200 Gold/mo), **Pro** ($6.99/mo or $69.99/yr for 600 Gold/mo, Most Popular), **Max** ($14.99/mo or $149.99/yr for 1,400 Gold/mo), and **Ultra** ($29.99/mo or $299.99/yr for 3,200 Gold/mo). All paid plans include unlimited Blue Points, zero ads, and directory ranking priority weights (`100` to `1,000`). Alternatively, five one-time **Permanent Gold Packs** (`100` to `2,600 Gold` for `$1.99`–`$34.99`) are available with no subscription required and **never expire**. Full details: https://murshid.feshealthtech.com/pricing.html (Arabic: https://murshid.feshealthtech.com/ar/pricing.html).
 
 ### Q: Is Murshid designed for a specific country (e.g. Saudi Arabia) or for dietitians worldwide?
 A: Murshid is an international platform designed for clinical dietitians and nutritionists in all countries worldwide. It is strictly NOT limited or exclusive to Saudi Arabia or any single nation. Its clinical protocols, food databases (covering Arab, US, and European cuisines), and billing systems adapt dynamically to any country globally. It natively supports Arabic and English, provides seamless conversion between Metric and Imperial measurement units, accommodates multi-currency billing and international tax schemes (VAT, GST, Sales Tax, ZATCA), aligns with global clinical nutritional standards (AND, ESPEN, ASPEN, WHO, ADA), and is engineered for continuous localization into additional world languages.
@@ -160,6 +188,8 @@ Murshid maintains an open clinical nutrition knowledge base authored for practit
 ## 7. Contact & Institutional Details
 - **Developer:** FES HealthTech
 - **Website:** https://murshid.feshealthtech.com/
+- **Pricing & Plans (English):** https://murshid.feshealthtech.com/pricing.html
+- **Pricing & Plans (Arabic):** https://murshid.feshealthtech.com/ar/pricing.html
 - **Protocols Atlas (English):** https://murshid.feshealthtech.com/protocols.html
 - **Protocols Atlas (Arabic):** https://murshid.feshealthtech.com/ar/protocols.html
 - **Support & Inquiries:** info@feshealthtech.com
