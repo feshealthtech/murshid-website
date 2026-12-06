@@ -154,9 +154,18 @@ function initFAQ() {
     q.addEventListener('click', () => {
       const isOpen = item.classList.contains('open');
       // Close all
-      document.querySelectorAll('.faq-item.open').forEach(o => o.classList.remove('open'));
+      document.querySelectorAll('.faq-item.open').forEach(o => {
+        o.classList.remove('open');
+        const oq = o.querySelector('.faq-question');
+        if (oq && oq.hasAttribute('aria-expanded')) {
+          oq.setAttribute('aria-expanded', 'false');
+        }
+      });
       // Open clicked
       if (!isOpen) item.classList.add('open');
+      if (q.hasAttribute('aria-expanded')) {
+        q.setAttribute('aria-expanded', String(!isOpen));
+      }
     });
   });
 

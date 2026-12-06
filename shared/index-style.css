@@ -1017,6 +1017,19 @@ html[dir="rtl"] .m-modal-close-btn {
   }
 }
 
+/* Accessibility Utilities */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
 /* ══════════════════════════════════════════════
    SUBSCRIPTIONS V2 — EXECUTIVE PRICING & GOLD STORE
    ══════════════════════════════════════════════ */
@@ -1024,8 +1037,34 @@ html[dir="rtl"] .m-modal-close-btn {
   background: linear-gradient(180deg, #FAF7F2 0%, #FFFFFF 55%, #F8FAFC 100%);
   position: relative;
 }
+[data-pricing-scope] > .container {
+  container-type: inline-size;
+}
 [data-pricing-scope] [hidden] {
   display: none !important;
+}
+.pricing-v2-section :where(a, button):focus-visible {
+  outline: 3px solid #0F766E;
+  outline-offset: 2px;
+}
+.pricing-v2-section .tier-ultra :where(a, button):focus-visible {
+  outline: 3px solid #FDE68A;
+  outline-offset: 2px;
+}
+button.faq-question {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  text-align: start;
+}
+button.faq-question:focus-visible {
+  outline: 3px solid #0F766E;
+  outline-offset: -3px;
+  border-radius: 12px;
+}
+h3:has(> button.faq-question) {
+  margin: 0;
 }
 .pricing-free-banner {
   background: linear-gradient(135deg, #FFFFFF 0%, #F0FDFA 100%);
@@ -1055,7 +1094,7 @@ html[dir="rtl"] .m-modal-close-btn {
   font-size: 1.35rem;
   font-weight: 900;
   color: var(--m-text);
-  margin-bottom: 6px;
+  margin: 0 0 6px;
 }
 .pfb-price-row {
   display: flex;
@@ -1176,6 +1215,7 @@ html[dir="rtl"] .m-modal-close-btn {
   font-size: 0.9rem;
   font-weight: 800;
   padding: 10px 22px;
+  min-block-size: 40px;
   border-radius: var(--m-radius-full);
   cursor: pointer;
   display: inline-flex;
@@ -1319,7 +1359,7 @@ html[dir="rtl"] .tier-ribbon {
 .tier-name {
   font-size: 1.15rem;
   font-weight: 900;
-  margin-bottom: 4px;
+  margin: 0 0 4px;
 }
 .tier-tagline {
   font-size: 0.8rem;
@@ -1431,6 +1471,7 @@ html[dir="rtl"] .tier-ribbon {
 .tier-cta {
   width: 100%;
   justify-content: center;
+  min-block-size: 44px;
   padding: 11px 16px;
   font-size: 0.88rem;
   font-weight: 800;
@@ -1515,6 +1556,7 @@ html[dir="rtl"] .tier-ribbon {
   font-size: 0.9rem;
   font-weight: 800;
   color: var(--m-text);
+  margin: 0;
 }
 .gold-pack-mega .gp-name {
   color: #FDE68A;
@@ -1549,17 +1591,25 @@ html[dir="rtl"] .tier-ribbon {
 /* Feature Matrix Table */
 .pricing-matrix-wrap {
   width: 100%;
-  overflow-x: auto;
+  max-inline-size: 100%;
+  max-block-size: min(560px, 82vh);
+  overflow: auto;
   -webkit-overflow-scrolling: touch;
+  container-type: inline-size;
   background: #FFFFFF;
   border: 1px solid var(--m-border);
   border-radius: 20px;
   box-shadow: var(--m-shadow-sm);
 }
+.pricing-matrix-wrap:focus-visible {
+  outline: 3px solid #0F766E;
+  outline-offset: 3px;
+}
 .pricing-matrix {
   width: 100%;
   min-width: 720px;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   font-size: 0.87rem;
 }
 .pricing-matrix th,
@@ -1579,12 +1629,16 @@ html[dir="rtl"] .tier-ribbon {
   z-index: 1;
 }
 .pricing-matrix thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
   background: #0B1220;
   color: #FFFFFF;
   font-weight: 800;
   font-size: 0.86rem;
 }
 .pricing-matrix thead th:first-child {
+  z-index: 3;
   background: #0B1220;
   color: #FDE68A;
 }
@@ -1632,6 +1686,46 @@ html[dir="rtl"] .tier-ribbon {
   .billing-pill {
     padding: 9px 14px;
     font-size: 0.82rem;
+  }
+}
+
+@supports (container-type: inline-size) {
+  @container (max-width: 1080px) {
+    .pricing-v2-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .gold-packs-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .pricing-free-banner {
+      grid-template-columns: 1fr;
+    }
+    .pfb-cta-wrap {
+      max-width: 280px;
+    }
+  }
+  @container (max-width: 640px) {
+    .pricing-v2-grid {
+      grid-template-columns: 1fr;
+    }
+    .gold-packs-grid {
+      grid-template-columns: 1fr;
+    }
+    .pfb-features {
+      grid-template-columns: 1fr;
+    }
+    .pricing-free-banner {
+      padding: 22px 18px;
+    }
+    .fair-ads-callout {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 16px;
+    }
+    .billing-pill {
+      padding: 9px 14px;
+      font-size: 0.82rem;
+    }
   }
 }
 
