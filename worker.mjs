@@ -264,9 +264,15 @@ function buildDirectoryJsonHeaders(request, cacheControl, baseHeaders = null) {
   return headers;
 }
 
+function hasValidBearerJwt(request) {
+  const auth = (request.headers.get('authorization') || '').trim();
+  return /^Bearer\s+[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}$/i.test(auth);
+}
+
 function buildDirectoryForwardHeaders(request, url) {
   const forwardHeaders = new Headers();
   const appCheck = request.headers.get('x-firebase-appcheck');
+  const authorization = request.headers.get('authorization');
   const clientIp = request.headers.get('cf-connecting-ip');
   const userAgent = request.headers.get('user-agent');
   const origin = request.headers.get('origin');
@@ -274,6 +280,7 @@ function buildDirectoryForwardHeaders(request, url) {
   const contentType = request.headers.get('content-type');
 
   if (appCheck) forwardHeaders.set('x-firebase-appcheck', appCheck);
+  if (authorization) forwardHeaders.set('Authorization', authorization);
   if (clientIp) {
     forwardHeaders.set('cf-connecting-ip', clientIp);
     forwardHeaders.set('X-Forwarded-For', clientIp);
@@ -431,16 +438,23 @@ export async function handleWorkerRequest(request, env, fetchImpl = fetch) {
     }
 
     const hasAppCheck = Boolean(request.headers.get('x-firebase-appcheck'));
-    if (!hasAppCheck && !isOfficialDirectoryOrigin(request)) {
+    const isOfficialOrigin = isOfficialDirectoryOrigin(request);
+    const hasBearerAuth = hasValidBearerJwt(request);
+    if (!hasAppCheck && !isOfficialOrigin && !hasBearerAuth) {
       return new Response(JSON.stringify({ ok: false, error: 'UNAUTHORIZED_APP_CHECK_REQUIRED' }), {
         status: 401,
         headers: buildDirectoryJsonHeaders(request, 'no-store'),
       });
     }
 
+    // Only requests with App Check or an official web origin may serve from/write to public Edge Cache.
+    // Authenticated Bearer-only fallback requests MUST hit upstream getSpecialistSite so Firebase Auth
+    // ID token signature and live configs/companion_security policy (MONITOR/ENFORCE/reviewerEmails)
+    // are cryptographically verified on every request.
+    const canUseEdgeCache = hasAppCheck || isOfficialOrigin;
     const vParam = (url.searchParams.get('v') || '').replace(/[^0-9A-Za-z_-]/g, '').slice(0, 32);
     const cacheKey = `${url.origin}/api/directory/profile/${slug}${vParam ? `?v=${vParam}` : ''}`;
-    if (request.method === 'GET') {
+    if (request.method === 'GET' && canUseEdgeCache) {
       const cached = await tryMatchEdgeCache(cacheKey);
       if (cached) return cached;
     }
@@ -466,6 +480,7 @@ export async function handleWorkerRequest(request, env, fetchImpl = fetch) {
       }
 
       const canCache =
+        canUseEdgeCache &&
         request.method === 'GET' &&
         upstream.status === 200 &&
         !isSensitiveState &&
