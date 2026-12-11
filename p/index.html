@@ -3015,7 +3015,7 @@
                         gold: 'الذهبي',
                         platinum: 'البلاتيني',
                         diamond: 'الماسي',
-                        grandmaster: 'الأستاذ الأعظم'
+                        grandmaster: 'نخبة مرشد'
                     };
                     const leagueNamesEn = {
                         bronze: 'Bronze',
@@ -3023,7 +3023,7 @@
                         gold: 'Gold',
                         platinum: 'Platinum',
                         diamond: 'Diamond',
-                        grandmaster: 'Grandmaster'
+                        grandmaster: 'Murshid Elite'
                     };
                     const tier = typeof gb.leagueTier === 'string' ? gb.leagueTier.toLowerCase() : 'bronze';
                     const leagueLabel = (isEnSite ? leagueNamesEn[tier] : leagueNamesAr[tier]) || tier;
@@ -3052,17 +3052,21 @@
                     if (typeof gb.monthlyRank === 'number' && gb.monthlyRank > 0) {
                         parts.push(
                             isEnSite
-                                ? `Ranked #${gb.monthlyRank}${scopeTag ? ` (${scopeTag})` : ' (Monthly)'}`
-                                : `المصنّف #${gb.monthlyRank} شهرياً${scopeTag ? ` (${scopeTag})` : ''}`
+                                ? `Top Active on Murshid #${gb.monthlyRank}${scopeTag ? ` (${scopeTag})` : ''}`
+                                : `الأكثر نشاطاً على مرشد #${gb.monthlyRank}${scopeTag ? ` (${scopeTag})` : ''}`
                         );
                     } else if (typeof gb.allTimeRank === 'number' && gb.allTimeRank > 0) {
                         parts.push(
                             isEnSite
-                                ? `Top #${gb.allTimeRank}${scopeTag ? ` (${scopeTag})` : ' Hall of Fame'}`
-                                : `ضمن أوائل #${gb.allTimeRank}${scopeTag ? ` (${scopeTag})` : ' عالمياً'}`
+                                ? `Murshid Active Top #${gb.allTimeRank}${scopeTag ? ` (${scopeTag})` : ''}`
+                                : `ضمن الأكثر نشاطاً على مرشد #${gb.allTimeRank}${scopeTag ? ` (${scopeTag})` : ''}`
                         );
                     }
-                    parts.push(isEnSite ? `${leagueLabel} Division` : `دوري ${leagueLabel}`);
+                    parts.push(
+                        tier === 'grandmaster'
+                            ? leagueLabel
+                            : (isEnSite ? `${leagueLabel} Division` : `دوري ${leagueLabel}`)
+                    );
                     if (gb.latestTrophy && typeof gb.latestTrophy.rank === 'number' && gb.latestTrophy.rank > 0) {
                         parts.push(isEnSite ? `🏆 Top ${gb.latestTrophy.rank}` : `🏆 كأس التميز #${gb.latestTrophy.rank}`);
                     }
