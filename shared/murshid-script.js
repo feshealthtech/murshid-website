@@ -279,11 +279,11 @@ function resolveCookiePrivacyHref(pathname, docLang, protocol, scriptSrc) {
   const isArabic = normalizedLang.startsWith('ar') || path === '/ar' || path.indexOf('/ar/') === 0;
   const isCompanion = path.indexOf('/companion') !== -1;
   const isHttp = protocol === 'http:' || protocol === 'https:';
-  // Arabic specialist pages under /ar/* share the root /privacy-policy.html document;
-  // only /ar/companion/* has a dedicated Arabic privacy-policy.html file.
+  // Both specialist (/ar/privacy-policy.html) and companion (/ar/companion/privacy-policy.html)
+  // have dedicated Arabic privacy policy documents on disk.
   const targetRelative = isCompanion
     ? (isArabic ? 'ar/companion/privacy-policy.html' : 'companion/privacy-policy.html')
-    : 'privacy-policy.html';
+    : (isArabic ? 'ar/privacy-policy.html' : 'privacy-policy.html');
 
   if (isHttp) {
     return '/' + targetRelative;
