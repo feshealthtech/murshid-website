@@ -137,7 +137,7 @@
       <div class="m-label">Murshid Companion &bull; Legal</div>
       <h1 class="m-title">Privacy Policy for Subscribers &amp; Patients</h1>
       <p class="m-subtitle" style="margin:0;">How your personal health, nutrition, and daily progress data is shielded with authenticated end-to-end encryption (X25519 + AES-256-GCM).</p>
-      <span class="legal-last-updated">Effective Date: November 30, 2026</span>
+      <span class="legal-last-updated">Effective Date: December 16, 2026</span>
     </div>
   </div>
 </section>
@@ -224,7 +224,8 @@
           <li><strong>Hydration Telemetry:</strong> Daily water intake targets, glass counters, and logged milliliters.</li>
           <li><strong>Adherence Logs:</strong> Daily checklist completion for meals, scheduled vitamins/supplements, workouts, and wellness habits.</li>
           <li><strong>Biometrics &amp; Measurements:</strong> Self-recorded weight, body measurements, and form survey submissions.</li>
-          <li><strong>Appointments:</strong> Upcoming clinic appointment dates, times, reminders, and status.</li>
+          <li><strong>Encrypted Daily Patient Notes:</strong> Optional daily notes and meal reflections you write are encrypted on your device using your clinic's pairwise <code>X25519 + AES-256-GCM</code> keys before syncing to your specialist's monthly tracking dashboard.</li>
+          <li><strong>Appointments:</strong> Upcoming clinic appointment dates, times, reschedule requests, reminders, and status.</li>
         </ul>
 
         <h3>C) Transit Telemetry, Routing Metadata &amp; Link State</h3>
@@ -233,7 +234,7 @@
           <li><strong>Encrypted Payload Envelopes:</strong> High-entropy ciphertext containing your diet plans, progress telemetry, appointments, or completed forms, readable solely by the linked endpoints.</li>
           <li><strong>Public Keys &amp; Protocol Version:</strong> 32-byte X25519 public keys and E2EE protocol version indicators required for ECDH key pinning and anti-downgrade verification.</li>
           <li><strong>Link Channel State &amp; Routing Metadata:</strong> Unencrypted operational routing attributes (active, suspended, or revoked status, timestamps, public clinic identifier/display name, and clinic-local patient link number) kept strictly to route encrypted payloads accurately and enforce security/compliance controls.</li>
-          <li><strong>Anonymous Push Delivery Token (FCM):</strong> A Firebase Cloud Messaging device token and preferred language code used solely to deliver <strong>Zero-Knowledge opaque event codes</strong> (such as "new plan ready" or "appointment updated") with zero personal names or medical content; this token is purged immediately upon sign-out or account deletion.</li>
+          <li><strong>Anonymous Push Delivery Token (FCM):</strong> A Firebase Cloud Messaging device token and preferred language code used solely to deliver <strong>Zero-Knowledge Code-Only opaque event codes</strong> (such as "new plan ready" or "appointment updated"—while outgoing specialist alerts about your daily notes similarly transmit opaque event codes only) with zero personal names, note contents, or medical text; this token is purged immediately upon sign-out or account deletion.</li>
         </ul>
         <p><em>Account Deletion Scope:</em> Deleting your account immediately purges your subscriber profile, push tokens, PIN verification vault, and connected clinic references and strips all encrypted envelopes from cloud link records, while retaining only strictly minimized anti-fraud/compliance link-lifecycle audit metadata (with anonymized IP logs) containing zero clinical contents.</p>
 
@@ -248,6 +249,9 @@
 
         <h3>E) Cryptographic Vault Verification Metadata (Zero-Knowledge PIN Protection)</h3>
         <p>To safeguard your encrypted <code>.mcb</code> backups without ever storing decryption keys on our servers, our cloud security verification vault stores <strong>strictly non-decryptable verification metadata</strong>: a one-way salted/peppered <strong>scrypt</strong> verifier hash of your 6-digit backup security PIN, a split-trust session release parameter, and anti-brute-force cooldown counters. FES HealthTech NEVER stores your 6-digit PIN or backup decryption keys, and servers cannot decrypt any <code>.mcb</code> backup archive without your PIN.</p>
+
+        <h3>F) In-App Global Specialist Directory Browsing (Read-Only Discovery)</h3>
+        <p>Before or outside clinic linking, you may browse Murshid's <strong>Global Public Specialist Directory</strong> inside Murshid Companion by specialty, country, or language. Browsing public clinic cards exposes zero of your private clinical profile or tracking logs; directory listings display only information voluntarily published by opt-in specialists (and reflect optional subscription ranking weights disclosed on the specialist platform). Tapping external WhatsApp or clinic booking links opens external services outside FES HealthTech.</p>
       </div>
 
       <div class="m-divider"></div>

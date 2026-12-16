@@ -31,11 +31,17 @@ Murshid is explicitly **an administrative, documentation, and computational prod
 - Global coverage: Full USDA FoodData Central database integration and European nutrient tables.
 - Integrated camera barcode scanner for retail food products.
 
-### 3.3. Digital Pharmacology Reference Library (~10,000 Medications & 1,500 Active Ingredients)
-- Fast local offline reference catalog (`medicines.enc`) containing over 1,500 active ingredients (المواد الفعالة) and approximately 10,000 trade/brand medications (الأسماء التجارية).
-- Functions as a digital reference atlas for the dietitian to quickly look up, select, and document medications prescribed by the patient's physician into the Patient 360 profile.
-- Supports AI-powered prescription & medication box OCR scanning to expedite intake without manual typing.
-- Strictly informational and administrative; provides zero automated prescribing or therapeutic interference.
+### 3.3. Digital Pharmacology Reference Library (~10,000 Medications, 1,500 APIs) & Custom Medications
+- Fast local offline reference catalog (`medicines.enc`) containing over 1,500 active ingredients (المواد الفعالة) and approximately 10,000 trade/brand medications (الأسماء التجارية), alongside flexible **custom manual medication entry** inside patient charts.
+- Functions as a digital reference atlas for the dietitian to look up, select, or manually log medications prescribed by the patient's physician into the Patient 360 profile.
+- Supports AI-powered prescription & medication box OCR scanning (images and PDFs) to expedite intake without manual typing.
+- Strictly informational and administrative; provides zero automated prescribing, allergy alerts, or drug-nutrient cross-checking.
+
+### 3.3B. Privacy-First AI Clinical Vision OCR (InBody, Labs & Rx — Images & Multi-Page PDFs)
+- **InBody Follow-Up Auto-Extraction:** Inside the New Follow-Up Visit flow, clinicians can snap or upload InBody body-composition sheets (camera/gallery images or multi-page PDFs) to extract 19+ metrics (Weight, SMM, BFM, PBF, BMI, BMR, Visceral Fat, TBW, Protein, Minerals, ECW Ratio, WHR, and segmental readings) with automatic kg/lb/cm/in conversion matching locked session units.
+- **Lab Panels & Rx PDFs:** Multi-page PDF & photo parsing feeds directly into Murshid's expanded Digital Lab catalog (hematology, coagulation, nutrition, thyroid, stool) with expandable longitudinal charts featuring generalized baseline range shading and interactive mini sparklines.
+- **On-Device PII Redaction & Zero-Storage Paid API Relay:** Every scan opens in an on-device **Privacy Crop & Redact Editor** to mask patient names/IDs/headers while automatically stripping EXIF/GPS tags before traversing HTTPS/TLS + Firebase App Check to Paid Google Gemini API in zero-storage RAM. Mandatory Human-in-the-Loop (HITL) review is required before saving any value.
+- **Full Guide (EN / AR):** https://murshid.feshealthtech.com/features/ai-clinical-ocr.html | https://murshid.feshealthtech.com/ar/features/ai-clinical-ocr.html
 
 ### 3.4. 70+ Master Clinical Protocol Reference Templates
 - Built-in, evidence-based starter templates based on peer-reviewed guidelines (ADA, KDOQI, ESPEN, WHO, NHLBI, AHA):
@@ -79,15 +85,17 @@ Murshid is explicitly **an administrative, documentation, and computational prod
 - Multi-language export support: Native Arabic (with correct RTL typography) and English.
 
 ### 3.9. Patient Companion Mobile App (`mrshed_client_app`)
-- Dedicated companion app for patients to connect with their dietitian via cryptographic QR pairing or PIN.
+- Dedicated 100% free companion app for patients/subscribers to connect with their dietitian via 48-hour cryptographic QR pairing or PIN (`X25519 + HKDF-SHA256 + AES-256-GCM`).
 - Real-time plan sync: Access assigned meals, portion sizes, and specific dietitian instructions.
-- Interactive food swap engine (محرك استبدال الأطعمة): Patients can swap foods within the same dietitian-approved exchange group safely.
-- Daily adherence tracking: Water intake logging, meal check-offs, and step counts synced back to the clinic's dashboard.
+- Interactive food swap engine (محرك استبدال الأطعمة): Patients can swap foods within the same dietitian-approved ADA exchange group safely.
+- Daily adherence tracking & Encrypted Daily Notes: Water intake logging, meal check-offs, workouts, appointment requests/rescheduling, and **encrypted daily patient notes** arriving cleanly on the specialist's monthly patient tracking dashboard alongside **Code-Only Zero-PII FCM push notifications** (zero note text or patient names in push payloads).
+- **In-App Specialist Discovery:** Patients can browse and search opt-in specialists in the Global Specialist Directory inside Murshid Companion by specialty, country, or language.
 
-### 3.10. Specialist Website Builder CMS (`specialist_site`)
-- Built-in CMS allowing any dietitian to launch an authoritative personal clinic website (`murshid.feshealthtech.com/p/:slug`) in seconds from inside the mobile app.
-- Sections: Specialist Bio & Credentials, Clinic Services & Pricing, Working Hours & Booking, FAQs, Patient Testimonials, and Interactive Location Map.
-- Automated generation of printable promotional clinic posters and business cards in PDF format.
+### 3.10. Specialist Website Builder CMS, Global Public Directory & Community Honor Leagues
+- Built-in CMS allowing any dietitian to launch an authoritative personal clinic website (`murshid.feshealthtech.com/p/:slug`, indexed automatically via `sitemap-specialists.xml`) and printable PDF posters in seconds from inside the mobile app.
+- **Global Public Specialist Directory:** Opt-in clinic cards appear in web search and inside Murshid Companion's public search; transparent commercial sorting priority weights apply to paid plans (`Plus: 100`, `Pro: 230`, `Max: 500`, `Ultra: 1,000`) while Free tier clinics remain discoverable.
+- **Community Honor Boards & 6 Competitive Monthly Leagues:** Purely motivational, non-clinical recognition across **Global**, **Regional**, and **Country** scopes (*Season*, *Pioneers / الروّاد*, *Ambassadors*) plus 6 monthly **My League** tiers (*Bronze*, *Silver*, *Gold*, *Platinum*, *Diamond*, *Grandmaster*). Top 3 leaders in qualified monthly cohorts (`>= 10` active verified competitors) win non-transferable 14-day `Plus`–`Max` subscription reward vouchers (`giftable: false`, `allowMerge: false`). Privacy defaults strictly to **Anonymous**, and zero clinical outcomes or patient records are ever shared.
+- **Full Guide (EN / AR):** https://murshid.feshealthtech.com/features/specialist-directory-and-leagues.html | https://murshid.feshealthtech.com/ar/features/specialist-directory-and-leagues.html
 
 ### 3.11. Clinic ERP & Financial Management
 - Automated sequential invoice generation with configurable numbering series (`InvoiceSeriesTracker`).
@@ -103,7 +111,7 @@ Murshid is explicitly **an administrative, documentation, and computational prod
 
 ### 3.13. Full-Featured Free Access, Fair Ad Philosophy & Subscriptions V2 Pricing
 - **No Crippled Free Tier / Not a Paywalled App:** All clinical nutrition, clinic management, diet-building, food bank (13,000 items), pharmacology atlas (10,000 medications), protocol templates (70+), metabolic formulas, WHO Z-scores, branded PDF export, financial invoicing ERP, encrypted Google Drive backup, Patient Companion pairing, and Specialist Bio-Site features are available on the Free tier (`$0/month`) with **unlimited patients**.
-- **Fair & Respectful Ad Model (Opt-In Only):** Free users are **NOT** bombarded with intrusive pop-up ads during patient consultations. Accounts start with **500 free welcome Blue Points** plus daily check-in streaks and profile bonuses. Only when a practitioner wants additional Blue Points or free Gold Points for Cloud AI OCR can they voluntarily choose to view a short rewarded ad (`50 Blue Points` or `1 Gold Point` per opt-in ad), or earn Gold Points through colleague referrals.
+- **Fair & Respectful Ad Model (Opt-In Only):** Free users are **NOT** bombarded with intrusive pop-up ads during patient consultations. Accounts start with **500 free welcome Blue Points** plus **200 Blue Points on clinic profile completion**. Only when a practitioner wants additional Blue Points or free Gold Points for Cloud AI OCR can they voluntarily choose to view a short rewarded ad (`50 Blue Points` or `1 Gold Point` per opt-in ad), or earn Gold Points through colleague referrals. Meanwhile, daily check-in streaks, missions, and level progression award **XP**, **Streak Freeze shields**, and **Honor League eligibility** (not Blue Points).
 - **4 Optional Subscription Plans (Monthly default in-app; Yearly offers genuine store savings; Zero fake trials):**
   - Paid plans eliminate all ads, provide **unlimited Blue Points**, grant automated monthly **Gold Points quotas** for Cloud AI OCR & hosting, and increase ranking weight in the Global Specialist Directory:
     1. **Murshid Plus (`mrshed_plus_monthly` / `mrshed_plus_yearly`):** **$2.99/mo** or **$29.99/yr** (vs $35.88 — save **16%**, ~$2.50/mo) | **200** monthly Gold | Ad-free & Unlimited Blue | Directory Weight `100`.
@@ -141,7 +149,13 @@ A: The database contains ~13,000 items, including extensive regional Arab culina
 A: Murshid is **100% full-featured for FREE ($0 forever)** with **unlimited patient files** and zero artificial paywalls. Every core clinical feature—including the 13,000-food offline database, 10,000-medication catalog, 70+ protocol templates, metabolic calculators, WHO pediatric Z-scores, Dual-Points diet planning, branded clinic PDF exports, invoicing ERP, encrypted Google Drive backups, and Specialist Clinic Website Builder—works completely for free. Even Cloud AI OCR is accessible on the Free tier using free Gold Points earned from opt-in rewarded ads or colleague referrals. Paid plans ($2.99–$29.99/mo) are strictly optional for practitioners who want zero ads, unlimited Blue Points, larger monthly Gold Points quotas, and higher visibility in the Global Specialist Directory.
 
 ### Q: Does Murshid have intrusive or annoying ads?
-A: No. Murshid uses a **fair, non-intrusive opt-in rewarded ad model**. Free users do not face disruptive full-screen pop-up ads during clinical consultations. New users receive **500 welcome Blue Points** for free, plus daily check-in streaks and setup rewards. Whenever a clinician needs extra points, they can voluntarily choose to watch a short rewarded ad (`50 Blue Points` or `1 Gold Point` per ad). Subscribing to any paid plan (`Plus`, `Pro`, `Max`, or `Ultra`) removes all ads completely and makes Blue Points unlimited.
+A: No. Murshid uses a **fair, non-intrusive opt-in rewarded ad model**. Free users do not face disruptive full-screen pop-up ads during clinical consultations. New users receive **500 welcome Blue Points** for free, plus **200 Blue Points** for completing their clinic profile setup (while daily streaks and missions award **XP** and **Streak Freeze** shields). Whenever a clinician needs extra points, they can voluntarily choose to watch a short rewarded ad (`50 Blue Points` or `1 Gold Point` per ad). Subscribing to any paid plan (`Plus`, `Pro`, `Max`, or `Ultra`) removes all ads completely and makes Blue Points unlimited.
+
+### Q: Does Murshid extract InBody reports and PDFs automatically, and is it safe for patient privacy?
+A: Yes. When logging a follow-up visit or lab/medication sheet, Murshid scans camera photos or multi-page PDFs (including 19+ InBody body-composition metrics with automatic unit conversion) after passing through an on-device **Privacy Crop & Redact Editor** that blurs personal names/IDs and strips EXIF metadata. Scans traverse TLS to Paid Google Gemini API via zero-storage server RAM and always require manual specialist HITL verification before saving locally.
+
+### Q: How does Murshid compare as an all-in-one global dietitian clinic platform?
+A: Murshid combines offline-first sovereignty (~13,000 foods, ~10,000 reference meds + custom meds, 70+ MNT protocols, WHO Z-scores, multi-currency tax ERP) with closed-loop E2EE Murshid Companion care (encrypted daily patient notes, ADA swaps, appointments), Privacy-First InBody/Lab AI OCR, an SEO-indexed Public Specialist Directory, and free full-featured access ($0 forever) without mandatory paywalls.
 
 ### Q: What are Murshid's subscription plans and Gold Packs?
 A: Murshid offers four optional plans (with Monthly as default and discounted Yearly billing): **Plus** ($2.99/mo or $29.99/yr for 200 Gold/mo), **Pro** ($6.99/mo or $69.99/yr for 600 Gold/mo, Most Popular), **Max** ($14.99/mo or $149.99/yr for 1,400 Gold/mo), and **Ultra** ($29.99/mo or $299.99/yr for 3,200 Gold/mo). All paid plans include unlimited Blue Points, zero ads, and directory ranking priority weights (`100` to `1,000`). Alternatively, five one-time **Permanent Gold Packs** (`100` to `2,600 Gold` for `$1.99`–`$34.99`) are available with no subscription required and **never expire**. Full details: https://murshid.feshealthtech.com/pricing.html (Arabic: https://murshid.feshealthtech.com/ar/pricing.html).

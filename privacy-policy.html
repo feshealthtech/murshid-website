@@ -139,7 +139,7 @@
       <div class="m-label">Legal</div>
       <h1 class="m-title">Privacy Policy</h1>
       <p class="m-subtitle" style="margin:0;">We are committed to protecting your data and your patients' data with the highest security and privacy standards.</p>
-      <span class="legal-last-updated">Last Updated: December 2, 2026</span>
+      <span class="legal-last-updated">Last Updated: December 16, 2026</span>
     </div>
   </div>
 </section>
@@ -161,7 +161,7 @@
         <li><a href="#section5">5 — Data Protection and Geographical Residency</a></li>
         <li><a href="#section6">6 — Backup and Google API Requirements</a></li>
         <li><a href="#section7">7 — Advertising and Usage Tracking</a></li>
-        <li><a href="#section8">8 — Privacy of Public Bio-Sites, Verification Portal &amp; Reporters</a></li>
+        <li><a href="#section8">8 — Public Bio-Sites, Global Directory, Verification &amp; Reporters</a></li>
         <li><a href="#section9">9 — User Rights and Global Regulations</a></li>
         <li><a href="#section10">10 — Data Retention and Deletion</a></li>
         <li><a href="#section11">11 — Privacy of Minors</a></li>
@@ -177,7 +177,7 @@
       <div class="legal-section" id="section1">
         <h2 class="legal-section-title"><span class="section-num">1</span> Introduction and Service Definition</h2>
         <p>Welcome to <strong>Murshid</strong>, the smart clinic management app designed for dietitians. This app is developed and operated under the <strong>FES HealthTech</strong> brand, an independent global digital health software platform managed by the verified publisher of the Murshid applications as identified on the official Google Play Store / Apple App Store developer listing (together with any duly incorporated corporate successor entity upon formal incorporation and notice).</p>
-        <p>This document defines the privacy policy applicable to the Murshid app, detailing the data we collect, how we use it, who we may share it with, and the safeguards we employ to protect it. <strong>This policy was last updated on December 2, 2026.</strong></p>
+        <p>This document defines the privacy policy applicable to the Murshid app, detailing the data we collect, how we use it, who we may share it with, and the safeguards we employ to protect it. <strong>This policy was last updated on December 16, 2026.</strong></p>
         <div class="legal-highlight">
           <p>⚠️ <strong>Important Notice:</strong> Please read this policy carefully before using the app. Your use of the Murshid app implies your full acceptance of the terms, conditions, and practices described in this document. If you do not agree to any of these terms, please stop using the app immediately.</p>
         </div>
@@ -241,9 +241,9 @@
         <p>If you voluntarily choose to link a patient's file with the <strong>Murshid Companion</strong> mobile application, the App establishes a dedicated pairwise End-to-End Encrypted channel with clear separation between unreadable clinical payloads and minimal routing metadata:</p>
         <ul>
           <li><strong>Pairwise Device Cryptographic Keys (<code>X25519</code>):</strong> Each linked patient channel generates an independent 32-byte <strong>Curve25519 (X25519)</strong> keypair on your device. Private keys remain strictly inside your device's hardware-backed secure key storage (and are sealed inside your PIN-protected <code>.msb</code> backups for device migration); only the public key is exchanged via cloud coordination to derive per-channel <strong>HKDF-SHA256</strong> keys and seal payloads with <strong>AES-256-GCM + AAD</strong>.</li>
-          <li><strong>Opaque Encrypted Sync Envelopes (Zero Server Decryption):</strong> Published meal plans, clinic appointments, follow-up form requests, and incoming patient adherence telemetry/event badges traverse Cloud Functions and Cloud Firestore strictly as opaque ciphertext readable solely by your device and the linked subscriber's device.</li>
+          <li><strong>Opaque Encrypted Sync Envelopes (Zero Server Decryption):</strong> Published meal plans, clinic appointments, follow-up form requests, incoming patient adherence telemetry/event badges, and <strong>encrypted daily patient notes</strong> written inside Murshid Companion traverse Cloud Functions and Cloud Firestore strictly as opaque ciphertext readable solely by your device and the linked subscriber's device.</li>
           <li><strong>Minimal Unencrypted Coordination &amp; Routing Metadata:</strong> To issue 48-hour single-use link codes (hashed PIN), route encrypted envelopes, enforce security/suspension guards, and preserve anti-fraud auditability, our cloud coordination records store strictly non-clinical routing metadata: public clinic name/slug, specialist public profile fields (name, title, phone/address/logo if configured), an anonymous clinic-local patient link number, public keys, E2EE protocol version, channel status (active, suspended, or revoked), and lifecycle audit timestamps.</li>
-          <li><strong>Zero-Knowledge Specialist Push Token (FCM):</strong> Your device's Firebase Cloud Messaging token and preferred language code are used exclusively to deliver <strong>Code-Only opaque event notifications</strong> (e.g., new patient linked, appointment request, follow-up form submitted, key rotation required, or unlink event) containing zero patient names or clinical content; stale or revoked tokens are pruned automatically and cleared on logout or account deletion.</li>
+          <li><strong>Zero-Knowledge Specialist Push Token (FCM):</strong> Your device's Firebase Cloud Messaging token and preferred language code are used exclusively to deliver <strong>Code-Only opaque event notifications</strong> (e.g., new patient linked, encrypted patient note logged, appointment request, follow-up form submitted, key rotation required, or unlink event) containing zero patient names, zero note text, and zero clinical content; stale or revoked tokens are pruned automatically and cleared on logout or account deletion.</li>
         </ul>
 
         <h3>M) Optional Clinic Phone Verification via Telegram Messenger</h3>
@@ -251,6 +251,11 @@
         <ul>
           <li><strong>Minimal Verification Exchange:</strong> Phone verification is initiated only at your request through Murshid's official <strong>Telegram Messenger</strong> verification bot (<code>@Murshid_fes_bot</code>). Only the phone number you explicitly share via Telegram's native contact-sharing control, basic Telegram account identifiers needed to confirm ownership and link your account, verification timestamps, and optional bot alert preferences are stored. FES HealthTech never reads your Telegram chats, message history, or contacts, and zero patient clinical data is ever sent to Telegram.</li>
           <li><strong>90-Day Phone Security Quarantine:</strong> To prevent impersonation, rapid account cycling, and promotional-bonus abuse, whenever a verified clinic phone number is unlinked, replaced, or released upon clinic closure or account deletion, that phone number enters a <strong>90-day security quarantine</strong> during which it cannot be re-verified on a different specialist account.</li>
+        <h3>N) Community Honor Boards, Competitive Leagues &amp; Trophy Recognition Telemetry</h3>
+        <p>Murshid offers voluntary, strictly non-clinical community recognition features—comprising Global, Regional, and Local/Country <strong>Honor Boards</strong> (<em>Season</em>, <em>Pioneers</em>, and <em>Ambassadors</em>) and <strong>6 Competitive Monthly Leagues</strong> (<em>Bronze</em> through <em>Grandmaster</em>)—governed by strict privacy defaults:</p>
+        <ul>
+          <li><strong>Non-Clinical Activity Counters Only:</strong> Synchronization processes exclusively aggregate in-app XP, XP level, streak freeze/status flags, cumulative activity counters (meals/plans/visits completed without patient names, labs, weights, or revenue figures), country/region scope codes, league tier, and subscription-voucher prize eligibility status. Zero patient PHI or clinical data ever enters leaderboard or league collections.</li>
+          <li><strong>Default Anonymous Display Mode:</strong> Every specialist account defaults to <strong>Anonymous</strong> display on Honor Boards and Leagues. Publicly displaying your professional handle, badge, or link to your published Bio-Site requires an explicit opt-in toggle by you inside Settings/Honor Board privacy controls (rate-limited to at most 3 privacy visibility changes per 24 hours).</li>
         </ul>
       </div>
 
@@ -262,7 +267,7 @@
         <p>We use the collected data exclusively for the following purposes:</p>
         <ul>
           <li><strong>Core Service Operation:</strong> Verifying your identity, granting you access to your account, and customizing your in-app experience based on your professional profile.</li>
-          <li><strong>Smart Data Extraction (OCR) Tools:</strong> When the dietitian voluntarily chooses to use the Cloud OCR feature to extract tests or medications from images or PDFs, the app enforces an explicit first-time consent disclosure, provides a built-in <strong>Privacy Crop &amp; Redact Editor</strong> (with automatic EXIF metadata stripping) so you can mask patient names, phone numbers, and IDs beforehand, and requires confirmation before uploading PDFs. The prepared payload is then sent via an encrypted connection (HTTPS/TLS) through FES HealthTech's Firebase Cloud Functions (acting strictly as a transient, zero-storage API relay in RAM) to the <strong>Google Gemini Paid API</strong> for optical character recognition. FES HealthTech never writes the document to disk or stores it on our servers and clears it from server RAM as soon as the extracted result returns. Because extraction runs under Google's Paid Tier API, Google is prohibited from using inputs or outputs to train AI models, while Google processes API requests under Google's Gemini API Paid Terms and Data Processing Addendum (which permit brief automated/safety abuse-monitoring logs outside FES servers under Google's published policy).</li>
+          <li><strong>Smart Data Extraction (OCR) Tools:</strong> When the dietitian voluntarily chooses to use Cloud OCR to extract <strong>InBody body-composition reports</strong>, laboratory test panels, or prescriptions/medications from camera/gallery images or <strong>multi-page PDFs</strong>, the app enforces an explicit first-time consent disclosure, provides a built-in <strong>Privacy Crop &amp; Redact Editor</strong> (with automatic EXIF metadata stripping) so you can mask patient names, phone numbers, and IDs beforehand, and requires confirmation before uploading PDFs. The prepared payload is then sent via an encrypted connection (HTTPS/TLS) through FES HealthTech's Firebase Cloud Functions (acting strictly as a transient, zero-storage API relay in RAM) to the <strong>Google Gemini Paid API</strong> for optical character recognition. FES HealthTech never writes the document to disk or stores it on our servers and clears it from server RAM as soon as the extracted result returns. Because extraction runs under Google's Paid Tier API, Google is prohibited from using inputs or outputs to train AI models, while Google processes API requests under Google's Gemini API Paid Terms and Data Processing Addendum (which permit brief automated/safety abuse-monitoring logs outside FES servers under Google's published policy).</li>
           <li><strong>Rewarded Ads Processing (AdMob SSV):</strong> When watching a rewarded ad, the AdMob system sends a secure confirmation via Server-Side Verification (SSV) to add Blue Points to your wallet.</li>
           <li><strong>Google Drive Backup:</strong> If you voluntarily enable the backup feature, your database file is encrypted locally and then uploaded securely to your private space on Google Drive.</li>
           <li><strong>Communication and Notifications:</strong> We may contact you via your email to send important service updates, security notices, or technical support responses.</li>
@@ -413,10 +418,10 @@
         <ul>
           <li><strong>Completely Optional &amp; Explicit Cross-Border Consent:</strong> Cloud backup is disabled by default. Before activation, you must set a 6-digit security PIN, review and accept our explicit in-app disclosure acknowledging that storing encrypted backups on your personal Google Drive account constitutes voluntary cloud storage on Google infrastructure outside FES HealthTech servers, and authorize your personal Google account.</li>
           <li><strong>Zero-Knowledge Split-Trust Encryption Before Upload:</strong> Your clinic database and attachments are compressed and encrypted strictly on your device into a <code>.msb</code> archive using authenticated <strong>AES-256-GCM</strong> with a dedicated 256-bit key whose header is wrapped by your user-held <strong>6-digit security PIN</strong> and split-trust verification parameter. Neither Google nor FES HealthTech can read or decrypt your <code>.msb</code> backup archives without your PIN.</li>
-          <li><strong>Required Google Drive Scopes (<code>drive.appdata</code> &amp; <code>drive.file</code>):</strong> When enabling Google Drive backup, Murshid requests and requires two complementary, least-privilege scopes together:
+          <li><strong>Required Google Drive Scopes (<code>drive.appdata</code> Default &amp; Legacy <code>drive.file</code> Restore):</strong> When enabling Google Drive backup, Murshid requests two complementary least-privilege scopes so both modern vaults and legacy restores work safely:
             <ul style="margin-top:6px;">
-              <li><code>drive.appdata</code> (Hidden App Data Folder): Stores your encrypted <code>.msb</code> backups inside a hidden, app-isolated space in your Google Drive so they do not appear in general folders and cannot be accidentally modified or deleted by other applications.</li>
-              <li><code>drive.file</code> (App-Created Backup Files): Enables Murshid exclusively to read, restore, manage, and delete Murshid-created backup files stored in the dedicated backup folder.</li>
+              <li><code>drive.appdata</code> (Hidden App Data Folder — Default for ZK PIN Vaults): Stores your modern PIN-encrypted <code>.msb</code> backups inside a hidden, app-isolated space in your Google Drive so they do not appear in general folders and cannot be accidentally modified or deleted by other applications.</li>
+              <li><code>drive.file</code> (App-Created Legacy Restore Scope): Enables Murshid exclusively to locate, read, restore, and clean up legacy pre-ZK <code>.msb</code> backup files created by Murshid during migration or multi-device recovery.</li>
             </ul>
           </li>
           <li><strong>Strict Isolation From Personal Drive Files:</strong> Neither scope grants Murshid access to inspect, list, read, or modify unrelated files or content in your Google Drive account.</li>
@@ -469,8 +474,8 @@
 
       <!-- Section 8 -->
       <div class="legal-section" id="section8">
-        <h2 class="legal-section-title"><span class="section-num">8</span> Privacy of Public Specialist Bio-Sites, Verification Portal, and Abuse Reporting</h2>
-        <p>To support independent dietitians and specialists in showcasing their practice, the Murshid platform enables specialists to publish public digital clinics and bio-sites (accessible via URLs such as <code>https://murshid.feshealthtech.com/p/:slug</code>) and issue cryptographically verifiable clinical documents. This section outlines how we handle privacy, data flow, and telemetry for visitors of these public sites, verification portal users, and individuals submitting reports:</p>
+        <h2 class="legal-section-title"><span class="section-num">8</span> Public Specialist Bio-Sites, Global Directory, Verification Portal &amp; Abuse Reporting</h2>
+        <p>To support independent dietitians and specialists in showcasing their practice, the Murshid platform enables specialists to publish public digital clinics and bio-sites (accessible via URLs such as <code>https://murshid.feshealthtech.com/p/:slug</code>), opt into the <strong>Global Public Specialist Directory</strong> (indexed on the web via <code>sitemap-specialists.xml</code> and searchable directly inside the <strong>Murshid Companion</strong> app), and issue cryptographically verifiable clinical documents. This section outlines how we handle privacy, data flow, ranking transparency, and telemetry:</p>
 
         <p class="legal-sub-title">A) Public Bio-Site Visitors — Zero Behavioral Profiling &amp; Minimal Telemetry</p>
         <p>When public visitors, prospective clients, or patients browse a Specialist Bio-Site:</p>
@@ -480,8 +485,8 @@
           <li><strong>No Collection of Visitor Clinical or Health Data:</strong> Browsing a Specialist Bio-Site does not collect or transmit medical or clinical information to FES HealthTech. The page is purely an informational directory and practice showcase.</li>
         </ul>
 
-        <p class="legal-sub-title">B) Voluntarily Published Specialist Data</p>
-        <p>Information displayed on a Bio-Site (such as professional name, title, clinic location, contact numbers, WhatsApp links, services, prices, and public testimonials) is content voluntarily configured and published by the specialist. Specialists retain complete autonomy through their Murshid App dashboard to edit, conceal, or completely unpublish their Bio-Site in real time.</p>
+        <p class="legal-sub-title">B) Voluntarily Published Specialist Data, Global Directory &amp; Ranking Transparency</p>
+        <p>Information displayed on a Bio-Site and in the Global Specialist Directory (such as professional name, title, country, spoken languages, clinic location, contact numbers, WhatsApp links, services, prices, and public testimonials) is content voluntarily configured and published by the specialist. Specialists retain complete autonomy through their Murshid App dashboard to edit, hide from directory search, or completely unpublish their Bio-Site in real time. <strong>Commercial Priority Disclosure:</strong> While every published specialist is eligible for opt-in directory inclusion on the Free tier, active optional subscriptions assign transparent commercial directory sorting priority weights (<strong>Plus: 100</strong>, <strong>Pro: 230</strong>, <strong>Max: 500</strong>, <strong>Ultra: 1,000</strong>). Inclusion or higher sorting position reflects commercial visibility tiers only and does NOT constitute clinical vetting, quality ranking, or medical endorsement by FES HealthTech.</p>
 
         <p class="legal-sub-title">C) Third-Party Outbound Links &amp; External Channels</p>
         <p>Specialist Bio-Sites may contain interactive links directing visitors to external platforms (such as direct WhatsApp chats, Instagram, Google Maps, or external payment gateways). Clicking any external link transfers the visitor to the corresponding third-party platform governed by its respective terms and privacy policies. FES HealthTech has no control over and assumes no responsibility for third-party privacy practices or external communications.</p>
@@ -500,6 +505,11 @@
           <li><strong>Zero Clinical Data Transmission:</strong> The verification engine only receives and processes cryptographic hashes, Ed25519 digital signature payloads, and issued document metadata (such as document ID, issuance timestamp, and verification status). The private clinical contents, diagnostic narratives, and patient notes remain strictly local on the specialist's device and are never ingested, reconstructed, or stored by the verification server.</li>
           <li><strong>Display of Verified Specialist Credentials:</strong> For verified records, the portal presents authorized public verification details of the issuing specialist (e.g., Verified Specialist Name, Professional Title, Verified Email, optional Telegram-Verified Clinic Phone if voluntarily verified, and Verification Badge) to assure the public against fraudulent impersonation and uncertified practice.</li>
           <li><strong>Abuse Prevention &amp; Cryptographic Rate Limiting:</strong> Minimal operational telemetry (transient IP headers and Firebase App Check / <strong>Google reCAPTCHA Enterprise</strong> attestation tokens) is evaluated in real time solely to enforce query rate limits and defend against automated cryptographic brute-force scraping.</li>
+        <h3>N) Community Honor Boards, Competitive Leagues &amp; Trophy Recognition Telemetry</h3>
+        <p>Murshid offers voluntary, strictly non-clinical community recognition features—comprising Global, Regional, and Local/Country <strong>Honor Boards</strong> (<em>Season</em>, <em>Pioneers</em>, and <em>Ambassadors</em>) and <strong>6 Competitive Monthly Leagues</strong> (<em>Bronze</em> through <em>Grandmaster</em>)—governed by strict privacy defaults:</p>
+        <ul>
+          <li><strong>Non-Clinical Activity Counters Only:</strong> Synchronization processes exclusively aggregate in-app XP, XP level, streak freeze/status flags, cumulative activity counters (meals/plans/visits completed without patient names, labs, weights, or revenue figures), country/region scope codes, league tier, and subscription-voucher prize eligibility status. Zero patient PHI or clinical data ever enters leaderboard or league collections.</li>
+          <li><strong>Default Anonymous Display Mode:</strong> Every specialist account defaults to <strong>Anonymous</strong> display on Honor Boards and Leagues. Publicly displaying your professional handle, badge, or link to your published Bio-Site requires an explicit opt-in toggle by you inside Settings/Honor Board privacy controls (rate-limited to at most 3 privacy visibility changes per 24 hours).</li>
         </ul>
       </div>
 
@@ -537,6 +547,11 @@
           <li><strong>Usage Data:</strong> Sanitized screen navigation and session durations via Firebase Analytics (Optional &amp; user-controlled: Opt-In in UK/EEA/CH, Opt-Out anytime in App Settings; Advertising ID disabled inside Analytics; Not Linked to User).</li>
           <li><strong>Diagnostics:</strong> Crash logs and performance metrics via Firebase Crashlytics (Used for app optimization; Not Linked to User).</li>
           <li><strong>Identifiers:</strong> Device ID and model (Used strictly for session security and anti-fraud management; Linked to User).</li>
+        <h3>N) Community Honor Boards, Competitive Leagues &amp; Trophy Recognition Telemetry</h3>
+        <p>Murshid offers voluntary, strictly non-clinical community recognition features—comprising Global, Regional, and Local/Country <strong>Honor Boards</strong> (<em>Season</em>, <em>Pioneers</em>, and <em>Ambassadors</em>) and <strong>6 Competitive Monthly Leagues</strong> (<em>Bronze</em> through <em>Grandmaster</em>)—governed by strict privacy defaults:</p>
+        <ul>
+          <li><strong>Non-Clinical Activity Counters Only:</strong> Synchronization processes exclusively aggregate in-app XP, XP level, streak freeze/status flags, cumulative activity counters (meals/plans/visits completed without patient names, labs, weights, or revenue figures), country/region scope codes, league tier, and subscription-voucher prize eligibility status. Zero patient PHI or clinical data ever enters leaderboard or league collections.</li>
+          <li><strong>Default Anonymous Display Mode:</strong> Every specialist account defaults to <strong>Anonymous</strong> display on Honor Boards and Leagues. Publicly displaying your professional handle, badge, or link to your published Bio-Site requires an explicit opt-in toggle by you inside Settings/Honor Board privacy controls (rate-limited to at most 3 privacy visibility changes per 24 hours).</li>
         </ul>
       </div>
 
@@ -636,6 +651,11 @@
               <td>All active and suspended links are revoked immediately, and all encrypted sync envelopes and activity feeds are stripped upon clinic closure or subscriber account deletion</td>
             </tr>
             <tr>
+              <td>Community Honor Boards &amp; Monthly League Profiles (Firestore)</td>
+              <td>For active season windows and account tenure (monthly league snapshots archived per season)</td>
+              <td>De-listed from active boards immediately and purged/anonymized within 30 business days upon account deletion</td>
+            </tr>
+            <tr>
               <td>Clinical Link Lifecycle &amp; Eligibility Attestation Audit History (Zero Clinical Content)</td>
               <td>Retained for anti-fraud, legal compliance, and dispute auditability</td>
               <td>Contains zero medical or minor personal information; preserves strictly non-clinical link period timestamps, closure reasons, public clinic identifiers, and adult (18+) / guardian custody attestation timestamps and policy versions</td>
@@ -692,6 +712,11 @@
           <li><strong>Legal Notices:</strong> <a href="mailto:legal@feshealthtech.com">legal@feshealthtech.com</a></li>
           <li><strong>Data Deletion Page:</strong> <a href="data-deletion.html">data-deletion.html</a></li>
           <li><strong>Terms of Use:</strong> <a href="terms-of-use.html">terms-of-use.html</a></li>
+        <h3>N) Community Honor Boards, Competitive Leagues &amp; Trophy Recognition Telemetry</h3>
+        <p>Murshid offers voluntary, strictly non-clinical community recognition features—comprising Global, Regional, and Local/Country <strong>Honor Boards</strong> (<em>Season</em>, <em>Pioneers</em>, and <em>Ambassadors</em>) and <strong>6 Competitive Monthly Leagues</strong> (<em>Bronze</em> through <em>Grandmaster</em>)—governed by strict privacy defaults:</p>
+        <ul>
+          <li><strong>Non-Clinical Activity Counters Only:</strong> Synchronization processes exclusively aggregate in-app XP, XP level, streak freeze/status flags, cumulative activity counters (meals/plans/visits completed without patient names, labs, weights, or revenue figures), country/region scope codes, league tier, and subscription-voucher prize eligibility status. Zero patient PHI or clinical data ever enters leaderboard or league collections.</li>
+          <li><strong>Default Anonymous Display Mode:</strong> Every specialist account defaults to <strong>Anonymous</strong> display on Honor Boards and Leagues. Publicly displaying your professional handle, badge, or link to your published Bio-Site requires an explicit opt-in toggle by you inside Settings/Honor Board privacy controls (rate-limited to at most 3 privacy visibility changes per 24 hours).</li>
         </ul>
       </div>
 
@@ -723,6 +748,11 @@
           <li><a href="index.html#pricing">Pricing</a></li>
           <li><a href="index.html#how">How it Works?</a></li>
           <li><a href="index.html#download">Download App</a></li>
+        <h3>N) Community Honor Boards, Competitive Leagues &amp; Trophy Recognition Telemetry</h3>
+        <p>Murshid offers voluntary, strictly non-clinical community recognition features—comprising Global, Regional, and Local/Country <strong>Honor Boards</strong> (<em>Season</em>, <em>Pioneers</em>, and <em>Ambassadors</em>) and <strong>6 Competitive Monthly Leagues</strong> (<em>Bronze</em> through <em>Grandmaster</em>)—governed by strict privacy defaults:</p>
+        <ul>
+          <li><strong>Non-Clinical Activity Counters Only:</strong> Synchronization processes exclusively aggregate in-app XP, XP level, streak freeze/status flags, cumulative activity counters (meals/plans/visits completed without patient names, labs, weights, or revenue figures), country/region scope codes, league tier, and subscription-voucher prize eligibility status. Zero patient PHI or clinical data ever enters leaderboard or league collections.</li>
+          <li><strong>Default Anonymous Display Mode:</strong> Every specialist account defaults to <strong>Anonymous</strong> display on Honor Boards and Leagues. Publicly displaying your professional handle, badge, or link to your published Bio-Site requires an explicit opt-in toggle by you inside Settings/Honor Board privacy controls (rate-limited to at most 3 privacy visibility changes per 24 hours).</li>
         </ul>
       </div>
       <div>
@@ -732,6 +762,11 @@
           <li><a href="data-deletion.html">Data Deletion</a></li>
           <li><a href="https://feshealthtech.com/">About Us</a></li>
           <li><a href="contact.html">Contact Us</a></li>
+        <h3>N) Community Honor Boards, Competitive Leagues &amp; Trophy Recognition Telemetry</h3>
+        <p>Murshid offers voluntary, strictly non-clinical community recognition features—comprising Global, Regional, and Local/Country <strong>Honor Boards</strong> (<em>Season</em>, <em>Pioneers</em>, and <em>Ambassadors</em>) and <strong>6 Competitive Monthly Leagues</strong> (<em>Bronze</em> through <em>Grandmaster</em>)—governed by strict privacy defaults:</p>
+        <ul>
+          <li><strong>Non-Clinical Activity Counters Only:</strong> Synchronization processes exclusively aggregate in-app XP, XP level, streak freeze/status flags, cumulative activity counters (meals/plans/visits completed without patient names, labs, weights, or revenue figures), country/region scope codes, league tier, and subscription-voucher prize eligibility status. Zero patient PHI or clinical data ever enters leaderboard or league collections.</li>
+          <li><strong>Default Anonymous Display Mode:</strong> Every specialist account defaults to <strong>Anonymous</strong> display on Honor Boards and Leagues. Publicly displaying your professional handle, badge, or link to your published Bio-Site requires an explicit opt-in toggle by you inside Settings/Honor Board privacy controls (rate-limited to at most 3 privacy visibility changes per 24 hours).</li>
         </ul>
       </div>
       <div>
@@ -740,6 +775,11 @@
           <li><a href="privacy-policy.html">Privacy Policy</a></li>
           <li><a href="terms-of-use.html">Terms of Use</a></li>
           <li><a href="refund-policy.html">Refund Policy</a></li>
+        <h3>N) Community Honor Boards, Competitive Leagues &amp; Trophy Recognition Telemetry</h3>
+        <p>Murshid offers voluntary, strictly non-clinical community recognition features—comprising Global, Regional, and Local/Country <strong>Honor Boards</strong> (<em>Season</em>, <em>Pioneers</em>, and <em>Ambassadors</em>) and <strong>6 Competitive Monthly Leagues</strong> (<em>Bronze</em> through <em>Grandmaster</em>)—governed by strict privacy defaults:</p>
+        <ul>
+          <li><strong>Non-Clinical Activity Counters Only:</strong> Synchronization processes exclusively aggregate in-app XP, XP level, streak freeze/status flags, cumulative activity counters (meals/plans/visits completed without patient names, labs, weights, or revenue figures), country/region scope codes, league tier, and subscription-voucher prize eligibility status. Zero patient PHI or clinical data ever enters leaderboard or league collections.</li>
+          <li><strong>Default Anonymous Display Mode:</strong> Every specialist account defaults to <strong>Anonymous</strong> display on Honor Boards and Leagues. Publicly displaying your professional handle, badge, or link to your published Bio-Site requires an explicit opt-in toggle by you inside Settings/Honor Board privacy controls (rate-limited to at most 3 privacy visibility changes per 24 hours).</li>
         </ul>
       </div>
     </div>

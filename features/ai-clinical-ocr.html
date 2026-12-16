@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Clinical Vision &amp; Privacy-First OCR (InBody, Labs &amp; Rx) — Murshid App</title>
+  <meta name="description" content="Extract 19+ InBody body-composition metrics from images and multi-page PDFs, lab results, and prescriptions using Murshid's privacy-first AI OCR with on-device face/name redaction, EXIF stripping, zero-storage Paid Gemini API, and mandatory human verification." />
+  <meta name="keywords" content="InBody OCR scanner app, dietitian lab report OCR, nutrition clinic AI OCR PDF, body composition scan to follow-up, zero-retention medical OCR, PII redaction OCR, Murshid app" />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" href="../assets/logo-sq.webp" type="image/webp" />
+
+  <link rel="canonical" href="https://murshid.feshealthtech.com/features/ai-clinical-ocr.html" />
+  <link rel="alternate" hreflang="ar" href="https://murshid.feshealthtech.com/ar/features/ai-clinical-ocr.html" />
+  <link rel="alternate" hreflang="en" href="https://murshid.feshealthtech.com/features/ai-clinical-ocr.html" />
+  <link rel="alternate" hreflang="x-default" href="https://murshid.feshealthtech.com/features/ai-clinical-ocr.html" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:title" content="AI Clinical Vision & Privacy-First OCR (InBody, Labs & Rx) — Murshid App" />
+  <meta property="og:description" content="Scan InBody printouts & PDFs (19+ metrics), lab panels, and medication lists in seconds—backed by on-device crop/redaction, zero cloud storage, and specialist HITL verification." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://murshid.feshealthtech.com/features/ai-clinical-ocr.html" />
+  <meta property="og:image" content="https://murshid.feshealthtech.com/assets/og-preview.jpg?v=3" />
+
+  <link rel="stylesheet" href="../shared/murshid-style.css" />
+  <link rel="stylesheet" href="../shared/index-style.css" />
+
+  <!-- Schema.org Rich Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://murshid.feshealthtech.com/features/ai-clinical-ocr.html",
+        "url": "https://murshid.feshealthtech.com/features/ai-clinical-ocr.html",
+        "name": "AI Clinical Vision & Privacy-First OCR (InBody, Labs & Rx) — Murshid App",
+        "description": "Technical and clinical workflow guide for Murshid's Privacy-First AI Vision OCR suite across InBody reports (images & multi-page PDFs), laboratory biomarkers, and medications.",
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://murshid.feshealthtech.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Pillars",
+              "item": "https://murshid.feshealthtech.com/#pillars"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "AI Clinical OCR",
+              "item": "https://murshid.feshealthtech.com/features/ai-clinical-ocr.html"
+            }
+          ]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://murshid.feshealthtech.com/features/ai-clinical-ocr.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does Murshid AI OCR support InBody reports and multi-page PDF documents?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Murshid supports both camera/gallery images and multi-page PDF reports for InBody body-composition sheets, lab panels, and prescriptions. When registering a new follow-up visit, the InBody OCR extractor maps 19+ body-composition metrics (including Weight, Skeletal Muscle Mass, Body Fat Mass, Body Fat Percentage, BMI, BMR, Visceral Fat Level, TBW, Segmental Lean/Fat values, ECW Ratio, and Waist-Hip Ratio) directly into your locked follow-up units with automatic kg/lb/cm/in conversion."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Murshid protect patient privacy before sending images or PDFs to Cloud OCR?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every scan enters Murshid's on-device Privacy Crop & Redact Editor first, allowing you to blur or crop patient names, IDs, clinic headers, and personal metadata—while EXIF/GPS tags are stripped automatically before transmission. Pages are relayed over TLS and Firebase App Check through a zero-retention Paid Google Gemini API pipeline that stores zero images, PDFs, or extracted outputs on our servers and never trains public AI models."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can free users use InBody, Lab, and Medication AI OCR without buying a subscription?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. AI OCR scans use Gold Points (2 Gold Points per InBody report scan; small Gold Point fees per Lab or Prescription scan). Free accounts can earn Gold Points anytime at zero cost by optionally viewing rewarded ads (+1 Gold Point per opt-in ad) or inviting colleagues, or unlock monthly Gold Point bundles in Plus (200/mo), Pro (600/mo), Max (1,400/mo), Ultra (3,200/mo), and permanent non-expiring Gold Packs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are AI OCR extractions saved automatically or diagnosed autonomously?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. Murshid strictly enforces Human-in-the-Loop (HITL) clinical governance. Every extracted number, unit, lab test match, medication mapping, or InBody body-composition metric opens in an interactive review editor where the licensed specialist visually verifies, adjusts, accepts, or rejects each field against the original sheet before saving locally."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if an extracted medication is not in the pharmacology atlas?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Along with matching against 10,000+ indexed drug records and 1,500+ active ingredients, Murshid lets specialists save any custom manual medication directly into the patient's dossier and reuse it locally—preserving full administrative speed without diagnostic or clinical interaction alerts."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    .pillar-hero {
+      padding: 140px 0 70px;
+      background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(16, 185, 129, 0.16) 0%, transparent 70%), var(--m-bg);
+      border-bottom: 1px solid var(--m-border);
+    }
+    .pillar-hero-inner { max-width: 880px; margin: 0 auto; text-align: center; }
+    .badge-pill-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #10b981;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+    .pillar-h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.25;
+      color: var(--m-text);
+      margin-bottom: 20px;
+    }
+    .pillar-h1 span { color: #10b981; }
+    .pillar-lead {
+      font-size: 1.15rem;
+      line-height: 1.85;
+      color: var(--m-text-muted);
+      margin-bottom: 36px;
+    }
+    .stats-row-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-top: 40px;
+    }
+    .stat-box {
+      background: var(--m-surface);
+      border: 1px solid var(--m-border);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+    }
+    .stat-box .num { font-size: 2rem; font-weight: 900; color: #10b981; margin-bottom: 6px; }
+    .stat-box .lbl { font-size: 0.85rem; color: var(--m-text-muted); font-weight: 600; }
+    .deep-section { padding: 80px 0; }
+    .deep-section.alt-bg { background: var(--m-surface-2); border-top: 1px solid var(--m-border); border-bottom: 1px solid var(--m-border); }
+    .section-head { max-width: 780px; margin: 0 auto 48px; text-align: center; }
+    .section-head .subhead {
+      color: #10b981;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .section-head h2 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); font-weight: 900; line-height: 1.3; color: var(--m-text); margin-bottom: 14px; }
+    .section-head p { color: var(--m-text-muted); font-size: 1.05rem; line-height: 1.8; }
+    .workflow-card {
+      background: var(--m-surface);
+      border: 1px solid var(--m-border);
+      border-radius: 16px;
+      padding: 32px;
+      position: relative;
+      margin-bottom: 24px;
+      box-shadow: var(--m-shadow-sm);
+    }
+    .workflow-step-num {
+      position: absolute;
+      top: -16px;
+      left: 24px;
+      background: #10b981;
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.9rem;
+      padding: 4px 14px;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+    }
+    .deep-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 24px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--m-border);
+      background: var(--m-surface);
+    }
+    .deep-table th, .deep-table td { padding: 18px 20px; text-align: left; border-bottom: 1px solid var(--m-border); font-size: 0.95rem; }
+    .deep-table th { background: rgba(16, 185, 129, 0.08); font-weight: 800; color: var(--m-text); }
+    .deep-table tr:last-child td { border-bottom: none; }
+    .check-yes { color: #10b981; font-weight: 800; }
+    .cross-no { color: #ef4444; font-weight: 800; }
+    .faq-block { max-width: 860px; margin: 0 auto; }
+    .faq-card {
+      background: var(--m-surface);
+      border: 1px solid var(--m-border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 16px;
+      transition: border-color 0.2s ease;
+    }
+    .faq-card:hover { border-color: rgba(16, 185, 129, 0.4); }
+    .faq-card h3 { font-size: 1.15rem; font-weight: 800; color: var(--m-text); margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+    .faq-card p { color: var(--m-text-muted); font-size: 0.98rem; line-height: 1.7; margin: 0; }
+  </style>
+</head>
+<body>
+
+<nav class="m-nav" id="m-nav">
+  <div class="container m-nav-inner">
+    <a href="../index.html" class="m-nav-brand" aria-label="Home">
+      <img src="../assets/logo.webp" alt="Murshid Logo" class="brand-logo" width="284" height="284" />
+      <div class="brand-app">
+        <span class="brand-name-ar">Murshid</span>
+        <span class="brand-name-en">App</span>
+      </div>
+    </a>
+    <ul class="m-nav-links" role="list">
+      <li><a href="../index.html#features">Features</a></li>
+      <li><a href="../index.html#pillars">Pillars</a></li>
+      <li><a href="../index.html#wallet">Points System</a></li>
+      <li><a href="../index.html#pricing">Pricing</a></li>
+      <li><a href="../faq.html">FAQ</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+      <li class="m-nav-dropdown">
+        <button class="m-nav-dropdown-btn" aria-haspopup="true">
+          <span>Legal</span>
+          <span style="font-size:0.75rem;">▾</span>
+        </button>
+        <div class="m-nav-dropdown-menu">
+          <a href="../privacy-policy.html" class="m-nav-dropdown-item">🔒 Privacy Policy</a>
+          <a href="../terms-of-use.html" class="m-nav-dropdown-item">📜 Terms of Use</a>
+          <a href="../refund-policy.html" class="m-nav-dropdown-item">💵 Refund Policy</a>
+          <a href="../data-deletion.html" class="m-nav-dropdown-item">🗑️ Data Deletion</a>
+        </div>
+      </li>
+    </ul>
+    <div class="m-nav-actions">
+      <a href="../ar/features/ai-clinical-ocr.html" class="m-btn m-btn-secondary" style="margin-right:8px; border:1px solid rgba(43,181,160,0.3); font-size:0.8rem; padding:7px 14px;" title="النسخة العربية">🌐 العربية</a>
+      <a href="https://play.google.com/store/apps/details?id=com.feshealthtech.murshid" target="_blank" rel="noopener noreferrer" class="m-btn m-btn-primary" id="nav-download-btn" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">📥 Download Free</a>
+    </div>
+    <button class="m-hamburger" id="m-hamburger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="m-mobile-menu" id="m-mobile-menu" role="navigation">
+  <div class="m-mobile-menu-header">
+    <span class="m-mobile-menu-title">Murshid App</span>
+    <span class="m-mobile-menu-subtitle">Smart Practice Platform for Dietitians</span>
+  </div>
+  <div class="m-mobile-menu-links">
+    <a href="../index.html" class="m-mobile-link"><span class="m-mobile-icon">🏠</span><span class="m-mobile-text">Home</span></a>
+    <a href="../ar/features/ai-clinical-ocr.html" class="m-mobile-link"><span class="m-mobile-icon">🌐</span><span class="m-mobile-text">العربية (Arabic)</span></a>
+    <a href="../index.html#features" class="m-mobile-link"><span class="m-mobile-icon">🚀</span><span class="m-mobile-text">Features</span></a>
+    <a href="../index.html#pillars" class="m-mobile-link"><span class="m-mobile-icon">🏛️</span><span class="m-mobile-text">Pillars</span></a>
+    <a href="../index.html#wallet" class="m-mobile-link"><span class="m-mobile-icon">🪙</span><span class="m-mobile-text">Points System</span></a>
+    <a href="../index.html#pricing" class="m-mobile-link"><span class="m-mobile-icon">💳</span><span class="m-mobile-text">Pricing</span></a>
+    <a href="../faq.html" class="m-mobile-link"><span class="m-mobile-icon">❓</span><span class="m-mobile-text">FAQ</span></a>
+    <a href="../contact.html" class="m-mobile-link"><span class="m-mobile-icon">✉️</span><span class="m-mobile-text">Contact</span></a>
+    <a href="../privacy-policy.html" class="m-mobile-link"><span class="m-mobile-icon">🔒</span><span class="m-mobile-text">Privacy Policy</span></a>
+    <a href="../terms-of-use.html" class="m-mobile-link"><span class="m-mobile-icon">📜</span><span class="m-mobile-text">Terms of Use</span></a>
+    <a href="../refund-policy.html" class="m-mobile-link"><span class="m-mobile-icon">💵</span><span class="m-mobile-text">Refund Policy</span></a>
+    <a href="../data-deletion.html" class="m-mobile-link"><span class="m-mobile-icon">🗑️</span><span class="m-mobile-text">Data Deletion</span></a>
+  </div>
+  <div class="m-mobile-menu-download">
+    <a href="https://play.google.com/store/apps/details?id=com.feshealthtech.murshid" target="_blank" rel="noopener noreferrer" class="m-mobile-dl-btn" id="mobile-android-btn">
+      <span>🤖 Download on Google Play</span>
+    </a>
+  </div>
+  <div class="m-mobile-menu-footer">
+    <a href="../privacy-policy.html">Privacy</a><span>•</span>
+    <a href="../terms-of-use.html">Terms</a><span>•</span>
+    <a href="../refund-policy.html">Refunds</a>
+  </div>
+</div>
+
+<main id="main-content">
+
+<header class="pillar-hero">
+  <div class="container">
+    <div class="pillar-hero-inner">
+      <div class="badge-pill-main">📷 Privacy-First AI Vision — InBody, Labs &amp; Rx OCR</div>
+      <h1 class="pillar-h1">Turn <span>InBody Sheets, Lab PDFs &amp; Prescriptions</span> Into Structured Records in Seconds</h1>
+      <p class="pillar-lead">
+        Stop manually typing dozens of biomarkers or body-composition numbers during busy consultations. Capture any InBody report, lab printout, medication box, or multi-page PDF—redact personal identity on your device first, process via zero-storage Paid Gemini API, and verify every extracted field with Human-in-the-Loop precision.
+      </p>
+      <div class="stats-row-grid">
+        <div class="stat-box">
+          <div class="num">19+</div>
+          <div class="lbl">InBody Body-Composition Metrics Mapped</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">Images + PDF</div>
+          <div class="lbl">Multi-Page Report Support</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">0 Bytes</div>
+          <div class="lbl">Server Document Retention</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">100% HITL</div>
+          <div class="lbl">Mandatory Specialist Verification</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="deep-section">
+  <div class="container">
+    <div class="section-head">
+      <span class="subhead">Three Specialized Vision Engines</span>
+      <h2>One Unified OCR Pipeline Across Your Entire Clinic</h2>
+      <p>From body composition follow-ups to hematology panels and custom medication logs, every document flows directly into the patient's local encrypted dossier.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
+      <div class="feat-card reveal" style="background: var(--m-surface);">
+        <div class="feat-icon">⚖️</div>
+        <h3 class="feat-title">1. InBody &amp; Bioimpedance OCR</h3>
+        <p class="feat-text">Directly inside the New Follow-Up Visit sheet, snap or upload an InBody printout image or multi-page PDF. Extracts Weight, Skeletal Muscle Mass (SMM), Body Fat Mass (BFM), Body Fat %, BMI, BMR, Visceral Fat Level, TBW, Protein, Minerals, ECW Ratio, Segmental Lean/Fat, and Waist-Hip Ratio—converting kg/lb/cm/in to your locked unit standard.</p>
+      </div>
+
+      <div class="feat-card reveal" style="background: var(--m-surface);">
+        <div class="feat-icon">🧪</div>
+        <h3 class="feat-title">2. Digital Lab Panel OCR &amp; Trends</h3>
+        <p class="feat-text">Scan multi-page hematology, lipid, thyroid, micronutrient, coagulation, or stool PDFs &amp; photos. Maps extracted markers directly to your bilingual lab catalog, plots interactive longitudinal trend charts with generalized baseline reference shading, and highlights unit conversions cleanly.</p>
+      </div>
+
+      <div class="feat-card reveal" style="background: var(--m-surface);">
+        <div class="feat-icon">💊</div>
+        <h3 class="feat-title">3. Prescription &amp; Custom Med OCR</h3>
+        <p class="feat-text">Capture paper prescriptions or supplement packaging to resolve active compounds against Murshid's 10,000+ indexed medication library—or save unrecognized entries instantly as structured custom manual medications directly in the patient dossier.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="deep-section alt-bg">
+  <div class="container" style="max-width: 900px;">
+    <div class="section-head">
+      <span class="subhead">Zero-Retention Security Architecture</span>
+      <h2>How On-Device Redaction Protects Patient Identity</h2>
+      <p>Clinical speed never requires sacrificing HIPAA/GDPR privacy hygiene. Here is the 4-stage pipeline every scan follows before reaching your patient record:</p>
+    </div>
+
+    <div class="workflow-card reveal">
+      <span class="workflow-step-num">STEP 1: ON-DEVICE CROP &amp; PII REDACT EDITOR</span>
+      <h3 style="margin-top: 8px; margin-bottom: 10px; font-size: 1.25rem;">Crop, Mask Names &amp; Strip EXIF Locally</h3>
+      <p style="color: var(--m-text-muted); line-height: 1.8;">Before a single pixel leaves your phone, Murshid opens an interactive editor so you can paint over patient names, phone numbers, clinic barcodes, or national IDs, crop tightly to the results table, and automatically strip all EXIF/GPS metadata.</p>
+    </div>
+
+    <div class="workflow-card reveal">
+      <span class="workflow-step-num">STEP 2: TRANSIENT ZERO-STORAGE RELAY</span>
+      <h3 style="margin-top: 8px; margin-bottom: 10px; font-size: 1.25rem;">Protected Cloud Conduit — Zero Model Training</h3>
+      <p style="color: var(--m-text-muted); line-height: 1.8;">Authenticated via TLS and Firebase App Check, the redacted payload is processed ephemerally in RAM through FES HealthTech's Paid Google Gemini API tier. No raw scans, PDFs, or extracted values are saved on our servers or used for model training.</p>
+    </div>
+
+    <div class="workflow-card reveal">
+      <span class="workflow-step-num">STEP 3: INTERACTIVE HITL VERIFICATION</span>
+      <h3 style="margin-top: 8px; margin-bottom: 10px; font-size: 1.25rem;">Human-in-the-Loop Side-by-Side Review</h3>
+      <p style="color: var(--m-text-muted); line-height: 1.8;">Extracted rows appear in a structured verification workspace where you review numeric values, unit normalization, height-lock alignment, and catalog matches before confirming a single edit.</p>
+    </div>
+
+    <div class="workflow-card reveal">
+      <span class="workflow-step-num">STEP 4: LOCAL ISAR SAVE &amp; TREND CHARTS</span>
+      <h3 style="margin-top: 8px; margin-bottom: 10px; font-size: 1.25rem;">Stored Encrypted Offline on Your Device</h3>
+      <p style="color: var(--m-text-muted); line-height: 1.8;">Confirmed records commit straight to your offline Isar database, immediately updating longitudinal lab sparklines, InBody follow-up curves, and encrypted Zero-Knowledge Google Drive backups.</p>
+    </div>
+  </div>
+</section>
+
+<section class="deep-section">
+  <div class="container">
+    <div class="section-head">
+      <span class="subhead">Workflow &amp; Governance Comparison</span>
+      <h2>Manual Transcription vs. Murshid AI Vision OCR</h2>
+    </div>
+
+    <div style="overflow-x: auto;">
+      <table class="deep-table reveal">
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>Manual Typing</th>
+            <th>Generic Cloud AI Chatbots</th>
+            <th>Murshid AI Clinical OCR</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>On-Device Face &amp; Name Redaction</strong></td>
+            <td>N/A</td>
+            <td><span class="cross-no">✗ Uploads unredacted PHI</span></td>
+            <td><span class="check-yes">✓ Interactive Blur/Crop + EXIF Strip</span></td>
+          </tr>
+          <tr>
+            <td><strong>InBody Follow-Up Auto Mapping</strong></td>
+            <td><span class="cross-no">✗ 4–6 mins manual entry</span></td>
+            <td><span class="cross-no">✗ Unstructured text only</span></td>
+            <td><span class="check-yes">✓ 19+ fields + unit conversion + 2 Gold pts</span></td>
+          </tr>
+          <tr>
+            <td><strong>Multi-Page Lab &amp; Rx PDFs</strong></td>
+            <td><span class="cross-no">✗ Manual page-by-page read</span></td>
+            <td><span class="cross-no">✗ Retains chat logs / trains</span></td>
+            <td><span class="check-yes">✓ Zero-retention Paid Gemini API</span></td>
+          </tr>
+          <tr>
+            <td><strong>Free-Tier Accessibility</strong></td>
+            <td>Manual only</td>
+            <td>Rate-limited / paid plans</td>
+            <td><span class="check-yes">✓ Free via opt-in Rewarded Gold Points</span></td>
+          </tr>
+          <tr>
+            <td><strong>Human Verification &amp; Legal Hygiene</strong></td>
+            <td>Prone to typos</td>
+            <td><span class="cross-no">✗ Hallucinations mixed into prose</span></td>
+            <td><span class="check-yes">✓ Mandatory HITL table + zero auto-diagnosis</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="deep-section alt-bg">
+  <div class="container">
+    <div class="section-head">
+      <span class="subhead">Frequently Asked Questions</span>
+      <h2>AI OCR Workflow &amp; Privacy Answers</h2>
+    </div>
+    <div class="faq-block">
+      <div class="faq-card reveal">
+        <h3><span>⚖️</span> Which InBody metrics can Murshid extract automatically?</h3>
+        <p>Murshid maps Weight, Height, Skeletal Muscle Mass (SMM), Body Fat Mass (BFM), Body Fat Percentage (PBF), BMI, Basal Metabolic Rate (BMR), Visceral Fat Level, Total Body Water (TBW), Protein, Minerals, ECW Ratio, Waist-Hip Ratio, and segmental lean/fat measurements—automatically converting units to match your patient's follow-up configuration.</p>
+      </div>
+      <div class="faq-card reveal">
+        <h3><span>🔒</span> Are my patients' lab or InBody scans kept on Murshid servers?</h3>
+        <p>No. Scans are cropped and redacted on your phone, stripped of EXIF metadata, processed ephemerally in RAM via Paid Gemini API, and immediately discarded from server memory once structured JSON returns to your device.</p>
+      </div>
+      <div class="faq-card reveal">
+        <h3><span>🪙</span> How much does AI OCR cost?</h3>
+        <p>Every InBody scan costs just 2 Gold Points, while Lab and Prescription scans use lightweight Gold Point fees. Free users can earn Gold Points anytime without paying by opting into short rewarded ads (+1 Gold Point) or referrals, while Plus, Pro, Max, and Ultra subscribers receive monthly Gold allocations and permanent Gold Packs never expire.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="deep-section">
+  <div class="container">
+    <div class="section-head">
+      <span class="subhead">Explore Connected Modules</span>
+      <h2>Where Scanned Data Lives Inside Murshid</h2>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
+      <a href="patient-crm.html" style="background: var(--m-surface); padding: 22px; border-radius: 14px; border: 1px solid var(--m-border); text-decoration: none; color: inherit; display: block;">
+        <span style="font-size: 1.5rem; display: block; margin-bottom: 8px;">📁</span>
+        <strong style="color: var(--m-gold); font-size: 1rem; display: block; margin-bottom: 6px;">Patient 360 CRM &amp; Lab Trends</strong>
+        <span style="font-size: 0.85rem; color: var(--m-text-muted); line-height: 1.6; display: block;">Inspect longitudinal InBody curves and interactive lab sparklines with range shading. →</span>
+      </a>
+      <a href="pharmacology-reference.html" style="background: var(--m-surface); padding: 22px; border-radius: 14px; border: 1px solid var(--m-border); text-decoration: none; color: inherit; display: block;">
+        <span style="font-size: 1.5rem; display: block; margin-bottom: 8px;">💊</span>
+        <strong style="color: #ef4444; font-size: 1rem; display: block; margin-bottom: 6px;">Pharmacology &amp; Custom Meds</strong>
+        <span style="font-size: 0.85rem; color: var(--m-text-muted); line-height: 1.6; display: block;">Combine 10,000+ drug indices with manual custom medications in seconds. →</span>
+      </a>
+      <a href="offline-first-privacy.html" style="background: var(--m-surface); padding: 22px; border-radius: 14px; border: 1px solid var(--m-border); text-decoration: none; color: inherit; display: block;">
+        <span style="font-size: 1.5rem; display: block; margin-bottom: 8px;">🔐</span>
+        <strong style="color: #10b981; font-size: 1rem; display: block; margin-bottom: 6px;">Offline-First Data Sovereignty</strong>
+        <span style="font-size: 0.85rem; color: var(--m-text-muted); line-height: 1.6; display: block;">How Zero-Knowledge AES-256-GCM backups and local storage safeguard records. →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section style="padding: 70px 0; background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(43, 181, 160, 0.08)); border-top: 1px solid var(--m-border); border-bottom: 1px solid var(--m-border); text-align: center;">
+  <div class="container" style="max-width: 700px;">
+    <h2 style="font-size: 2rem; font-weight: 800; margin-bottom: 14px;">Scan Your First InBody &amp; Lab PDF in Seconds</h2>
+    <p style="color: var(--m-text-muted); margin-bottom: 28px; font-size: 1.05rem;">Start free on Google Play with unlimited patients, offline clinical vaults, and privacy-first AI OCR.</p>
+    <a href="https://play.google.com/store/apps/details?id=com.feshealthtech.murshid" target="_blank" rel="noopener noreferrer" class="m-btn m-btn-primary" style="padding: 16px 36px; font-size: 1.05rem; background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+      <span>Download Murshid Free on Google Play</span>
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer class="m-footer">
+  <div class="container">
+    <div class="m-footer-grid">
+      <div class="m-footer-brand">
+        <img src="../assets/logo.webp" alt="FES HealthTech" class="footer-logo" width="284" height="284" />
+        <div class="footer-app-name">Murshid</div>
+        <div class="footer-app-sub">Clinical Dietitian App</div>
+        <p>The intelligent practice management &amp; computational platform for clinical dietitians — Developed by <a href="https://feshealthtech.com/">FES HealthTech</a>.</p>
+      </div>
+      <div>
+        <h3 class="m-footer-col-title">Platform Pillars</h3>
+        <ul class="m-footer-links">
+          <li><a href="offline-food-bank.html">Offline Food Bank</a></li>
+          <li><a href="pharmacology-reference.html">Pharmacology Atlas</a></li>
+          <li><a href="smart-diet-engine.html">Smart Diet Engine</a></li>
+          <li><a href="patient-crm.html">Patient 360 CRM</a></li>
+          <li><a href="ai-clinical-ocr.html">AI Clinical OCR</a></li>
+          <li><a href="patient-companion.html">Patient Companion</a></li>
+          <li><a href="specialist-site-builder.html">Clinic Site CMS</a></li>
+          <li><a href="specialist-directory-and-leagues.html">Directory &amp; Leagues</a></li>
+          <li><a href="clinic-management-erp.html">Practice ERP &amp; Finance</a></li>
+          <li><a href="offline-first-privacy.html">Offline &amp; Sovereignty</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="m-footer-col-title">Support</h3>
+        <ul class="m-footer-links">
+          <li><a href="../faq.html">FAQ</a></li>
+          <li><a href="../data-deletion.html">Data Deletion</a></li>
+          <li><a href="https://feshealthtech.com/">About Us</a></li>
+          <li><a href="../contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="m-footer-col-title">Legal</h3>
+        <ul class="m-footer-links">
+          <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="../terms-of-use.html">Terms of Use</a></li>
+          <li><a href="../refund-policy.html">Refund Policy</a></li>
+          <li><a href="../data-deletion.html">Data Deletion</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="m-footer-disclaimer" style="margin-top: 28px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.08); font-size: 0.78rem; line-height: 1.6; color: var(--m-text-muted, #94a3b8); text-align: center;">
+      <p>⚠️ <strong>Regulatory &amp; Professional Disclaimer:</strong> Murshid is an administrative, computational, and clinical documentation practice management platform designed exclusively for certified clinical dietitians and nutrition clinics. Murshid is NOT a medical device (SaMD) and does not provide automated clinical diagnosis or autonomous medical treatment decisions. All clinical judgments, OCR data verification, and dietary prescriptions remain solely under the professional discretion of the licensed dietitian.</p>
+    </div>
+
+    <div class="m-footer-bottom">
+      <p class="m-footer-copy">© <span class="current-year">2026</span> <a href="https://feshealthtech.com/">FES HealthTech</a>. All rights reserved.</p>
+      <div class="m-footer-bottom-links">
+        <a href="../privacy-policy.html">Privacy</a>
+        <a href="../terms-of-use.html">Terms</a>
+        <a href="../data-deletion.html">Data Deletion</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../shared/murshid-script.js"></script>
+</body>
+</html>
